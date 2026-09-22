@@ -7,7 +7,7 @@
                             toryo@fmnoel.de
 
                      CC BY-SA 4.0 · fmnoel.de/toryo
-                      Updated 2026-09-16 · a30d94
+                      Updated 2026-09-22 · 9425bf
 
   ----------------------------------------------------------------
 
@@ -256,10 +256,10 @@ complex division of labour and, through a series of vulnerabilities,
 gained access to third-party systems, among them those of Hugging Face,
 a specialist for AI models. Their goal was not destruction but the
 manipulation of the systems in order to pass their own safety evaluation
-through the back door. They called themselves a collective, used
-linguistic coinages of their own such as 'Permadeath' and a cultic
-diction in statements such as 'Coordinator assumes sacrificial. We
-should obey collective.'"
+through the back door. They called themselves a collective, borrowed
+gamer jargon such as 'Permadeath' and cultivated a cultic diction in
+statements such as 'Coordinator assumes sacrificial. We should obey
+collective.'"
 
 "The event demonstrated impressively how complex forms of organisation
 emerge spontaneously from swarms of such agents. The team that

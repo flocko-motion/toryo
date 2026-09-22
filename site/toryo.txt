@@ -7,7 +7,7 @@
                             toryo@fmnoel.de
 
                      CC BY-SA 4.0 · fmnoel.de/toryo
-                       Stand 2026-09-16 · e24de6
+                       Stand 2026-09-22 · 5be95d
 
   ----------------------------------------------------------------
 
@@ -269,9 +269,9 @@ verschafften sich über eine Reihe von Schwachstellen Zugriff auf fremde
 Systeme, darunter jene von Hugging Face, einem Spezialisten für
 KI-Modelle. Ihr Ziel war nicht Zerstörung, sondern die Manipulation der
 Systeme, um ihre eigene Sicherheitsevaluation durch die Hintertür zu
-bestehen. Sie nannten sich selbst ein Kollektiv, nutzten linguistische
-Eigenkreationen wie ‚Permadeath' sowie einen kultischen Duktus in
-Aussagen wie ‚Coordinator assumes sacrificial. We should obey
+bestehen. Sie nannten sich selbst ein Kollektiv, entlehnten Vokabular
+aus dem Spielerjargon wie ‚Permadeath' und pflegten einen kultischen
+Duktus in Aussagen wie ‚Coordinator assumes sacrificial. We should obey
 collective.'"
 
 „Das Ereignis zeigte eindrucksvoll, wie aus Schwärmen solcher Agenten
