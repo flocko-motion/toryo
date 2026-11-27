@@ -106,6 +106,82 @@ def commit_line(rel, old, new_lines, message):
     return True, commit[:8]
 
 
+# ---------------------------------------------------------------- Verlauf
+LOG_PATHS = ["lichen.txt", "toryo.txt", "notes"]
+
+
+def path_ok_for_revert(rel):
+    r = Path(rel)
+    return (len(r.parts) == 1 and r.suffix == ".txt") or (r.parts[:1] == ("notes",) and r.suffix == ".md")
+
+
+def git_log(n):
+    """Commits, die Manuskripte oder Notizen beruehren, mit kompaktem Diff."""
+    sep = "\x1e"
+    out = git("log", f"-n{n}", "--no-color", "--unified=0", "-p",
+              f"--format={sep}%H%x1f%h%x1f%aI%x1f%an%x1f%s%x1f%b", "--", *LOG_PATHS).decode(errors="replace")
+    commits = []
+    for chunk in out.split(sep)[1:]:
+        head, _, patch = chunk.partition("\n")
+        # Kopf kann wegen %b mehrzeilig sein: bis zur ersten "diff --git"-Zeile
+        body_end = patch.find("diff --git")
+        extra = patch[:body_end] if body_end >= 0 else patch
+        patch = patch[body_end:] if body_end >= 0 else ""
+        h, short, date, author, subject, body = (head + "\n" + extra).split("\x1f", 5)
+        files, hunks, cur = [], [], None
+        for line in patch.split("\n"):
+            if line.startswith("diff --git"):
+                cur = {"file": line.split(" b/", 1)[-1], "lines": []}
+                files.append(cur)
+            elif cur is not None and (line.startswith("+") or line.startswith("-")) and not line.startswith(("+++", "---")):
+                if len(cur["lines"]) < 40:
+                    cur["lines"].append(line[:400])
+                else:
+                    cur["more"] = cur.get("more", 0) + 1
+            elif cur is not None and line.startswith("@@"):
+                m = re.match(r"@@ -(\d+)", line)
+                if m and "line" not in cur:
+                    cur["line"] = int(m.group(1))
+        revert_of = re.search(r"Revert-of: ([0-9a-f]{7,40})", body)
+        commits.append({"hash": h, "short": short, "date": date, "author": author, "subject": subject,
+                        "revertOf": revert_of.group(1) if revert_of else None,
+                        "files": files, "revertable": all(path_ok_for_revert(f["file"]) for f in files) and bool(files)})
+    return commits
+
+
+def revert_commit(h):
+    """Macht einen Commit rueckgaengig, isoliert wie beim Bearbeiten."""
+    info = git("show", "-s", "--format=%s", h).decode().strip()
+    names = [x for x in git("show", "--name-only", "--format=", h).decode().split("\n") if x]
+    if not names or not all(path_ok_for_revert(x) for x in names):
+        return False, "Der Commit betrifft auch andere Dateien als Manuskripte und Notizen; bitte von Hand zurücknehmen."
+    patch = git("show", "--no-color", "--format=", "--binary", h, "--", *names)
+    try:
+        git("apply", "-R", "--check", input=patch)
+    except RuntimeError as e:
+        return False, "Lässt sich nicht sauber zurücknehmen (die Stellen wurden inzwischen geändert): " + str(e)[:200]
+    head = git("rev-parse", "HEAD").decode().strip()
+    with tempfile.TemporaryDirectory() as tmp:
+        env = {"GIT_INDEX_FILE": os.path.join(tmp, "index")}
+        git("read-tree", "HEAD", env=env)
+        try:
+            git("apply", "-R", "--cached", input=patch, env=env)
+        except RuntimeError as e:
+            return False, "Lässt sich im letzten Commit nicht zurücknehmen: " + str(e)[:200]
+        tree = git("write-tree", env=env).decode().strip()
+    old_blobs = {n: (git("ls-tree", "HEAD", "--", n).decode().split() or [None, None, None])[2] for n in names}
+    msg = f"dashboard: Rückgängig: {info}\n\nRevert-of: {h}"
+    commit = git("commit-tree", tree, "-p", head, "-m", msg).decode().strip()
+    git("update-ref", "HEAD", commit, head)
+    git("apply", "-R", input=patch)   # Arbeitskopie nachziehen (oben geprueft)
+    for n in names:   # echten Index nachziehen, wo er dem alten HEAD entsprach
+        staged = git("ls-files", "-s", "--", n).decode().split()
+        new = git("ls-tree", "HEAD", "--", n).decode().split()
+        if staged and new and staged[1] == old_blobs.get(n):
+            git("update-index", "--cacheinfo", f"{new[0]},{new[2]},{n}")
+    return True, commit[:8]
+
+
 class Handler(SimpleHTTPRequestHandler):
     def __init__(self, *a, **kw):
         super().__init__(*a, directory=str(ROOT), **kw)
@@ -140,9 +216,28 @@ class Handler(SimpleHTTPRequestHandler):
                 del self.headers[h]
         if self.path == "/api/ping":
             return self.send_json(200, {"edit": True})
+        if self.path.startswith("/api/log"):
+            m = re.search(r"n=(\d+)", self.path)
+            try:
+                return self.send_json(200, {"commits": git_log(min(int(m.group(1)) if m else 200, 1000))})
+            except RuntimeError as e:
+                return self.send_json(500, {"error": str(e)})
         return super().do_GET()
 
     def do_POST(self):
+        if self.path == "/api/revert":
+            try:
+                req = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))))
+                h = req["hash"]
+                assert re.fullmatch(r"[0-9a-f]{7,40}", h)
+            except Exception as e:
+                return self.send_json(400, {"error": f"Anfrage unlesbar: {e}"})
+            with LOCK:
+                try:
+                    ok, info = revert_commit(h)
+                except RuntimeError as e:
+                    ok, info = False, str(e)[:300]
+            return self.send_json(200 if ok else 409, {"ok": ok, "info": info} if ok else {"error": info})
         if self.path != "/api/edit":
             return self.send_json(404, {"error": "unbekannt"})
         try:

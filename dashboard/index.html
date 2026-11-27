@@ -36,7 +36,24 @@ nav button { border: 1px solid transparent; border-bottom: none; background: non
 nav button.on { background: var(--panel); color: var(--ink); border-color: var(--line); margin-bottom: -1px; }
 nav .br { flex-basis: 100%; height: 0; }
 nav .badge { background: var(--warn); color: #fff; border-radius: 8px; padding: 0 6px; font-size: 11px; margin-left: 4px; }
-main { padding: 16px; max-width: 1400px; margin: 0 auto; }
+main { padding: 6px 8px; }
+.panes { display: grid; grid-template-columns: calc((100% - 8px) * var(--split)) 8px 1fr; gap: 0; height: calc(100vh - var(--hdr, 120px) - 12px); }
+.panes.full { grid-template-columns: 1fr; }
+.pane { display: flex; flex-direction: column; min-width: 0; min-height: 0; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); }
+.pane.active { border-color: color-mix(in srgb, var(--accent) 60%, var(--line)); }
+.pane.hidden, .gutter.hidden { display: none; }
+.pane.drop { outline: 2px dashed var(--accent); outline-offset: -2px; }
+.phead { display: flex; align-items: center; gap: 8px; padding: 3px 8px; border-bottom: 1px solid var(--line); font-size: 12px; color: var(--muted); }
+.ptitle { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pbtn { border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 4px; cursor: pointer; font-size: 12px; padding: 0 6px; }
+.pbtn:disabled { opacity: .35; cursor: default; }
+.pbody { flex: 1; overflow: auto; padding: 8px; min-height: 0; }
+.pbody .panel { padding: 10px; }
+.gutter { cursor: col-resize; position: relative; }
+.gutter::after { content: ""; position: absolute; left: 3px; top: 0; bottom: 0; width: 2px; background: var(--line); border-radius: 1px; }
+.gutter:hover::after, .gutter.drag::after { background: var(--accent); }
+nav button.open { background: color-mix(in srgb, var(--panel) 60%, transparent); color: var(--ink); border-color: var(--line); border-style: dashed; margin-bottom: -1px; }
+@media (max-width: 800px) { .panes { grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; } .gutter { display: none; } }
 .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 16px; }
 .muted { color: var(--muted); }
 a, .lnk { color: var(--accent); text-decoration: none; cursor: pointer; }
@@ -65,18 +82,22 @@ th { font-weight: 600; color: var(--muted); font-size: 12px; }
 .src .no { color: var(--muted); font-size: 11px; min-width: 34px; text-align: right; padding-top: 3px;
   font-family: ui-monospace, Menlo, monospace; user-select: none; }
 .src .tx { flex: 1; min-width: 0; overflow-wrap: anywhere; white-space: pre-wrap; }
-.src.prose .tx { font-family: "Iowan Old Style", Georgia, serif; font-size: 16px; line-height: 1.6; max-width: 46em; }
+.src.prose .tx { font-family: "Iowan Old Style", Georgia, serif; font-size: 16px; line-height: 1.6; }
 .src .h1 { font-size: 22px; font-weight: 700; } .src .h2 { font-size: 18px; font-weight: 700; margin-top: 8px; }
 .src .h3 { font-size: 16px; font-weight: 650; } .src .h4 { font-weight: 600; }
 .src del { color: var(--strike); }
 .src .ln[data-edit] { cursor: pointer; position: relative; }
 .src .ln.sel { outline: 1px solid var(--accent); background: color-mix(in srgb, var(--accent) 8%, transparent); }
-.src .del { position: absolute; right: 4px; top: 2px; border: 1px solid var(--line); background: var(--panel); border-radius: 4px; cursor: pointer; font-size: 12px; padding: 0 5px; color: var(--ink); }
-.src .del.confirm { background: var(--warn); color: #fff; }
+.src .acts { position: absolute; right: 4px; top: 2px; display: flex; gap: 4px; }
+.src .del, .src .add { border: none; border-radius: 4px; cursor: pointer; font-size: 15px; font-weight: 700; line-height: 18px; width: 22px; height: 20px; padding: 0; color: #fff; }
+.src .add { background: #3f9b4f; }
+.src .del { background: #c9443a; }
+.src .del.confirm { width: auto; padding: 0 6px; font-size: 12px; }
 .src textarea { width: 100%; font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--accent); border-radius: 4px; padding: 2px 4px; resize: none; overflow: hidden; }
 .toast { position: fixed; bottom: 16px; right: 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; font-size: 13px; box-shadow: 0 4px 16px rgba(0,0,0,.15); z-index: 20; }
 .src .tag { font-size: 11px; color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; }
 sup.fn a { font-size: 11px; }
+.chead { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-bottom: 10px; }
 .grid2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
 @media (max-width: 900px) { .grid2 { grid-template-columns: 1fr; } }
 h2 { font-size: 17px; margin: 0 0 10px; } h3 { font-size: 14px; margin: 16px 0 6px; color: var(--muted); }
@@ -420,7 +441,11 @@ const store = { get(k, d) { try { const v = STORE && STORE.getItem("mosaik." + k
 let files = FILES.map(f => ({ ...f, text: null }));
 let model = null, lastSig = "";
 const ui = {
-  tab: store.get("tab", "timeline"),
+  panes: store.get("panes", ["timeline", "d:lichen"]),
+  active: store.get("active", 0),
+  full: null,
+  split: store.get("split", 0.5),
+  restore: [null, null],
   view: null,            // {t0, t1} Zeitfenster der Timeline
   hiddenLanes: new Set(store.get("hiddenLanes", [])),
   hiddenEpochs: new Set(store.get("hiddenEpochs", [])),
@@ -441,7 +466,7 @@ function timed(name, fn) {
     finally {
       PERF.busy--; const d = performance.now() - t;
       PERF.last = { name, end: performance.now(), d };
-      if (d > 50) console.warn(`[mosaik] ${name}${name === "render" ? " (" + ui.tab + ")" : ""} dauerte ${Math.round(d)} ms`);
+      if (d > 50) console.warn(`[mosaik] ${name}${name === "render" ? " (" + ui.panes.join(" | ") + ")" : ""} dauerte ${Math.round(d)} ms`);
     }
   };
 }
@@ -630,10 +655,10 @@ function sourceView(f, opts = {}) {
     const n = i + 1 + off;
     const attrs = edit ? ` data-edit="1" data-file="${esc(relPath(f))}" data-line="${n}"` : "";
     const sel = ui.sel && ui.sel.file === relPath(f) && ui.sel.line === n;
-    out.push(`<div class="ln${sel ? " sel" : ""}" id="${realKey}-L${n}"${attrs}><span class="no">${n}</span><span class="tx ${cls}">${body}</span>${sel ? `<button class="del" data-del="1" title="Zeile löschen">🗑</button>` : ""}</div>`);
+    out.push(`<div class="ln${sel ? " sel" : ""}" id="${realKey}-L${n}"${attrs}><span class="no">${n}</span><span class="tx ${cls}">${body}</span>${sel ? `<span class="acts"><button class="add" data-add="1" title="Neue Zeile danach">+</button><button class="del" data-del="1" title="Zeile löschen">−</button></span>` : ""}</div>`);
   });
   const own = model.owners[realKey];
-  const hint = edit && !opts.offset ? `<div class="owner">Klick wählt aus · Doppelklick bearbeitet · Enter oder Wegklicken speichert (mit Commit) · Esc bricht ab</div>` : "";
+  const hint = edit && !opts.offset ? `<div class="owner">Klick wählt aus (+ fügt danach ein, − löscht) · Doppelklick bearbeitet · Enter oder Wegklicken speichert (mit Commit) · Esc bricht ab</div>` : "";
   return `${own ? `<div class="owner">Besitzer: ${esc(own)}</div>` : ""}${hint}<div class="src ${prose ? "prose" : ""}">${out.join("")}</div>`;
 }
 
@@ -656,45 +681,127 @@ function tabList() {
   t.push({ id: "decisions", label: "⚖️ Entscheidungen" });
   return t;
 }
+// ---------------------------------------------------------------- Bereiche (zwei Spalten)
+// Jede Spalte zeigt eine Ansicht: "timeline", "sources", "checks", "decisions",
+// "d:<datei>[:zeile]" oder "c:<figur>[/blatt|events|mentions]". Tabs öffnen in der
+// aktiven Spalte oder werden per Drag in eine Spalte gezogen; Links öffnen in der anderen.
+function viewBase(v) { return v.replace(/:\d+$/, "").replace(/\/.*$/, ""); }
+function tabOfView(v, tabs) {
+  const b = viewBase(v);
+  if (tabs.some(t => t.id === b)) return b;
+  if (b.startsWith("d:")) {
+    const f = files.find(x => x.key === b.slice(2));
+    if (f && f.role === "sources") return "sources";
+    if (f && f.role === "char") { const c = [...model.chars.values()].find(c => c.sheet && c.sheet.file === f.key); if (c) return "c:" + c.id; }
+  }
+  return b;
+}
+function viewTitle(v) {
+  const b = viewBase(v);
+  const t = tabList().find(t => t.id === tabOfView(v, tabList()));
+  if (b.startsWith("d:")) { const f = files.find(x => x.key === b.slice(2)); if (f && (!t || t.id !== b)) return f ? relPath(f) : b; }
+  return t ? t.label : b;
+}
 function render() {
   if (!model) return;   // noch nicht geladen
   const tabs = tabList();
-  const isDoc = ui.tab.startsWith("d:") && files.some(f => "d:" + f.key === ui.tab);
-  if (!isDoc && !tabs.some(t => t.id === ui.tab)) ui.tab = "timeline";
+  const tabIds = tabs.map(t => t.id);
+  ui.panes = ui.panes.map(v => {
+    const b = viewBase(v);
+    const ok = tabIds.includes(b) || (b.startsWith("d:") && files.some(f => "d:" + f.key === b)) || (b.startsWith("c:") && model.chars.has(b.slice(2)));
+    return ok ? v : "timeline";
+  });
+  const onA = tabOfView(ui.panes[ui.active], tabs), onB = tabOfView(ui.panes[1 - ui.active], tabs);
   $("#tabs").innerHTML = tabs.map(t => t.br ? `<span class="br"></span>` :
-    `<button data-tab="${esc(t.id)}" class="${t.id === ui.tab ? "on" : ""}">${esc(t.label)}${t.missing ? ' <span class="muted">(fehlt)</span>' : ""}${t.badge ? `<span class="badge">${t.badge}</span>` : ""}</button>`).join("");
+    `<button draggable="true" data-tab="${esc(t.id)}" class="${t.id === onA ? "on" : t.id === onB ? "open" : ""}">${esc(t.label)}${t.missing ? ' <span class="muted">(fehlt)</span>' : ""}${t.badge ? `<span class="badge">${t.badge}</span>` : ""}</button>`).join("");
+  document.documentElement.style.setProperty("--hdr", $("header").offsetHeight + "px");
+
+  // Scrollpositionen merken (nur behalten, wenn die Spalte dieselbe Ansicht zeigt)
+  const old = [...document.querySelectorAll(".pane")].map(p => ({ v: p.dataset.view, y: p.querySelector(".pbody")?.scrollTop || 0 }));
   const main = $("#main");
-  if (ui.tab === "timeline") renderTimeline(main);
-  else if (isDoc) renderDoc(main, ui.tab.slice(2));
-  else if (ui.tab === "sources") renderSources(main);
-  else if (ui.tab === "decisions") renderDecisions(main);
-  else if (ui.tab === "checks") renderChecks(main);
-  else if (ui.tab.startsWith("c:")) renderChar(main, ui.tab.slice(2));
+  const full = ui.full;
+  main.innerHTML = `<div class="panes${full != null ? " full" : ""}" style="--split:${ui.split}">
+    ${[0, 1].map(i => `<section class="pane${i === ui.active ? " active" : ""}${full != null && full !== i ? " hidden" : ""}" data-pane="${i}" data-view="${esc(ui.panes[i])}">
+      <div class="phead"><button class="pbtn" data-hist="${i}:-1" title="Zurück" ${histCan(i, -1) ? "" : "disabled"}>◀</button><button class="pbtn" data-hist="${i}:1" title="Vor" ${histCan(i, 1) ? "" : "disabled"}>▶</button><span class="ptitle">${esc(viewTitle(ui.panes[i]))}</span>
+        <button class="pbtn" data-full="${i}" title="${full === i ? "Zurück auf Spaltenbreite" : "Volle Breite"}">${full === i ? "⤡" : "⤢"}</button></div>
+      <div class="pbody" data-pbody="${i}"></div></section>${i === 0 ? `<div class="gutter${full != null ? " hidden" : ""}" title="Ziehen ändert die Breite"></div>` : ""}`).join("")}
+  </div>`;
+  ui.tlContainer = null;
+  [0, 1].forEach(i => {
+    if (full != null && full !== i) return;
+    const body = main.querySelector(`[data-pbody="${i}"]`), v = ui.panes[i], b = viewBase(v);
+    if (b === "timeline") {
+      if (ui.panes[1 - i] === "timeline" && i === 1 && full == null) body.innerHTML = `<div class="empty">Die Timeline ist schon in der anderen Spalte offen.</div>`;
+      else { const box = document.createElement("div"); body.appendChild(box); renderTimeline(box); }
+    }
+    else if (b.startsWith("d:")) renderDoc(body, b.slice(2), i);
+    else if (b === "sources") renderSources(body);
+    else if (b === "decisions") renderDecisions(body);
+    else if (b === "checks") renderChecks(body);
+    else if (b.startsWith("c:")) renderChar(body, b.slice(2), (v.split("/")[1] || "sheet"), i);
+    if (ui.restore[i] != null) { body.scrollTop = ui.restore[i]; ui.restore[i] = null; }
+    else if (old[i] && old[i].v === v) body.scrollTop = old[i].y;
+  });
   if (ui.jump) {
-    const el = document.getElementById(ui.jump); ui.jump = null;
+    const body = main.querySelector(`[data-pbody="${ui.jump.pane}"]`);
+    const el = body && body.querySelector(`[id="${ui.jump.id}"]`); ui.jump = null;
     if (el) { el.classList.add("hl"); el.scrollIntoView({ block: "center" }); setTimeout(() => el.classList.remove("hl"), 2500); }
   }
 }
-// Navigation läuft über die Adresse (#tab[:datei[:zeile]]), damit Zurück/Vor funktionieren.
-function nav(hash) {
-  if (location.hash.slice(1) === hash) applyHash(); else location.hash = hash;
+// Navigation läuft über die Adresse (#ansichtLinks|ansichtRechts[|!0]), damit Zurück/Vor funktionieren.
+function hashOf() { return ui.panes.map(encodeURIComponent).join("|") + (ui.full != null ? "|!" + ui.full : ""); }
+function nav() {
+  const h = hashOf();
+  store.set("panes", ui.panes); store.set("active", ui.active);
+  if (location.hash.slice(1) === h) applyHash(); else location.hash = h;
 }
 function applyHash() {
-  const h = decodeURIComponent(location.hash.slice(1)) || store.get("tab", "timeline");
-  const parts = h.split(":");
+  const raw = location.hash.slice(1);
   ui.jump = null;
-  if (parts[0] === "c") ui.tab = "c:" + parts.slice(1).join(":");
-  else if (parts[0] === "d") { ui.tab = "d:" + parts[1]; if (parts[2]) ui.jump = `${parts[1]}-L${parts[2]}`; }
-  else ui.tab = parts[0];
-  store.set("tab", ui.tab);
+  if (raw) {
+    const parts = raw.split("|");
+    const fullPart = parts.find(p => p.startsWith("!"));
+    ui.full = fullPart ? +fullPart.slice(1) : null;
+    const vs = parts.filter(p => !p.startsWith("!")).map(decodeURIComponent);
+    const before = [...ui.panes];
+    if (vs.length === 1) ui.panes[ui.active] = vs[0]; else if (vs.length >= 2) ui.panes = [vs[0], vs[1]];
+    if (ui.hist) ui.panes.forEach((v, i) => { const h = ui.hist[i]; if (v !== before[i] && h.list[h.i].v !== v) histPush(i, v); });
+  }
+  ui.panes.forEach((v, i) => { const m = v.match(/^d:([^:]+):(\d+)$/); if (m && ui.pendingJump === i) ui.jump = { pane: i, id: `${m[1]}-L${m[2]}` }; });
+  ui.pendingJump = null;
+  store.set("panes", ui.panes);
   if (!model) return;
-  if (!ui.jump) window.scrollTo(0, 0);
   render();
 }
-function setTab(id) { nav(id); }
-function goto(at) {
+// Jede Spalte hat ihre eigene Historie (wie ein Browser), mit Scrollposition je Eintrag.
+function histInit() { ui.hist = ui.panes.map(v => ({ list: [{ v, y: 0 }], i: 0 })); }
+function histCan(p, d) { const h = ui.hist[p]; return h && h.i + d >= 0 && h.i + d < h.list.length; }
+function saveScroll(p) { const b = document.querySelector(`[data-pbody="${p}"]`); const h = ui.hist[p]; if (b && h) h.list[h.i].y = b.scrollTop; }
+function histPush(p, v) {
+  const h = ui.hist[p]; saveScroll(p);
+  if (h.list[h.i].v === v) return;
+  h.list = h.list.slice(0, h.i + 1); h.list.push({ v, y: 0 }); h.i++;
+  if (h.list.length > 100) { h.list.shift(); h.i--; }
+}
+function histGo(p, d) {
+  if (!histCan(p, d)) return;
+  saveScroll(p);
+  const h = ui.hist[p]; h.i += d;
+  ui.panes[p] = h.list[h.i].v; ui.restore[p] = h.list[h.i].y; ui.active = p;
+  nav();
+}
+function openView(v, pane) { histPush(pane, v); ui.panes[pane] = v; ui.active = pane; if (ui.full != null && ui.full !== pane) ui.full = null; nav(); }
+function setTab(id) { openView(id, ui.active); }
+// Links öffnen in derselben Spalte; mit Shift in der anderen (ausser bei voller Breite).
+function linkTarget(fromPane, other) {
+  const base = fromPane != null ? fromPane : ui.active;
+  return ui.full != null ? ui.full : (other ? 1 - base : base);
+}
+function goto(at, fromPane, other) {
   if (!files.some(x => x.key === at.file)) return;
-  nav(`d:${at.file}:${at.line}`);
+  const target = linkTarget(fromPane, other);
+  ui.pendingJump = target;
+  openView(`d:${at.file}:${at.line}`, target);
 }
 const atLink = at => { const f = files.find(x => x.key === at.file); return `<span class="lnk" data-goto="${at.file}:${at.line}">${esc(f ? f.label : at.file)}:${at.line}</span>`; };
 
@@ -720,6 +827,7 @@ function lanes() {
   return L;
 }
 function renderTimeline(main) {
+  ui.tlContainer = main;
   const { evs, eps } = visibleItems();
   const allLanes = lanes();
   const L = allLanes.filter(l => !ui.hiddenLanes.has(l));
@@ -754,7 +862,7 @@ function renderTimeline(main) {
     <div id="tl-wrap" class="${ui.whatif ? "whatif" : ""}"></div>
     ${changes ? `<div class="panel" style="margin-top:12px"><h2>Was-wäre-wenn: Änderungen (nur im Browser)</h2><ul>${changes}</ul></div>` : ""}
     ${!evs.length && !eps.length ? `<div class="empty">Noch keine Ereignisse. Markierung: <code>{Name = T+8 | Figur} Beschreibung</code> in den Notizen.</div>` : ""}`;
-  ui.full = [lo, hi];
+  ui.tlFull = [lo, hi];
   ui.tlArgs = [L, evs, eps, [lo, hi]];
   drawTimeline(...ui.tlArgs);
 }
@@ -762,10 +870,10 @@ function renderTimeline(main) {
 let rafPending = false;
 function redrawTimeline() {
   if (rafPending) return; rafPending = true;
-  requestAnimationFrame(() => { rafPending = false; if (ui.tab === "timeline" && ui.tlArgs && $("#tl-wrap")) drawTimeline(...ui.tlArgs); });
+  requestAnimationFrame(() => { rafPending = false; if (ui.tlArgs && $("#tl-wrap")) drawTimeline(...ui.tlArgs); });
 }
 function clampView(v) {
-  const [lo, hi] = ui.full || [v.t0, v.t1], full = hi - lo;
+  const [lo, hi] = ui.tlFull || [v.t0, v.t1], full = hi - lo;
   let span = Math.min(Math.max(v.t1 - v.t0, 0.25), full * 3);
   let t0 = (v.t0 + v.t1) / 2 - span / 2;
   t0 = Math.min(Math.max(t0, lo - full), hi + full - span);
@@ -870,7 +978,7 @@ function evTip(name) {
 function epochsAt(t) { return model.epochs.filter(e => e.res && !e.res.err && t >= e.res.start - 1e-9 && t <= e.res.end + 1e-9); }
 
 // ---------------------------------------------------------------- Figur
-function renderChar(main, id) {
+function renderChar(main, id, sub, pane) {
   const c = model.chars.get(id);
   if (!c) { main.innerHTML = `<div class="empty">Unbekannte Figur.</div>`; return; }
   const evs = model.events.filter(e => e.chars.includes(id)).sort((a, b) => (a.res?.start ?? 1e9) - (b.res?.start ?? 1e9));
@@ -892,17 +1000,17 @@ function renderChar(main, id) {
     sheet = sourceView(sub, { offset: c.sheet.startLine - 1, key: pf.key });
     if (c.sheet.auto) sheet = `<div class="owner">Aliase automatisch aus der Kopfzeile: ${c.aliases.map(esc).join(", ")} · noch keine <code>{Figur: …}</code>-Zeile</div>` + sheet;
   }
-  main.innerHTML = `<div class="grid2">
-    <div class="panel"><h2>${esc(id)}</h2>
-      <div class="muted" style="font-size:13px">Aliase: ${c.aliases.map(esc).join(", ")}${c.stories.length ? " · " + c.stories.map(esc).join(", ") : ""}
-      ${c.birth != null ? ` · * T${fmtT(c.birth)}` : ""}${c.death != null ? ` · † T${fmtT(c.death)}` : ""}</div>
-      <h3>Ereignisse</h3>
-      ${rows ? `<table><tr><th>Zeit</th><th>Alter</th><th>Epoche</th><th>Ereignis</th><th>Beschreibung</th><th>Status</th><th>Ort</th></tr>${rows}</table>` : `<div class="muted">Keine.</div>`}
-      <h3>Erwähnungen (${ms.length})</h3>
-      ${Object.entries(byFile).map(([k, list]) => `<div style="margin:8px 0 4px;font-weight:600">${esc(files.find(f => f.key === k).label)} · ${list.length}</div>
-        <ul class="plain">${list.slice(0, 80).map(m => `<li>${atLink(m)} <span class="muted">${esc(m.snip)}</span></li>`).join("")}${list.length > 80 ? `<li class="muted">… ${list.length - 80} weitere</li>` : ""}</ul>`).join("") || `<div class="muted">Keine.</div>`}
-    </div>
-    <div class="panel"><h2>Figurenblatt</h2>${sheet}</div></div>`;
+  const views = {
+    sheet: { label: "Blatt", html: sheet },
+    events: { label: `Timeline (${evs.length})`, html: rows ? `<table><tr><th>Zeit</th><th>Alter</th><th>Epoche</th><th>Ereignis</th><th>Beschreibung</th><th>Status</th><th>Ort</th></tr>${rows}</table>` : `<div class="muted">Keine Ereignisse.</div>` },
+    mentions: { label: `Erwähnungen (${ms.length})`, html: Object.entries(byFile).map(([k, list]) => `<div style="margin:8px 0 4px;font-weight:600">${esc(files.find(f => f.key === k).label)} · ${list.length}</div>
+        <ul class="plain">${list.slice(0, 200).map(m => `<li>${atLink(m)} <span class="muted">${esc(m.snip)}</span></li>`).join("")}${list.length > 200 ? `<li class="muted">… ${list.length - 200} weitere</li>` : ""}</ul>`).join("") || `<div class="muted">Keine.</div>` },
+  };
+  if (!views[sub]) sub = "sheet";
+  main.innerHTML = `<div class="chead"><h2 style="margin:0">${c.icon || ""} ${esc(id)}</h2>
+      <span class="muted" style="font-size:13px">${c.aliases.map(esc).join(", ")}${c.stories.length ? " · " + c.stories.map(esc).join(", ") : ""}${c.birth != null ? ` · * T${fmtT(c.birth)}` : ""}${c.death != null ? ` · † T${fmtT(c.death)}` : ""}</span></div>
+    <div class="controls seg">${Object.entries(views).map(([k, x]) => `<button data-csub="${pane}:${k}" class="${k === sub ? "on" : ""}">${esc(x.label)}</button>`).join("")}</div>
+    <div class="panel">${views[sub].html}</div>`;
 }
 
 // ---------------------------------------------------------------- Quellen
@@ -986,10 +1094,40 @@ function startEdit(ln) {
   ta.addEventListener("blur", () => finish(true));
 }
 document.addEventListener("dblclick", ev => {
-  const ln = ev.target.closest(".ln[data-edit]"); if (!ln || ui.editing || ev.target.closest("a,.lnk,.del")) return;
+  const ln = ev.target.closest(".ln[data-edit]"); if (!ln || ui.editing || ev.target.closest("a,.lnk,.acts")) return;
   ev.preventDefault(); startEdit(ln);
 });
+function startInsert(ln) {
+  const f = fileByRel(ln.dataset.file); if (!f || f.text == null) return;
+  const line = +ln.dataset.line, old = f.text.split("\n")[line - 1];
+  ui.editing = true;
+  const row = document.createElement("div"); row.className = "ln";
+  row.innerHTML = `<span class="no">+</span>`;
+  const ta = document.createElement("textarea"); ta.placeholder = "Neuer Absatz … (Enter speichert, Esc bricht ab)";
+  row.appendChild(ta); ln.after(row);
+  const fit = () => { ta.style.height = "auto"; ta.style.height = ta.scrollHeight + "px"; };
+  fit(); ta.focus(); ta.addEventListener("input", fit);
+  let done = false;
+  const finish = async save => {
+    if (done) return; done = true; ui.editing = false;
+    const val = ta.value;
+    if (save && val.trim()) {
+      // Im Manuskript trennt eine Leerzeile die Absätze; in Notizen reicht ein Zeilenumbruch.
+      const sep = f.kind === "script" && old.trim() ? "\n\n" : "\n";
+      ui.sel = { file: ln.dataset.file, line: line + sep.length };
+      await postEdit({ kind: "text", file: ln.dataset.file, line, old, new: old + sep + val, label: "eingefügt" });
+      await refreshNow();
+    } else { row.remove(); }
+  };
+  ta.addEventListener("keydown", e => {
+    if (e.key === "Escape") { e.preventDefault(); finish(false); }
+    else if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); finish(true); }
+  });
+  ta.addEventListener("blur", () => finish(true));
+}
 document.addEventListener("click", async ev => {
+  const add = ev.target.closest("[data-add]");
+  if (add) { if (!ui.editing) startInsert(add.closest(".ln")); return; }
   const del = ev.target.closest("[data-del]");
   if (del) {
     const ln = del.closest(".ln");
@@ -1000,11 +1138,11 @@ document.addEventListener("click", async ev => {
     return refreshNow();
   }
   const ln = ev.target.closest(".ln[data-edit]");
-  if (ln && !ui.editing && !ev.target.closest("a,.lnk,textarea")) {
+  if (ln && !ui.editing && !ev.target.closest("a,.lnk,textarea,.acts")) {
     const k = { file: ln.dataset.file, line: +ln.dataset.line };
     ui.sel = ui.sel && ui.sel.file === k.file && ui.sel.line === k.line ? null : k;
-    document.querySelectorAll(".ln.sel").forEach(e => { e.classList.remove("sel"); e.querySelector(".del")?.remove(); });
-    if (ui.sel) { ln.classList.add("sel"); ln.insertAdjacentHTML("beforeend", `<button class="del" data-del="1" title="Zeile löschen">🗑</button>`); }
+    document.querySelectorAll(".ln.sel").forEach(e => { e.classList.remove("sel"); e.querySelector(".acts")?.remove(); });
+    if (ui.sel) { ln.classList.add("sel"); ln.insertAdjacentHTML("beforeend", `<span class="acts"><button class="add" data-add="1" title="Neue Zeile danach">+</button><button class="del" data-del="1" title="Zeile löschen">−</button></span>`); }
   }
 });
 document.addEventListener("keydown", ev => { if (ev.key === "Escape" && ui.sel && !ui.editing) { ui.sel = null; render(); } });
@@ -1037,13 +1175,18 @@ async function writeDeltas() {
 
 // ---------------------------------------------------------------- Ereignisse
 document.addEventListener("click", ev => {
-  const t = ev.target.closest("[data-tab],[data-char],[data-ev],[data-goto],[data-pick],[data-story],[data-act],[data-dtopic]");
+  const paneEl = ev.target.closest("[data-pane]"); const fromPane = paneEl ? +paneEl.dataset.pane : null;
+  if (fromPane != null && fromPane !== ui.active && !ev.target.closest("[data-full]")) { ui.active = fromPane; store.set("active", fromPane); document.querySelectorAll(".pane").forEach(p => p.classList.toggle("active", +p.dataset.pane === fromPane)); }
+  const t = ev.target.closest("[data-tab],[data-char],[data-ev],[data-goto],[data-pick],[data-story],[data-act],[data-dtopic],[data-csub],[data-full],[data-hist]");
   if (!t) return;
   if (t.dataset.tab) return setTab(t.dataset.tab);
-  if (t.dataset.char) return setTab("c:" + t.dataset.char);
-  if (t.dataset.ev && !(ui.whatif && t.closest("#tl-wrap"))) { const it = model.table.get(t.dataset.ev); if (it) goto(it.at); return; }
-  if (t.dataset.goto) { const [file, line] = t.dataset.goto.split(":"); return goto({ file, line: +line }); }
+  if (t.dataset.char) return openView("c:" + t.dataset.char, linkTarget(fromPane, ev.shiftKey));
+  if (t.dataset.ev && !(ui.whatif && t.closest("#tl-wrap"))) { const it = model.table.get(t.dataset.ev); if (it) goto(it.at, fromPane, ev.shiftKey); return; }
+  if (t.dataset.goto) { const [file, line] = t.dataset.goto.split(":"); return goto({ file, line: +line }, fromPane, ev.shiftKey); }
   if (t.dataset.story) { ui.story = t.dataset.story; store.set("story", ui.story); ui.view = null; return render(); }
+  if (t.dataset.csub) { const [i, k] = t.dataset.csub.split(":"); const base = viewBase(ui.panes[+i]); return openView(base + "/" + k, +i); }
+  if (t.dataset.hist) { const [i, d] = t.dataset.hist.split(":").map(Number); return histGo(i, d); }
+  if (t.dataset.full !== undefined) { const i = +t.dataset.full; ui.full = ui.full === i ? null : i; ui.active = i; return nav(); }
   if (t.dataset.dtopic !== undefined) { ui.dtopic = t.dataset.dtopic || null; return render(); }
   if (t.dataset.act === "fit") { ui.view = null; return render(); }
   if (t.dataset.act === "reset") { ui.deltas = {}; return rebuild(); }
@@ -1056,6 +1199,34 @@ document.addEventListener("change", ev => {
   if (t.dataset.epoch) { t.checked ? ui.hiddenEpochs.delete(t.dataset.epoch) : ui.hiddenEpochs.add(t.dataset.epoch); store.set("hiddenEpochs", [...ui.hiddenEpochs]); return render(); }
   if (t.dataset.act === "whatif") { ui.whatif = t.checked; return render(); }
 });
+// Tabs in eine Spalte ziehen
+document.addEventListener("dragstart", ev => { const t = ev.target.closest("[data-tab]"); if (t) { ev.dataTransfer.setData("text/mosaik-view", t.dataset.tab); ev.dataTransfer.effectAllowed = "copy"; } });
+document.addEventListener("dragover", ev => {
+  const p = ev.target.closest(".pane"); if (!p || !ev.dataTransfer.types.includes("text/mosaik-view")) return;
+  ev.preventDefault(); document.querySelectorAll(".pane.drop").forEach(x => x !== p && x.classList.remove("drop")); p.classList.add("drop");
+});
+document.addEventListener("dragleave", ev => { const p = ev.target.closest(".pane"); if (p && !p.contains(ev.relatedTarget)) p.classList.remove("drop"); });
+document.addEventListener("drop", ev => {
+  const p = ev.target.closest(".pane"); const v = ev.dataTransfer.getData("text/mosaik-view");
+  document.querySelectorAll(".pane.drop").forEach(x => x.classList.remove("drop"));
+  if (!p || !v) return; ev.preventDefault(); openView(v, +p.dataset.pane);
+});
+// Spaltentrenner ziehen
+let gutterDrag = null;
+document.addEventListener("mousedown", ev => {
+  const g = ev.target.closest(".gutter"); if (!g) return;
+  const box = g.parentElement.getBoundingClientRect(); gutterDrag = { box, g }; g.classList.add("drag"); ev.preventDefault();
+});
+document.addEventListener("mousemove", ev => {
+  if (!gutterDrag) return;
+  ui.split = Math.min(0.85, Math.max(0.15, (ev.clientX - gutterDrag.box.left) / gutterDrag.box.width));
+  gutterDrag.g.parentElement.style.setProperty("--split", ui.split);
+});
+document.addEventListener("mouseup", () => {
+  if (!gutterDrag) return; gutterDrag.g.classList.remove("drag"); gutterDrag = null; store.set("split", ui.split);
+  if (ui.tlContainer && $("#tl-wrap")) renderTimeline(ui.tlContainer);
+});
+
 // Tooltip
 document.addEventListener("mousemove", ev => {
   const tip = $("#tip");
@@ -1101,11 +1272,11 @@ document.addEventListener("mousemove", ev => {
   if (drag.mode === "pan") { ui.view = clampView({ t0: drag.view.t0 - dt, t1: drag.view.t1 - dt }); redrawTimeline(); }
   else {
     ui.deltas[drag.name] = Math.round((drag.base + dt) * 4) / 4;
-    if (!rafPending) { rafPending = true; requestAnimationFrame(() => { rafPending = false; model.whatifModel = buildModelWithDeltas(); renderTimeline($("#main")); }); }
+    if (!rafPending) { rafPending = true; requestAnimationFrame(() => { rafPending = false; model.whatifModel = buildModelWithDeltas(); if (ui.tlContainer) renderTimeline(ui.tlContainer); }); }
   }
 });
 document.addEventListener("mouseup", () => { drag = null; });
-addEventListener("resize", () => { if (model && ui.tab === "timeline") renderTimeline($("#main")); });
+addEventListener("resize", () => { if (model && ui.tlContainer && $("#tl-wrap")) renderTimeline(ui.tlContainer); });
 
 // ---------------------------------------------------------------- Start + Live-Neuladen
 render = timed("render", render);
@@ -1140,6 +1311,7 @@ async function checkSelf() {
   }
   try { const r = await fetch("/api/ping", { cache: "no-store" }); ui.canEdit = r.ok && (await r.json()).edit === true; } catch { ui.canEdit = false; }
   applyHash();
+  histInit();
   addEventListener("hashchange", applyHash);
   try { for (const k of ["mosaik.scriptFile", "mosaik.notesFile"]) localStorage.removeItem(k); } catch {}   // Reste alter Versionen
   let lsKeys = []; try { lsKeys = Object.keys(localStorage).filter(k => k.startsWith("mosaik.")); } catch {}
