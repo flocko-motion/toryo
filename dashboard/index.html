@@ -122,10 +122,11 @@ tr.hl td { background: color-mix(in srgb, var(--accent) 18%, transparent); }
 .dd { color: #c9443a; text-decoration: line-through; background: color-mix(in srgb, #c9443a 14%, transparent); }
 .da { color: #2f8a40; background: color-mix(in srgb, #3f9b4f 18%, transparent); }
 @media (prefers-color-scheme: dark) { .da { color: #7fd08c; } .dd { color: #ef8a80; } }
-.ln.sel .hctl { right: 56px; }
+.ln.sel .hctl { right: 74px; }
 .hctl { position: absolute; right: 4px; top: 2px; display: flex; gap: 4px; z-index: 1; }
-.hctl button { border: none; border-radius: 4px; cursor: pointer; font-size: 13px; font-weight: 700; width: 22px; height: 20px; padding: 0; color: #fff; }
-.hctl .hok { background: #3f9b4f; } .hctl .hno { background: #c9443a; }
+.hctl button { border-radius: 10px; cursor: pointer; font-size: 11px; font-weight: 600; height: 20px; padding: 0 8px; background: var(--panel); font-family: -apple-system, sans-serif; }
+.hctl .hok { border: 1.5px solid #3f9b4f; color: #3f9b4f; } .hctl .hno { border: 1.5px solid #c9443a; color: #c9443a; }
+.hctl .hok:hover { background: #3f9b4f; color: #fff; } .hctl .hno:hover { background: #c9443a; color: #fff; }
 .src .ln.dl, .src .ln.hrow { position: relative; }
 .toast { position: fixed; bottom: 16px; right: 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; font-size: 13px; box-shadow: 0 4px 16px rgba(0,0,0,.15); z-index: 20; }
 .src .tag { font-size: 11px; color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; }
@@ -673,17 +674,28 @@ function wordDiff(a, b) {
   if (A.length * B.length > 250000) return `<span class="dd">${esc(a)}</span> <span class="da">${esc(b)}</span>`;
   const L = Array.from({ length: A.length + 1 }, () => new Uint16Array(B.length + 1));
   for (let i = A.length - 1; i >= 0; i--) for (let j = B.length - 1; j >= 0; j--) L[i][j] = A[i] === B[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
-  let i = 0, j = 0, out = "";
+  const ops = []; let i = 0, j = 0;
   while (i < A.length && j < B.length) {
-    if (A[i] === B[j]) { out += esc(A[i]); i++; j++; }
-    else if (L[i + 1][j] >= L[i][j + 1]) { out += `<span class="dd">${esc(A[i])}</span>`; i++; }
-    else { out += `<span class="da">${esc(B[j])}</span>`; j++; }
+    if (A[i] === B[j]) { ops.push(["=", A[i]]); i++; j++; }
+    else if (L[i + 1][j] >= L[i][j + 1]) ops.push(["-", A[i++]]);
+    else ops.push(["+", B[j++]]);
   }
-  while (i < A.length) out += `<span class="dd">${esc(A[i++])}</span>`;
-  while (j < B.length) out += `<span class="da">${esc(B[j++])}</span>`;
+  while (i < A.length) ops.push(["-", A[i++]]);
+  while (j < B.length) ops.push(["+", B[j++]]);
+  // Blockweise: aufeinanderfolgende Änderungen (auch über einzelne Leerzeichen hinweg)
+  // zusammenfassen: erst alles Gelöschte, dann alles Neue.
+  let out = "", del = "", ins = "";
+  for (let k = 0; k < ops.length; k++) {
+    const [t, x] = ops[k];
+    if (t === "-") del += x;
+    else if (t === "+") ins += x;
+    else if (/^\s+$/.test(x) && (del || ins) && ops.slice(k + 1).find(o => o[0] !== "=" || !/^\s+$/.test(o[1]))?.[0] !== "=") { del += x; ins += x; }
+    else { if (del || ins) { out += (del ? `<span class="dd">${esc(del)}</span>` : "") + (ins ? `${del ? " " : ""}<span class="da">${esc(ins)}</span>` : ""); del = ins = ""; } out += esc(x); }
+  }
+  if (del || ins) out += (del ? `<span class="dd">${esc(del)}</span>` : "") + (ins ? `${del ? " " : ""}<span class="da">${esc(ins)}</span>` : "");
   return out;
 }
-function hunkCtl(rel, k) { return `<span class="hctl"><button class="hok" data-hunk="${esc(rel)}|${k}|approve" title="Übernehmen (Commit)">✓</button><button class="hno" data-hunk="${esc(rel)}|${k}|reject" title="Verwerfen">✗</button></span>`; }
+function hunkCtl(rel, k) { return `<span class="hctl"><button class="hok" data-hunk="${esc(rel)}|${k}|approve" title="Änderung übernehmen (Commit)">✓ übernehmen</button><button class="hno" data-hunk="${esc(rel)}|${k}|reject" title="Änderung verwerfen">✗ verwerfen</button></span>`; }
 function sourceView(f, opts = {}) {
   const off = opts.offset || 0, realKey = opts.key || f.key;
   const edit = canEditText(f);

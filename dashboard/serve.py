@@ -197,7 +197,7 @@ def diff_hunks(rel):
         out = git("diff", "--no-color", "-U0", "HEAD", "--", rel).decode(errors="replace")
     except RuntimeError:
         return []
-    hunks, cur = [], None
+    hunks, cur, last = [], None, None
     for line in out.split("\n"):
         m = DIFF_RE.match(line)
         if m:
@@ -206,16 +206,20 @@ def diff_hunks(rel):
                    "newStart": int(ns), "newCount": int(nc) if nc is not None else 1, "old": [], "new": []}
             hunks.append(cur)
         elif cur is not None and line.startswith("-") and not line.startswith("---"):
-            cur["old"].append(line[1:])
+            cur["old"].append(line[1:]); last = "old"
         elif cur is not None and line.startswith("+") and not line.startswith("+++"):
-            cur["new"].append(line[1:])
+            cur["new"].append(line[1:]); last = "new"
+        elif cur is not None and line.startswith("\\"):
+            cur[last + "NoEol"] = True    # "\ No newline at end of file"
     return hunks
 
 
 def hunk_patch(rel, h):
     oc, nc = len(h["old"]), len(h["new"])
     head = f"@@ -{h['oldStart']}{'' if oc == 1 else ',' + str(oc)} +{h['newStart']}{'' if nc == 1 else ',' + str(nc)} @@"
-    body = "".join("-" + l + "\n" for l in h["old"]) + "".join("+" + l + "\n" for l in h["new"])
+    noeol = "\\ No newline at end of file\n"
+    body = "".join("-" + l + "\n" for l in h["old"]) + (noeol if h.get("oldNoEol") and h["old"] else "")
+    body += "".join("+" + l + "\n" for l in h["new"]) + (noeol if h.get("newNoEol") and h["new"] else "")
     return (f"diff --git a/{rel} b/{rel}\n--- a/{rel}\n+++ b/{rel}\n{head}\n{body}").encode()
 
 
