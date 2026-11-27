@@ -28,6 +28,8 @@ Konventionen im .txt (kein zusaetzliches Markup noetig):
   - Zeile, die mit %% beginnt = Notiz (%% TODO: ... = offene Aufgabe), und
     %%...%% mitten im Satz = kurze Notiz: werden beim Build entfernt; offene
     TODOs erzeugen eine Warnung.
+  - {Setup Name} / {Payoff Name} = Setup und Payoff fuer die Pruefung im
+    Dashboard, werden beim Build entfernt.
   - {Name = Zeit | Figur} irgendwo im Text = Zeitmarke fuer die Timeline des
     Dashboards (Szene oder Moment in einer Szene), wird beim Build entfernt.
 """
@@ -467,6 +469,7 @@ def main() -> int:
     raw = TAG_LINE_RE.sub("", raw)   # Navigations-Tags entfernen
     raw = strip_inline_tags(raw, figure_aliases(here.parent))   # wort[Figur]-Tags entfernen
     raw = re.sub(r"[ \t]?\{[^{}\n]*=[^{}\n]*\}", "", raw)    # Zeitmarken entfernen
+    raw = re.sub(r"[ \t]?\{(?:Setup|Payoff)\s+[^{}\n]+\}", "", raw)   # Setup/Payoff entfernen
 
     lines = raw.split("\n")
     head, body_start = parse_head(lines)

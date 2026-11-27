@@ -138,6 +138,7 @@ tr.hl td { background: color-mix(in srgb, var(--accent) 18%, transparent); }
 .src .tx.note.todo { border-left-color: #d7843a; background: color-mix(in srgb, #d7843a 18%, transparent); }
 .nicon { margin-right: 6px; }
 .inote { font-family: -apple-system, sans-serif; font-size: 12px; background: color-mix(in srgb, #d6b03c 22%, transparent); border-radius: 3px; padding: 0 4px; }
+.help table { margin-bottom: 8px; } .help td code { font-size: 12px; } .help li { margin: 3px 0; }
 .itag { font-size: 10px; color: var(--muted); vertical-align: super; font-family: -apple-system, sans-serif; margin-left: 1px; }
 .src .tag { font-size: 11px; color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; }
 sup.fn a { font-size: 11px; }
@@ -204,7 +205,7 @@ function restOf(raw, end) {
 }
 
 function parseMarkers(files) {
-  const res = { events: [], epochs: [], sources: [], decisions: [], figures: [], owners: {}, warnings: [] };
+  const res = { events: [], epochs: [], sources: [], decisions: [], figures: [], setups: [], owners: {}, warnings: [] };
   for (const f of files) {
     if (!f.text) continue;
     // Manuskripte: nur Ereignisse und Epochen (Szenen auf der Timeline), keine Figuren/Quellen-Definitionen
@@ -220,6 +221,7 @@ function parseMarkers(files) {
         const desc = restOf(L.raw, m.index + m[0].length) || L.raw.slice(0, m.index).replace(/^#+\s*/, "").replace(/^[-*]\s*/, "").trim();
         const status = lineStatus(L.raw);
         let mm;
+        if ((mm = body.match(/^(Setup|Payoff)\s+(.+)$/))) { res.setups.push({ type: mm[1], name: mm[2].trim(), at, desc }); continue; }
         if (f.kind === "script" && !/=/.test(body)) continue;
         if ((mm = body.match(/^Besitzer:\s*(.+)$/))) { res.owners[f.key] = mm[1].trim(); continue; }
         if ((mm = body.match(/^Figur:\s*(.+)$/))) {
@@ -412,6 +414,17 @@ function buildModel(files) {
     if ((f.role === "plot" || f.kind === "script") && ev.chars.includes("Welt")) warnings.push({ kind: "Ebene", text: `„${ev.name}“ ist ein Weltereignis in einer Plot-Datei; gehört nach world.md`, at: ev.at });
   }
 
+  // Setup/Payoff: jedes Setup braucht einen Payoff und umgekehrt; im selben Manuskript nicht vor dem Setup.
+  const byName = {};
+  for (const x of P.setups) (byName[x.name] = byName[x.name] || { Setup: [], Payoff: [] })[x.type].push(x);
+  const fileOrder = k => files.findIndex(f => f.key === k);
+  for (const [name, g] of Object.entries(byName)) {
+    if (g.Setup.length && !g.Payoff.length) warnings.push({ kind: "Setup ohne Payoff", text: name, at: g.Setup[0].at });
+    if (g.Payoff.length && !g.Setup.length) warnings.push({ kind: "Payoff ohne Setup", text: name, at: g.Payoff[0].at });
+    for (const pf of g.Payoff) for (const st of g.Setup)
+      if (pf.at.file === st.at.file && pf.at.line < st.at.line) warnings.push({ kind: "Payoff vor Setup", text: `${name}: Payoff Z. ${pf.at.line}, Setup erst Z. ${st.at.line}`, at: pf.at });
+  }
+
   // Lebensdaten und Prüfung „handelt nach Tod“.
   for (const c of chars.values()) {
     const mine = P.events.filter(e => !e.hidden && e.chars.includes(c.id) && e.res && !e.res.err);
@@ -459,7 +472,7 @@ function buildModel(files) {
     if (o) o.replacedBy = d.name; else warnings.push({ kind: "Entscheidung", text: `${d.name} ersetzt unbekannte „${d.replaces}“`, at: d.at });
   }
 
-  return { events: P.events, epochs: P.epochs, table, chars, aliasIdx, sources, decisions: P.decisions, owners: P.owners, warnings };
+  return { setups: byName, events: P.events, epochs: P.epochs, table, chars, aliasIdx, sources, decisions: P.decisions, owners: P.owners, warnings };
 }
 
 function fmtT(t) {
@@ -789,7 +802,7 @@ function tabList() {
   // Zeile 1: Florians Manuskripte und die Ansichten
   const t = [];
   for (const f of files) if (!isCharFile(f) && /Florian/.test(ownerOf(f))) t.push({ id: "d:" + f.key, label: (f.kind === "script" ? "📖 " : "") + f.label, missing: f.text == null });
-  t.push({ id: "timeline", label: "⏱️ Timeline" }, { id: "sources", label: "📚 Quellen" }, { id: "checks", label: "🔍 Prüfung", badge: model.warnings.length + openTodos().length }, { id: "git", label: "🕓 Verlauf" });
+  t.push({ id: "timeline", label: "⏱️ Timeline" }, { id: "sources", label: "📚 Quellen" }, { id: "checks", label: "🔍 Prüfung", badge: model.warnings.length + openTodos().length }, { id: "git", label: "🕓 Verlauf" }, { id: "help", label: "❓ Hilfe" });
   // Zeile 2: Ensemble und Figuren
   t.push({ br: true });
   const ens = files.find(f => f.role === "ensemble"); if (ens) t.push({ id: "d:" + ens.key, label: "🎭 Ensemble" });
@@ -905,6 +918,7 @@ function render() {
     else if (b === "decisions") renderDecisions(body);
     else if (b === "checks") renderChecks(body);
     else if (b === "git") renderGit(body);
+    else if (b === "help") renderHelp(body);
     else if (b.startsWith("c:")) renderChar(body, b.slice(2), (v.split("/")[1] || "sheet"), i);
     if (ui.restore[i] != null) { body.scrollTop = ui.restore[i]; ui.restore[i] = null; }
     else if (sameView) body.scrollTop = y;
@@ -1293,10 +1307,76 @@ async function undoLast() {
   await revertCommit(c);
 }
 
+// ---------------------------------------------------------------- Hilfe
+function renderHelp(main) {
+  const row = (syn, what) => `<tr><td style="white-space:nowrap"><code>${esc(syn)}</code></td><td>${what}</td></tr>`;
+  main.innerHTML = `<div class="panel help">
+  <h2>Hilfe</h2>
+  <p class="muted">Der Text ist Quellcode: Markierungen sind Arbeitsmaterial für das Dashboard. Alles in <code>{…}</code>, <code>[…]</code> und <code>%%</code> verschwindet beim Bauen (<code>make</code>) aus dem Buch.</p>
+
+  <h3>Im Manuskript</h3>
+  <table>
+    ${row("# Teil I: Krieg", "Teil (Überschrift)")}
+    ${row("## Das Umspannwerk", "Szene. Teile und Szenen erscheinen in der Sprung-Auswahl der Spalte.")}
+    ${row("%% Notiz", "Notiz, ganze Zeile (gelb)")}
+    ${row("%% TODO: Übergang schreiben", "Offene Aufgabe (orange). Liste aller TODOs oben im Tab Prüfung; <code>make</code> warnt, solange welche offen sind.")}
+    ${row("… lief %%Farbe prüfen%% über …", "Kurze Notiz mitten im Satz")}
+    ${row("die Biologin[Merian]", "Freie Umschreibung einer Figur verlinken, auch <code>sie[Merian]</code>, <code>er[Hogarth]</code>. Nur bekannte Aliase.")}
+    ${row("[kessler]", "Allein auf einer Zeile: Figur des folgenden Absatzes")}
+    ${row("[https://…]", "Fußnote. Die Ziffer im Dashboard springt zur Quelle im Tab Quellen; die Beschreibung steht in <code>notes/sources.md</code>.")}
+    ${row("{Explosion = Krieg.anfang+0.5 | Cairns}", "Zeitmarke: dieser Moment auf der Timeline, in der Spur der Figur. An einer Szenenüberschrift oder mitten im Text, auch mehrere pro Szene.")}
+    ${row("{Setup Gewehr} … {Payoff Gewehr}", "Setup und Payoff. Die Prüfung meldet Setups ohne Payoff, Payoffs ohne Setup und Payoffs vor ihrem Setup.")}
+  </table>
+
+  <h3>Zeitangaben (Tōryō-Zeit)</h3>
+  <p>T+0 ist der Moment, in dem der Leser liest. Es gibt keine Jahreszahlen.</p>
+  <table>
+    ${row("T+8, T-14", "absolut")}
+    ${row("~T+65", "ungefähr (vererbt sich auf alles, was daran hängt)")}
+    ${row("T+8..T+10", "Zeitraum")}
+    ${row("Krieg+2, Krieg.ende-0.5", "relativ zu einem anderen Ereignis oder einer Epoche (ohne Zusatz: Anfang)")}
+    ${row("{Lien.geburt = T-13 | Lien | *}", "Geburt (<code>*</code>) oder Tod (<code>†</code>) einer Figur")}
+    ${row("{Epoche Krieg = T+9..T+12 | rot}", "Epoche: farbige Zone auf der Timeline, zugleich Anker")}
+  </table>
+
+  <h3>In den Notizen</h3>
+  <table>
+    ${row("{Name = Zeit | Figur, Figur}", "Ereignis. Mit Figuren in die Plot-Dateien, mit <code>Welt</code> nach <code>notes/world.md</code>.")}
+    ${row("# Merian {Figur: Merian, die Biologin | Tōryō, Lichen | 👩🏼}", "Erste Zeile einer Figurendatei <code>notes/characters/&lt;name&gt;.md</code>: Aliase | Geschichten | Symbol. Klein geschriebene Aliase gelten nur in ihrer Geschichte.")}
+    ${row("### Titel\n{Quelle | https://… | verifiziert 27.11.2026}", "Eintrag in <code>notes/sources.md</code>, darunter die Beschreibung")}
+    ${row("{Entscheidung name | Datum | Thema}", "Eintrag im Entscheidungsprotokoll <code>notes/decisions.md</code>")}
+    ${row("{Besitzer: Claude}", "Kopf jeder Notizdatei: wem sie gehört")}
+  </table>
+
+  <h3>Spalten und Navigation</h3>
+  <ul>
+    <li>Zwei Spalten. Tab <b>in eine Spalte ziehen</b> oder anklicken (öffnet in der aktiven Spalte, hell umrandet). Trenner in der Mitte verschiebbar, ⤢ gibt einer Spalte die volle Breite.</li>
+    <li>Links öffnen in <b>derselben</b> Spalte, mit <b>Shift-Klick</b> in der anderen. ◀ ▶ in jeder Spalte: eigene Historie mit Scrollposition.</li>
+    <li>Ereignis- und Epochennamen im Text öffnen die Timeline an dieser Stelle; in der Timeline führt ein Klick auf ein Ereignis zur Fundstelle.</li>
+    <li>Timeline: Zoomen mit Pinch oder Cmd + Scrollen, verschieben durch Ziehen. „Was-wäre-wenn“ an, Ereignisse ziehen, dann „In die Notizen schreiben“.</li>
+  </ul>
+
+  <h3>Bearbeiten</h3>
+  <ul>
+    <li><b>Klick</b> wählt einen Absatz, <b>Shift-Klick</b> einen Bereich. <b>Doppelklick</b> bearbeitet: Enter speichert, Shift+Enter bricht die Zeile um, Esc bricht ab.</li>
+    <li><b>+</b> fügt nach der Auswahl ein (Enter speichert, auch leer), <b>−</b> löscht (zweimal klicken), <b>≡</b> führt einen Bereich zu einem Absatz zusammen.</li>
+    <li>Jede Änderung wird sofort ein eigener Commit. <b>↶ Rückgängig</b> oben nimmt die letzte zurück, der Tab <b>🕓 Verlauf</b> listet alle und rollt einzelne zurück.</li>
+    <li><b>Unkommittierte Änderungen</b>, z. B. von Claude, erscheinen als Diff (rot entfernt, grün neu). Pro Block <b>✓ übernehmen</b> (Commit) oder <b>✗ verwerfen</b>.</li>
+  </ul>
+
+  <h3>Mit Claude</h3>
+  <ul>
+    <li>Das Dashboard meldet laufend, was du offen, sichtbar und markiert hast. Sag im Chat einfach „formulier das um“: Claude liest den Kontext, ändert die Datei direkt, und du entscheidest hier mit ✓ oder ✗.</li>
+    <li>Es darf nur ein Dashboard gleichzeitig offen sein (ein Kontext).</li>
+  </ul>
+  </div>`;
+}
+
 // ---------------------------------------------------------------- Prüfung
 function openTodos() {
   const out = [];
-  for (const f of files) if (f.text) f.text.split("\n").forEach((l, i) => {
+  for (const f of files) if (f.text) f.text.split("\n").forEach((raw, i) => {
+    const l = raw.replace(/`[^`]*`/g, "");   // Beispiele in Code-Spans zählen nicht
     const m = l.match(/^\s*%%\s?TODO\b:?\s*(.*)$/i) || l.match(/%%\s*TODO\b:?\s*([^%\n]*)%%/i);
     if (m) out.push({ file: f.key, line: i + 1, text: m[1].trim() });
   });
