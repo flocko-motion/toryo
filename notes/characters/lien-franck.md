@@ -1,4 +1,4 @@
-# Lien Franck {Figur: Lien, Franck, Lien Franck, Kommissarin Franck | Lichen | 👩🏻}
+# Lien Franck {Figur: Lien, Franck, Kommissarin Franck | Lichen | 👩🏻}
 
 {Besitzer: Florian + Claude}
 
