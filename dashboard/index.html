@@ -93,7 +93,9 @@ tr.hl td { background: color-mix(in srgb, var(--accent) 18%, transparent); }
   font-family: ui-monospace, Menlo, monospace; user-select: none; }
 .src .tx { flex: 1; min-width: 0; overflow-wrap: anywhere; white-space: pre-wrap; }
 .src.prose .tx { font-family: "Iowan Old Style", Georgia, serif; font-size: 16px; line-height: 1.6; }
-.src .h1 { font-size: 22px; font-weight: 700; } .src .h2 { font-size: 18px; font-weight: 700; margin-top: 8px; }
+.src .h1 { font-size: 22px; font-weight: 700; }
+.src.prose .h1, .src.prose .h2, .src.prose .h3 { margin-top: 18px; }
+.scenes { font: inherit; font-size: 12px; max-width: 45%; background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; } .src .h2 { font-size: 18px; font-weight: 700; margin-top: 8px; }
 .src .h3 { font-size: 16px; font-weight: 650; } .src .h4 { font-weight: 600; }
 .src del { color: var(--strike); }
 .src .ln[data-edit] { cursor: pointer; position: relative; }
@@ -670,7 +672,7 @@ function sourceView(f, opts = {}) {
       body = id ? `<span class="tag lnk" data-char="${esc(id)}">${esc(t)}</span>` : `<span class="tag">${esc(t)}</span>`;
     }
     else {
-      const h = !prose && raw.match(/^(#{1,4})\s+(.*)$/);
+      const h = raw.match(/^(#{1,4})\s+(.*)$/);
       if (h) { cls = "h" + h[1].length; body = inlineMd(h[2], ctx); }
       else body = inlineMd(raw, ctx) || "&nbsp;";
     }
@@ -705,6 +707,32 @@ function tabList() {
   t.push({ id: "decisions", label: "⚖️ Entscheidungen" });
   return t;
 }
+// Szenen = Überschriften (#, ##, ###) im Manuskript
+function scenesOf(f) {
+  if (!f || f.text == null) return [];
+  const out = [];
+  f.text.split("\n").forEach((l, i) => { const m = l.match(/^(#{1,3})\s+(.*)$/); if (m) out.push({ line: i + 1, level: m[1].length, title: m[2].trim() }); });
+  return out;
+}
+function sceneSelect(i) {
+  const b = viewBase(ui.panes[i]); if (!b.startsWith("d:")) return "";
+  const f = files.find(x => x.key === b.slice(2)); if (!f || f.kind !== "script") return "";
+  const sc = scenesOf(f); if (!sc.length) return "";
+  return `<select class="scenes" data-scenes="${i}" title="Zu einer Szene springen"><option value="">Szene …</option>${sc.map(x => `<option value="${x.line}">${"\u2003".repeat(x.level - 1)}${esc(x.title)}</option>`).join("")}</select>`;
+}
+function scrollPaneToLine(i, key, line) {
+  const body = document.querySelector(`[data-pbody="${i}"]`); const el = body && body.querySelector(`[id="${key}-L${line}"]`);
+  if (el) body.scrollTop = el.offsetTop - body.offsetTop - 4;
+}
+// Beim Scrollen die aktuelle Szene im Auswahlfeld anzeigen
+document.addEventListener("scroll", ev => {
+  const body = ev.target.closest && ev.target.closest(".pbody"); if (!body) return;
+  const i = +body.dataset.pbody, sel = document.querySelector(`[data-scenes="${i}"]`); if (!sel) return;
+  const top = body.scrollTop + 40; let cur = "";
+  for (const o of sel.options) { if (!o.value) continue; const el = body.querySelector(`[id$="-L${o.value}"]`); if (el && el.offsetTop - body.offsetTop <= top) cur = o.value; }
+  if (sel.value !== cur) sel.value = cur;
+}, true);
+
 // ---------------------------------------------------------------- Bereiche (zwei Spalten)
 // Jede Spalte zeigt eine Ansicht: "timeline", "sources", "checks", "decisions",
 // "d:<datei>[:zeile]" oder "c:<figur>[/blatt|events|mentions]". Tabs öffnen in der
@@ -761,7 +789,7 @@ function render() {
   [0, 1].forEach(i => {
     const pane = panesEl.querySelector(`[data-pane="${i}"]`);
     pane.classList.toggle("active", i === ui.active);
-    pane.querySelector(".phead").innerHTML = `<button class="pbtn" data-hist="${i}:-1" title="Zurück" ${histCan(i, -1) ? "" : "disabled"}>◀</button><button class="pbtn" data-hist="${i}:1" title="Vor" ${histCan(i, 1) ? "" : "disabled"}>▶</button><span class="ptitle">${esc(viewTitle(ui.panes[i]))}</span>
+    pane.querySelector(".phead").innerHTML = `<button class="pbtn" data-hist="${i}:-1" title="Zurück" ${histCan(i, -1) ? "" : "disabled"}>◀</button><button class="pbtn" data-hist="${i}:1" title="Vor" ${histCan(i, 1) ? "" : "disabled"}>▶</button><span class="ptitle">${esc(viewTitle(ui.panes[i]))}</span>${sceneSelect(i)}
         <button class="pbtn" data-full="${i}" title="${full === i ? "Zurück auf Spaltenbreite" : "Volle Breite"}">${full === i ? "⤡" : "⤢"}</button>`;
     if (full != null && full !== i) return;
     const v = ui.panes[i], key = v + "#" + ui.dataVersion;
@@ -1336,6 +1364,7 @@ document.addEventListener("click", ev => {
 });
 document.addEventListener("change", ev => {
   const t = ev.target;
+  if (t.dataset.scenes !== undefined) { const i = +t.dataset.scenes, b = viewBase(ui.panes[i]); if (t.value) scrollPaneToLine(i, b.slice(2), +t.value); return; }
   if (t.dataset.gitdash !== undefined) { gitState.onlyDash = t.checked; return rerender(); }
   if (t.dataset.status) { ui.showStatus[t.dataset.status] = t.checked; store.set("showStatus", ui.showStatus); return rerender(); }
   if (t.dataset.lane) { t.checked ? ui.hiddenLanes.delete(t.dataset.lane) : ui.hiddenLanes.add(t.dataset.lane); store.set("hiddenLanes", [...ui.hiddenLanes]); return rerender(); }
