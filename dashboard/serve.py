@@ -61,21 +61,22 @@ def git(*args, input=None, env=None):
     return res.stdout
 
 
-def replace_once(text, old, new_lines):
-    """Ersetzt den Zeilenblock `old` (eine oder mehrere Zeilen, muss genau einmal
-    vorkommen). new_lines=None loescht."""
+def replace_once(text, old, new_lines, hint=None):
+    """Ersetzt den Zeilenblock `old` (eine oder mehrere Zeilen). Kommt er mehrfach vor
+    (z. B. Leerzeilen), entscheidet die Zeilennummer `hint`: das naechstgelegene
+    Vorkommen. Ohne hint muss er eindeutig sein. new_lines=None loescht."""
     lines = text.split("\n")
     block = old.split("\n")
     n = len(block)
     idx = [i for i in range(len(lines) - n + 1) if lines[i:i + n] == block]
-    if len(idx) != 1:
+    if not idx or (len(idx) > 1 and hint is None):
         return None
-    i = idx[0]
+    i = min(idx, key=lambda k: abs(k + 1 - hint)) if len(idx) > 1 else idx[0]
     lines[i:i + n] = [] if new_lines is None else new_lines
     return "\n".join(lines)
 
 
-def commit_line(rel, old, new_lines, message):
+def commit_line(rel, old, new_lines, message, hint=None):
     """Committet die Aenderung isoliert. Gibt (True, hash) oder (False, Grund) zurueck."""
     try:
         head = git("rev-parse", "HEAD").decode().strip()
@@ -86,7 +87,7 @@ def commit_line(rel, old, new_lines, message):
         return False, "Datei ist noch nicht im Git; nur gespeichert"
     mode, _, old_blob = entry[0], entry[1], entry[2]
     head_text = git("cat-file", "blob", old_blob).decode()
-    new_text = replace_once(head_text, old, new_lines)
+    new_text = replace_once(head_text, old, new_lines, hint)
     if new_text is None:
         return False, "Zeile ist im letzten Commit nicht eindeutig vorhanden (unkommittierte Änderung?); nur gespeichert"
     blob = git("hash-object", "-w", "--stdin", input=new_text.encode()).decode().strip()
@@ -103,7 +104,7 @@ def commit_line(rel, old, new_lines, message):
         git("update-index", "--cacheinfo", f"{mode},{blob},{rel}")
     elif staged:
         st_text = git("cat-file", "blob", staged[1]).decode()
-        st_new = replace_once(st_text, old, new_lines)
+        st_new = replace_once(st_text, old, new_lines, hint)
         if st_new is not None:
             b2 = git("hash-object", "-w", "--stdin", input=st_new.encode()).decode().strip()
             git("update-index", "--cacheinfo", f"{mode},{b2},{rel}")
@@ -410,7 +411,7 @@ class Handler(SimpleHTTPRequestHandler):
             lines[line - 1:line - 1 + n] = [] if new_lines is None else new_lines
             path.write_text("\n".join(lines), encoding="utf-8")
             what = (f"{n} Zeilen gelöscht" if n > 1 else "gelöscht") if new is None else (label or "bearbeitet")
-            ok, info = commit_line(str(path.relative_to(ROOT)), old, new_lines, f"dashboard: {rel}:{line} {what}")
+            ok, info = commit_line(str(path.relative_to(ROOT)), old, new_lines, f"dashboard: {rel}:{line} {what}", hint=line)
         return self.send_json(200, {"saved": True, "committed": ok, "info": info})
 
 
