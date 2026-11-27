@@ -225,7 +225,23 @@ def hunk_patch(rel, h):
 
 def apply_hunk(rel, h, action):
     """approve: genau diesen Hunk committen (Arbeitskopie hat ihn schon).
-    reject: diesen Hunk in der Arbeitskopie zuruecknehmen (kein Commit)."""
+    reject: diesen Hunk in der Arbeitskopie zuruecknehmen (kein Commit).
+    Neue Dateien: approve committet die ganze Datei; verwerfen geht nur von Hand."""
+    if h.get("newFile"):
+        if action != "approve":
+            return False, "Neue Datei: Verwerfen bitte von Hand (Datei löschen)."
+        head = git("rev-parse", "HEAD").decode().strip()
+        blob = git("hash-object", "-w", "--", rel).decode().strip()
+        with tempfile.TemporaryDirectory() as tmp:
+            env = {"GIT_INDEX_FILE": os.path.join(tmp, "index")}
+            git("read-tree", "HEAD", env=env)
+            git("update-index", "--add", "--cacheinfo", f"100644,{blob},{rel}", env=env)
+            tree = git("write-tree", env=env).decode().strip()
+        commit = git("commit-tree", tree, "-p", head, "-m", f"dashboard: {rel} neu übernommen").decode().strip()
+        git("update-ref", "HEAD", commit, head)
+        if not git("ls-files", "-s", "--", rel).decode().strip():   # echten Index nachziehen, sonst erscheint sie als gelöscht
+            git("update-index", "--add", "--cacheinfo", f"100644,{blob},{rel}")
+        return True, commit[:8]
     current = {(x["oldStart"], x["newStart"], tuple(x["old"]), tuple(x["new"])) for x in diff_hunks(rel)}
     if (h["oldStart"], h["newStart"], tuple(h["old"]), tuple(h["new"])) not in current:
         return False, "Die Änderung hat sich inzwischen verändert; bitte neu laden."
@@ -313,7 +329,15 @@ class Handler(SimpleHTTPRequestHandler):
             except RuntimeError:
                 out = ""
             files = [f for f in out.split("\n") if f]
-            return self.send_json(200, {"diffs": {f: diff_hunks(f) for f in files}})
+            diffs = {f: diff_hunks(f) for f in files}
+            try:
+                new = git("ls-files", "--others", "--exclude-standard", "--", *LOG_PATHS).decode().split("\n")
+            except RuntimeError:
+                new = []
+            for f in [x for x in new if x and path_ok_for_revert(x)]:
+                lines = (ROOT / f).read_text(encoding="utf-8").split("\n")
+                diffs[f] = [{"oldStart": 0, "oldCount": 0, "newStart": 1, "newCount": len(lines), "old": [], "new": lines, "newFile": True}]
+            return self.send_json(200, {"diffs": diffs})
         if self.path.startswith("/api/diff"):
             m = re.search(r"file=([^&]+)", self.path)
             from urllib.parse import unquote

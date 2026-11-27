@@ -750,6 +750,7 @@ function wordDiff(a, b) {
 function hunkCtl(rel, k) {
   const h = (ui.diffs[rel] || [])[k], o = h ? h.old.length : 0, n = h ? h.new.length : 0;
   const what = o && n ? `${o} → ${n} Zeile${n === 1 ? "" : "n"}` : n ? `+${n} Zeile${n === 1 ? "" : "n"}` : `−${o} Zeile${o === 1 ? "" : "n"}`;
+  if (h && h.newFile) return `<span class="hctl" data-hk="${k}"><span class="hwhat">Neue Datei (${n} Zeilen)</span><button class="hok" data-hunk="${esc(rel)}|${k}|approve" title="Die neue Datei übernehmen (Commit)">✓ Datei übernehmen</button></span>`;
   return `<span class="hctl" data-hk="${k}"><span class="hwhat">Block: ${what}</span><button class="hok" data-hunk="${esc(rel)}|${k}|approve" title="Den ganzen markierten Block übernehmen (Commit)">✓ übernehmen</button><button class="hno" data-hunk="${esc(rel)}|${k}|reject" title="Den ganzen markierten Block verwerfen">✗ verwerfen</button></span>`;
 }
 function sourceView(f, opts = {}) {
