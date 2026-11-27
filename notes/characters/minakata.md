@@ -1,4 +1,4 @@
-# Minakata {Figur: Minakata | Lichen | 🧑🏻}
+# Midori Minakata {Figur: Minakata, Midori | Lichen | 👩🏻‍🔬}
 
 {Besitzer: Florian + Claude}
 
