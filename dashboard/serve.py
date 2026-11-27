@@ -419,9 +419,25 @@ class Handler(SimpleHTTPRequestHandler):
         return self.send_json(200, {"saved": True, "committed": ok, "info": info})
 
 
+def watch_self():
+    """Startet den Server neu, wenn sich serve.py aendert (kein manueller Neustart noetig)."""
+    me = Path(__file__).resolve()
+    start = me.stat().st_mtime
+    while True:
+        time.sleep(1)
+        try:
+            if me.stat().st_mtime != start:
+                print("serve.py geändert, starte neu …", flush=True)
+                os.execv(sys.executable, [sys.executable, str(me), *sys.argv[1:]])
+        except OSError:
+            pass
+
+
 def main():
     port = int(sys.argv[1]) if len(sys.argv) > 1 else 8000
+    ThreadingHTTPServer.allow_reuse_address = True
     srv = ThreadingHTTPServer(("127.0.0.1", port), Handler)
+    threading.Thread(target=watch_self, daemon=True).start()
     print(f"Dashboard: http://localhost:{port}/dashboard/  (Ctrl-C beendet)", flush=True)
     try:
         srv.serve_forever()
