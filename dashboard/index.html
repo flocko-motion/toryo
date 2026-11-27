@@ -133,6 +133,8 @@ tr.hl td { background: color-mix(in srgb, var(--accent) 18%, transparent); }
 .hctl .hok:hover { background: #3f9b4f; color: #fff; } .hctl .hno:hover { background: #c9443a; color: #fff; }
 .src .ln.dl, .src .ln.hrow { position: relative; }
 .toast { position: fixed; bottom: 16px; right: 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; font-size: 13px; box-shadow: 0 4px 16px rgba(0,0,0,.15); z-index: 20; }
+.src.prose .chip { font-size: 10px; opacity: .75; vertical-align: middle; }
+.itag { font-size: 10px; color: var(--muted); vertical-align: super; font-family: -apple-system, sans-serif; margin-left: 1px; }
 .src .tag { font-size: 11px; color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; }
 sup.fn a { font-size: 11px; }
 .sticky { position: sticky; top: -8px; z-index: 2; background: var(--bg); margin: -8px -8px 8px; padding: 8px 8px 8px; border-bottom: 1px solid var(--line); }
@@ -201,7 +203,7 @@ function parseMarkers(files) {
   const res = { events: [], epochs: [], sources: [], decisions: [], figures: [], owners: {}, warnings: [] };
   for (const f of files) {
     if (!f.text) continue;
-    if (f.kind === "script") continue; // Manuskripte tragen keine Markierungen
+    // Manuskripte: nur Ereignisse und Epochen (Szenen auf der Timeline), keine Figuren/Quellen-Definitionen
     const allLines = f.text.split("\n");
     let lastHead = "";
     for (const L of scanLines(f.text)) {
@@ -211,9 +213,10 @@ function parseMarkers(files) {
       while ((m = re.exec(L.plain))) {
         const body = m[1].trim();
         const at = { file: f.key, line: L.no, raw: m[0] };
-        const desc = restOf(L.raw, m.index + m[0].length);
+        const desc = restOf(L.raw, m.index + m[0].length) || L.raw.slice(0, m.index).replace(/^#+\s*/, "").replace(/^[-*]\s*/, "").trim();
         const status = lineStatus(L.raw);
         let mm;
+        if (f.kind === "script" && !/=/.test(body)) continue;
         if ((mm = body.match(/^Besitzer:\s*(.+)$/))) { res.owners[f.key] = mm[1].trim(); continue; }
         if ((mm = body.match(/^Figur:\s*(.+)$/))) {
           const [al, st] = mm[1].split("|").map(s => s.trim());
@@ -402,7 +405,7 @@ function buildModel(files) {
     const f = files.find(x => x.key === ev.at.file); if (!f) continue;
     const persons = ev.chars.filter(c => c !== "Welt");
     if (f.role === "welt" && persons.length) warnings.push({ kind: "Ebene", text: `„${ev.name}“ hat Figuren (${persons.join(", ")}), steht aber in der Welt; gehört in eine Plot-Datei`, at: ev.at });
-    if (f.role === "plot" && ev.chars.includes("Welt")) warnings.push({ kind: "Ebene", text: `„${ev.name}“ ist ein Weltereignis in einer Plot-Datei; gehört nach world.md`, at: ev.at });
+    if ((f.role === "plot" || f.kind === "script") && ev.chars.includes("Welt")) warnings.push({ kind: "Ebene", text: `„${ev.name}“ ist ein Weltereignis in einer Plot-Datei; gehört nach world.md`, at: ev.at });
   }
 
   // Lebensdaten und Prüfung „handelt nach Tod“.
@@ -630,6 +633,8 @@ function mentions(charId) {
     if (!f.text) continue;
     f.text.split("\n").forEach((ln, i) => {
       if (c.sheet && f.key === c.sheet.file && i + 1 >= c.sheet.startLine - 1 && i + 1 <= c.sheet.endLine) return;
+      const tg = [...ln.matchAll(/([^\s\[\]]+)\[([^\[\]\n]{1,40})\]/g)].find(t => model.aliasIdx.get(t[2].trim().toLowerCase()) === charId);
+      if (tg) { const a = Math.max(0, tg.index - 70), b = Math.min(ln.length, tg.index + tg[0].length + 70); out.push({ file: f.key, line: i + 1, snip: (a ? "…" : "") + ln.slice(a, b) + (b < ln.length ? "…" : "") }); return; }
       linker.re.lastIndex = 0; let m;
       while ((m = linker.re.exec(ln))) {
         const e = linker.bySrc.get(m[1]);
@@ -649,7 +654,7 @@ function mentions(charId) {
 function inlineMd(raw, ctx) {
   // Code-Spans und Marker schützen, Rest escapen, verlinken, dann **/~~/*.
   const parts = []; let rest = raw;
-  const re = /(`[^`]*`)|(\{[^{}\n]+\})|(\[https?:\/\/[^\]\s]+\])|(https?:\/\/[^\s\])>"„“]+[^\s\])>"„“.,;:])/g;
+  const re = /(`[^`]*`)|(\{[^{}\n]+\})|(\[https?:\/\/[^\]\s]+\])|(https?:\/\/[^\s\])>"„“]+[^\s\])>"„“.,;:])|([^\s\[\]„“"(]+)\[([^\[\]\n]{1,40})\]/g;
   let last = 0, m, html = "";
   const fn = ctx.fnCounter;
   while ((m = re.exec(raw))) {
@@ -658,6 +663,10 @@ function inlineMd(raw, ctx) {
     else if (m[2]) html += `<span class="chip">${linkify(esc(m[2]), { story: ctx.story })}</span>`;
     else if (m[3]) { const u = m[3].slice(1, -1); fn.n++; html += `<sup class="fn"><span class="lnk" data-src="${esc(u)}" title="Quelle ${fn.n}: ${esc(u)}">${fn.n}</span></sup>`; }
     else if (m[4]) html += `<a href="${esc(m[4])}" target="_blank" rel="noopener">${esc(m[4])}</a>`;
+    else if (m[5]) {   // wort[Figur]: Wort auf die Figur verlinken, Tag klein anzeigen (fällt im Buch weg)
+      const id = model.aliasIdx.get(m[6].trim().toLowerCase());
+      html += id ? `<span class="lnk" data-char="${esc(id)}">${esc(m[5])}</span><span class="itag">[${esc(m[6])}]</span>` : textMd(m[0], ctx);
+    }
     last = m.index + m[0].length;
   }
   return html + textMd(raw.slice(last), ctx);

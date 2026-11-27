@@ -21,6 +21,12 @@ Konventionen im .txt (kein zusaetzliches Markup noetig):
   - Zeile "Ende" allein = Schlussmarke.
   - [name] allein auf einer Zeile = Navigations-Tag, wird beim Build entfernt
     (z.B. [kessler] ueber dem Absatz, in dem Kessler spricht/handelt).
+  - wort[Figur] direkt am Wort (z.B. "die Biologin[Merian]", "sie[Merian]") =
+    Figuren-Tag fuer das Dashboard, wird beim Build entfernt. Erkannt werden nur
+    Aliase aus notes/characters/*.md ({Figur: ...}), damit andere Klammern
+    unberuehrt bleiben.
+  - {Name = Zeit | Figur} irgendwo im Text = Zeitmarke fuer die Timeline des
+    Dashboards (Szene oder Moment in einer Szene), wird beim Build entfernt.
 """
 import hashlib
 import html
@@ -427,6 +433,22 @@ def build_typst(tpl, out, head, title, title_main, title_seal,
     return 0
 
 
+def figure_aliases(root: Path) -> set:
+    """Aliase aus den Figurenblaettern ({Figur: a, b | ...} in notes/characters/*.md)."""
+    out = set()
+    for f in sorted((root / "notes" / "characters").glob("*.md")):
+        m = re.search(r"\{Figur:\s*([^}|]+)", f.read_text(encoding="utf-8"))
+        if m:
+            out.update(a.strip().lower() for a in m.group(1).split(",") if a.strip())
+    return out
+
+
+def strip_inline_tags(raw: str, aliases: set) -> str:
+    """Entfernt wort[Figur]-Tags (nur bekannte Aliase, direkt am Wort)."""
+    return re.sub(r"(?<=[^\s\[\]])\[([^\[\]\n]{1,40})\]",
+                  lambda m: "" if m.group(1).strip().lower() in aliases else m.group(0), raw)
+
+
 def main() -> int:
     here = Path(__file__).resolve().parent
     src = Path(sys.argv[1] if len(sys.argv) > 1 else "toryo.txt")
@@ -435,6 +457,8 @@ def main() -> int:
 
     raw = src.read_text(encoding="utf-8")
     raw = TAG_LINE_RE.sub("", raw)   # Navigations-Tags entfernen
+    raw = strip_inline_tags(raw, figure_aliases(here.parent))   # wort[Figur]-Tags entfernen
+    raw = re.sub(r"[ \t]?\{[^{}\n]*=[^{}\n]*\}", "", raw)    # Zeitmarken entfernen
 
     lines = raw.split("\n")
     head, body_start = parse_head(lines)
