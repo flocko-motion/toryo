@@ -60,9 +60,10 @@ Shareholder-Beat: Wo Kessler defensiv wird, ist Merian begeistert zu verstehen, 
 ## In Lichen
 
 - Merian kann wieder zitiert werden: ein Vortrag oder ein Buch, fasziniert wie immer. (Flo)
-- **Timing (open):** In Tōryō (~T+8) ist sie Anfang vierzig, in TL2 (~T+65) also ~100. Durch „tot in TL2“ (unten) weitgehend erledigt. Lebensdaten siehe unten.
+- **Timing (open):** In Tōryō (~T+8) ist sie Anfang vierzig, in TL2 (~T+65) also ~100. Durch „tot in TL2“ (unten) weitgehend erledigt. (Flo, 27.11.2026) Dass sie in TL2 noch lebt, aber zu alt zum Arbeiten ist, könnte auch passen; hängt davon ab, wie Florian die Timeline zurechtrückt (Abstand Tōryō–Krieg, Kriegsdauer). Lebensdaten siehe unten.
 - ~~(proposed) Ihr Buch erscheint nach dem Krieg~~ (verworfen): Sie forscht schon in Tōryō und schreibt fortlaufend, vor, während und nach dem Krieg (Flo). **Chronistin der Fauna, unterstützt vom Schwarm** (Flo; in Tōryō arbeitet sie mit einem Schwarm autonomer Analysten). (proposed) Nach der Desinfektion ist auch der Schwarm weg: Die Nachkriegschronik geht rein menschlich weiter, ein sichtbarer Bruch im Text.
 - **Zuständigkeit (Flo):** Die SI liegt ausserhalb von Merians Feld; Biologie befasst sich mit Arten, nicht mit Individuen. (Aufteilung: Merian = Arten/Ökologie; Gadamer = die einzelne SI, ihr Text.)
+- **In TL2 nicht mehr aktiv (Flo, 27.11.2026):** zu alt. Sie erscheint nur noch als zitierte Autorin und Begründerin von Fachgebieten (Informatische Biologie). Aktive Biologin in TL2 ist Midori Minakata; so gibt es keine Doppelung. Auch wenn Merian theoretisch noch leben könnte: Sie wird nicht überladen. Sie bleibt Expertin für die digitale Fauna; für die Kieselalgen ist eine Algenforscherin aus einem ganz anderen Fach zuständig (Flo, 27.11.2026).
 - **Current idea (Flo):** Merian ist in TL2 tot; ihr Buch gilt posthum als Standardwerk über die Fauna. Die Fauna ist ausgestorben (desinfiziert), das Buch beschreibt ein ausgestorbenes Ökosystem. Zitate aus dem Buch können den Rest von Tōryōs Ende erzählen (Flo).
 
 ## Lebensdaten

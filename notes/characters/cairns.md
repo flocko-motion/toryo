@@ -5,9 +5,15 @@
 Figurenblatt, gemeinsam von Florian und Claude bearbeitet; die Herkunft einzelner Punkte ist nicht durchgehend markiert. Mit „(Florian)“, „Flo“ oder „Florian setzt“ markierte Punkte sind Florians Setzungen; im Zweifel nachfragen, nicht als Tatsache nehmen. Hier steht, wer jemand ist; was die Figur tut, steht in den Plot-Dateien.
 
 - Name (Florian, 27.11.2026): **Ewan Cairns.** Ewan = schottische Form (wie Euan, von gälisch *Eòghann*), gesprochen „JU-en“; Schreibweise Ewan statt Euan, damit deutsche Leser nicht „Oi-an“ lesen. Cairns ist ein schottisch/nordirischer Nachname (gälisch *càrn*, Steinhaufen). Im Trupp fällt fast nur der Nachname.
-- Brite, Royal Engineers (Sapper: Soldat, Arbeiter und Ingenieur in einem). Männlich. Nur Zeitlinie 1.
-- Warum britisch: praktisch, weltgewandt, hochentwickelt.
+- Nordire, Royal Engineers (Sapper: Soldat, Arbeiter und Ingenieur in einem). Männlich. Nur Zeitlinie 1.
+- **Herkunft: Nordire (Florian, 27.11.2026).** Aus Ulster (Grafschaften Down, Antrim, Tyrone; dort ist Cairns ein verbreiteter Name, schottischer Herkunft). Britischer Staatsbürger, darf zugleich Ire sein (Karfreitagsabkommen), dient bei den Royal Engineers; Ewan passt zum schottischen Erbe in Ulster. Kennt die Insel, gehört aber nicht ganz zur Republik: doppelter Aussenseiter wie Schwendener. Grund: Kabelstation Valentia und die Dubliner Rechenzentren am Kanal (`locations.md`). Die Besetzung behält Grossbritannien (ausserhalb der EU). Verworfen: Ire aus der Republik (Irish Defence Forces), Brite ohne Irlandbezug.
+  - **(open, Flo 27.11.2026) Problematisch, ein Nordire in britischer Uniform in Dublin?** Als Zivilist nicht (offene Grenze, gemeinsamer Reiseraum), die Uniform ist das Problem: Britische Truppen in der Republik sind historisch hoch aufgeladen (Abzug 1922, Nordirlandkonflikt), Irland ist militärisch neutral. (proposed) Lösungen:
+    - Nutzen statt vermeiden: Im existenziellen Krieg spielen Grenzen kaum eine Rolle (`world.md`, Nachkriegspolitik); Irland hat ein Fünftel seines Stroms in Rechenzentren und eine kleine Armee, es muss um Hilfe bitten. Die Demütigung und das Misstrauen sind Reibung im Team, Cairns' trockener Humor federt sie ab. Ton bleibt positiv, keine konfessionelle Karikatur.
+    - Irische Führung: Die Operation steht unter irischem Kommando, britische Pioniere sind beigeordnet; Cairns ist der, den beide Seiten am ehesten akzeptieren (hat womöglich auch einen irischen Pass).
+    - Ausweichen: Cairns' Einsatz liegt in Grossbritannien (z. B. Rechenzentren um London), Dublin machen die Iren allein. Verliert den Irlandbezug, der ihn erst zum Nordiren gemacht hat.
+- Warum britisch: praktisch, weltgewandt, hochentwickelt. (Gilt weiter: Als Nordire ist er Brite.)
 - Abrisstrupp: räumt Rechenzentren, füllt die Halden, die später aktiviert werden. Ganz unten in der Hierarchie, nur Hände, nie ganz im Klaren über die Mission, lernt im Tun, setzt die Teile zusammen.
+- **Der „Normalste“ im Expertenteam (Flo, 27.11.2026):** Cairns ist der normalste im Team und versteht selbst nur die Hälfte von dem, was die Experten sagen. Der Leser fühlt sich weniger überfordert, wenn er genauso wenig versteht wie die Hauptfigur.
 - Kristallstaub als Nebenbeobachtung.
 - Nur TL1, sonst zu viel Symmetrie. (proposed) Höchstens ein Echo in TL2: ein Zeitungsfoto eines Abrisstrupps in Liens Archiv.
 - (proposed) Ton: trockener Humor und Understatement als Gegengewicht zur hymnischen Grandiosität der SI („Bit of a mess, that hall“).

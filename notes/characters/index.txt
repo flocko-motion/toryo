@@ -9,3 +9,4 @@ minakata.md
 schwendener-tochter.md
 schwendener.md
 si.md
+treub.md

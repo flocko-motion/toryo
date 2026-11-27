@@ -216,6 +216,15 @@ Thomas S. Ray (1992): Aus einem 80-Instruktionen-Vorfahren evolvieren in einem C
 
 ---
 
+## Lichen: Fussnoten-Kandidaten
+
+### Rubymar: ein sinkendes Schiff zerreisst drei Internetkabel
+{Quelle | https://gcaptain.com/rubymar-anchor-seen-as-likely-cause-of-severed-red-sea-cables | unverifiziert}
+
+gCaptain (März 2024): Der Frachter Rubymar wird am 18. Februar 2024 im Roten Meer von einer Huthi-Rakete getroffen und verlassen. Er treibt mit schleppendem Anker; am 24. Februar fallen drei Seekabel aus (AAE-1, Seacom, EIG), die einen grossen Teil des Verkehrs zwischen Europa, Asien und Afrika tragen. Branchenverband und US-Regierung halten den Anker für die wahrscheinlichste Ursache; das Schiff sinkt am 2. März.
+
+Notiz: Für Lichen, Szene Dublin (Ankerzug durch die Kabel in der Dublin Bay). Florian: „perfekte Fussnote“ (27.11.2026). Inhalt per Suche in mehreren Quellen bestätigt (Bloomberg, Data Center Knowledge, Kentik), die gCaptain-Seite selbst noch nicht geöffnet; Ursache bis heute nur „wahrscheinlich“, nicht amtlich bestätigt. Alternative, technischer: https://www.kentik.com/blog/what-caused-the-red-sea-submarine-cable-cuts/
+
 ## Lichen: reale Anker (unverifiziert)
 
 Aus dem Brainstorming, alle unverifiziert; vor Verwendung prüfen.

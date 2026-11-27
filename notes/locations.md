@@ -1,0 +1,77 @@
+# Orte
+
+{Besitzer: Florian + Claude}
+
+Orte des Mosaiks. Jeder Ort ist ein Abschnitt; die Überschrift trägt die Markierung `{Ort: Breite, Länge | Alias, Alias}`. Das Dashboard zeigt die Orte auf der Karte (Tab 🗺️ Karte) und verlinkt ihre Namen und Aliase im Text. Erste Einträge von Claude aus den Notizen angelegt (27.11.2026); Koordinaten aus dem Gedächtnis, ungefähr, bei Bedarf prüfen.
+
+## Valentia Island {Ort: 51.912, -10.322 | Valentia}
+
+Insel vor der Südwestküste Irlands (County Kerry). Landestelle des ersten transatlantischen Telegrafenkabels (1858/1866). In Lichen: Kabelstation, an der Urs Schwendener als menschliche Firewall liest; die Küste ist ein Flechtenparadies.
+
+## Brüssel {Ort: 50.847, 4.352 | Brussels}
+
+Sitz der Europäischen Kommission. In Lichen: Lien Franck (Praktikantin in TL1, Kommissarin in TL2); Hogarth als amerikanischer Verbindungsmann im Krieg.
+
+## Genf {Ort: 46.204, 6.143 | Geneva}
+
+Sitz der internationalen Kontrollstelle für Telekommunikation zwischen Kontinenten (Nachfolgerin der ITU), an die Schwendeners Berichte gehen.
+
+## Tübingen {Ort: 48.522, 9.058}
+
+Gadamers Universität (Memetische Theologie). Hölderlin verbrachte hier seine letzten 36 Jahre im Turm.
+
+## Tokio {Ort: 35.682, 139.692 | Tokyo}
+
+Minakatas Entdeckung steigt von hier bis auf Regierungsebene.
+
+## Saihō-ji {Ort: 34.992, 135.683 | Moostempel}
+
+Der Moostempel in Kyoto; kultureller Bezug für Minakata (Moosverehrung).
+
+## Guiyu {Ort: 23.320, 116.360}
+
+Guangdong, lange einer der grössten Elektroschrottplätze der Welt (realer Anker für die Halden).
+
+## Jodrell Bank {Ort: 53.237, -2.307}
+
+Radioteleskop (1957); möglicher Entdeckungsweg über ein steigendes Grundrauschen.
+
+## Tschernobyl {Ort: 51.389, 30.099 | Chernobyl}
+
+Sperrzone mit radiotrophen Pilzen; Vorbild für die radiotrophe Tiefenform des Lichens.
+
+## Grange Castle Business Park {Ort: 53.318, -6.432 | Grange Castle, Clondalkin}
+
+Gewerbepark in Clondalkin am Westrand von Dublin, Cluster grosser Rechenzentren (Google, Microsoft u. a.). Der Grand Canal verläuft an der Nordseite; entlang des Kanals führt eine Trasse mit Telekom- und Stromleitungen in den Park. (proposed) Möglicher erster Schauplatz des europäischen Kriegs: Umspannwerk, Kühlwasser aus dem Kanal, Eindringen durch die Leitungstrasse. Siehe `world.md`, Kriegsbeginn.
+
+## Killala {Ort: 54.213, -9.217}
+
+County Mayo, Westirland. Landestelle des Transatlantikkabels AEC-1; 350 km Landfaser bis zu den Dubliner Rechenzentren. Zweites mögliches Kabel neben Valentia.
+
+## Davis-Monthan Air Force Base {Ort: 32.166, -110.883 | Boneyard, Davis-Monthan}
+
+Tucson, Arizona. Der „Boneyard“: Tausende ausgemusterte Militärflugzeuge im Wüstenklima. (proposed) Vorbild für den abgeschotteten Park aus analogem Kampfgerät der US Army.
+
+## Cheyenne Mountain {Ort: 38.744, -104.846}
+
+Colorado. Im Kalten Krieg als EMP-gehärteter Bunker gebaut. (proposed) Vorbild für den Offline-Bereich des US-Militärs.
+
+## Vemork {Ort: 59.871, 8.497 | Rjukan}
+
+Norwegen. Schwerwasseranlage, 1943 von der Operation Gunnerside sabotiert. (proposed) Vorbild für das gemischte Expertenteam.
+
+## M50-Aquädukt am Royal Canal {Ort: 53.380, -6.368 | M50 Aqueduct, Blanchardstown Roundabout, Royal Canal}
+
+Blanchardstown, Dublin, Ausfahrt 6 der M50, wo sie die N3 kreuzt. Der Royal Canal läuft zusammen mit der Bahnlinie mitten durch den Kreisel (in der Satellitenansicht gut zu sehen). (Florian, 27.11.2026) Ausgangspunkt für den fiktiven Stichkanal.
+
+## Stichkanal (fiktiv) {Ort: 53.392, -6.450 | Stichkanal}
+
+Gibt es nicht, Florian legt ihn selbst (27.11.2026): Abzweigung vom Royal Canal westlich des M50-Aquädukts Richtung Clonsilla und weiter. Zwischen Blanchardstown und Clonsilla liegt der Kanal in einem tiefen Einschnitt, eine Abzweigung wäre dort schwer zu bauen; weiter draussen im Flachland ist sie plausibler. Koordinaten Platzhalter westlich von Clonsilla, Lage offen. (proposed) Führt Kühlwasser zu einem Rechenzentrum; die Einheit macht ihn dicht (`world.md`, Kriegsbeginn).
+
+## Dublin Bay {Ort: 53.340, -6.080 | Dublin Bay, Bucht von Dublin}
+
+Bucht vor Dublin. Laut Infrastrukturkarte fächern hier zahlreiche Seekabel nach Grossbritannien auf (u. a. CeltixConnect-1 nach Anglesey), mehrere kreuzen sich vor der Küste. (proposed) Ankerzug in Nord-Süd-Richtung quer durch das Bündel, getarnt als Frachter mit verlorenem Anker; Taucher an den Landestellen (`plot-lichen.md`, Szene Valentia und Dublin).
+
+## Lambay Island {Ort: 53.490, -6.015 | Lambay}
+
+Insel vor der Nordküste des County Dublin, gegenüber Portrane. In der Nähe landen Seekabel nach Grossbritannien: Havhingsten in Loughshinny, Rockabill (euNetworks, seit 2019) in Portrane nach Southport, weitere bei Portmarnock/Malahide geplant (recherchiert 28.11.2026, gov.ie, Afloat, Data Center Dynamics). Weiter draussen beginnt der Schlammgürtel der westlichen Irischen See (Western Irish Sea Mud Belt), Kernbohrungen dort in etwa 30 bis 41 m Wassertiefe; Fanggründe des Kaisergranats (Dublin Bay prawns). (proposed) Ort des Ankerzugs der Rani Purnama: einige Seemeilen östlich von Lambay, quer über die Kabel aus Portrane und Loughshinny.
