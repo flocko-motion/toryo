@@ -1706,6 +1706,19 @@ document.addEventListener("mouseup", () => {
 document.addEventListener("mousemove", ev => {
   const tip = $("#tip");
   if (drag) { tip.style.display = "none"; return; }
+  // Über einer Epochenzone: Zeit an der Mausposition und relative Zeit innerhalb der Epoche
+  const epRect = ev.target.tagName === "rect" && ev.target.dataset.ev && ev.target.closest(".tl-wrap") ? model.table.get(ev.target.dataset.ev) : null;
+  if (epRect && epRect.epoch && epRect.res && !epRect.res.err) {
+    const wrap = ev.target.closest(".tl-wrap"), g = wrap._geom, r = effRes(epRect);
+    const x = ev.clientX - wrap.getBoundingClientRect().left;
+    const t = g.t0 + (x - g.left) / (g.W - g.left - g.right) * (g.t1 - g.t0);
+    const into = t - r.start, len = r.end - r.start;
+    const others = epochsAt(t).filter(e => e !== epRect).map(e => e.name);
+    tip.innerHTML = `<b>${esc(epRect.name)}</b> <span class="muted">(Epoche T${fmtT(r.start)}..T${fmtT(r.end)}${r.approx ? ", ungefähr" : ""})</span><br>T${fmtT(Math.round(t * 10) / 10)} · <b>${Math.round(into * 10) / 10} von ${Math.round(len * 10) / 10} Jahren</b>${len > 0 ? ` (${Math.round(into / len * 100)} %)` : ""}${others.length ? `<br><span class="muted">auch: ${others.map(esc).join(", ")}</span>` : ""}`;
+    tip.dataset.for = ""; tip.style.display = "block";
+    tip.style.left = Math.min(ev.clientX + 14, innerWidth - tip.offsetWidth - 8) + "px"; tip.style.top = Math.min(ev.clientY + 14, innerHeight - tip.offsetHeight - 8) + "px";
+    return;
+  }
   const life = ev.target.closest && ev.target.closest("[data-life]");
   if (life) {   // Alter der Figur an der Mausposition
     const wrap = life.closest(".tl-wrap"), g = wrap._geom, c = model.chars.get(life.dataset.life);
