@@ -1,0 +1,25 @@
+# Lien Franck {Figur: Lien, Franck, Lien Franck, Kommissarin Franck | Lichen | 👩🏻}
+
+{Besitzer: Florian + Claude}
+
+Figurenblatt, gemeinsam von Florian und Claude bearbeitet; die Herkunft einzelner Punkte ist nicht durchgehend markiert. Mit „(Florian)“, „Flo“ oder „Florian setzt“ markierte Punkte sind Florians Setzungen; im Zweifel nachfragen, nicht als Tatsache nehmen. Hier steht, wer jemand ist; was die Figur tut, steht in den Plot-Dateien.
+
+- Belgierin, Brüssel. Weiblich. Beide Zeitlinien.
+- TL1: Praktikantin in einem Ministerium. (proposed) Möglicherweise *stagiaire* bei der Europäischen Kommission (Blue-Book-Praktikum).
+- (Flo, current idea) Sie hilft aktiv, die analogen Kanäle aufzubauen. Krieg und Nachkrieg, alle packen mit an: erst Résistance, dann Trümmerfrau.
+  - Liest die Zeitungen, verfolgt die Entscheidungsfindung.
+  - **Sammelt Zeitungsausschnitte.** Das überdauert bis in die 80er-Zeitlinie: Als alte Frau hat sie ein Archiv von Ausschnitten.
+  - Anrede: Manche nennen sie beim Vornamen (zeigt ihren niedrigen Rang), andere beim Nachnamen. (proposed: Abteilungsleiter „Lien“, Gleichrangige „Mevrouw Franck“)
+- TL2: alt, eine angesehene Politikerin, mit Titel angesprochen. („Frau Ministerin“ wurde diskutiert; zum belgischen/Brüsseler Setting wurde „Commissioner“ / „Kommissarin“ vorgeschlagen.)
+- **Verzögerte Identitätsenthüllung**, kein grosses Geheimnis: nur ein Tropfen irgendwo, zum Beispiel eine Schlagzeile „Kommissarin Lien Franck erklärt …“. Gleicher Name in beiden Zeitlinien, kein Namenswechsel.
+- Namensanspielungen: **Lien** (verbreiteter flämischer Name) für Lynn Margulis (Endosymbiose, Gaia); **Franck** (echter belgischer Nachname, César Franck) für Albert Bernhard Frank, der das Wort „Symbiose“ prägte.
+- (proposed) Zeugin, wie Narrative gemacht werden: Sie sieht interne Entscheidungen und die Zeitung am nächsten Morgen; die Lücke dazwischen ist ihr Wissen.
+- (proposed) Moment des Zweifels in TL1: Die Information, die das Schachmatt ermöglicht, wirkt zu bequem. Unterdrückt. (current idea: Der Zweifel kommt von Hogarth, Verbindungsmann in Brüssel.)
+- (proposed) Bogen: junge Frau im Ministerium, übersehen, was erklärt, warum ihr Zweifel ungehört blieb. Später die Staatsfrau, die endlich danach handelt.
+- (proposed) Funktion im Finale: gibt den Befehl für die Bagger; der Sachbearbeiter bringt ihr die Beweise, und sie erkennt, was sie damals vermutet hat.
+- (proposed) Ambivalenz als alte Frau: Schuld wegen der Lüge, die sie ahnte; stille Zufriedenheit mit dem langsameren Leben, das daraus entstand.
+
+## Lebensdaten
+
+- {Lien.geburt = ~Krieg.anfang-22 | Lien | *} (proposed) Annahme von Claude: Anfang zwanzig als Praktikantin bei Kriegsbeginn, damit ~78 in TL2 („alt“).
+- {Lien.tod = ~Lien.geburt+80 | Lien | †} (proposed) Platzhalter: Tod mit 80 (Florian, 27.11.2026), bis etwas anderes entschieden ist.

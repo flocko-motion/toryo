@@ -46,7 +46,7 @@ endef
 DE_OUT := $(call artefacts,toryo)
 EN_OUT := $(if $(SRC_EN),$(call artefacts,toryo-en),)
 
-.PHONY: all clean open watch index de en help
+.PHONY: all clean open watch index de en help dashboard
 
 all: $(INDEX) $(FAVICON) $(GISCUSCSS) $(HTACCESS) de en   ## alles bauen (Vorgabe)
 
@@ -141,6 +141,13 @@ watch:                           ## bei jeder Aenderung neu bauen
 # ------------------------------------------------------------------ Hilfe
 # Die Uebersicht liest sich selbst aus den "##"-Kommentaren oben zusammen,
 # bleibt also automatisch aktuell.
+
+# Dashboard: dashboard/index.html liest die Quellen per fetch und parst sie im
+# Browser. dashboard/serve.py liefert das Repo aus und nimmt Bearbeitungen an
+# (lichen.txt, Figurenblaetter, Zeitmarken), jede als eigener Commit.
+dashboard:                       ## Dashboard lokal (http://localhost:8000/dashboard/)
+	@(sleep 1; open "http://localhost:8000/dashboard/?v=$$(date +%s)") &
+	@$(PYTHON) dashboard/serve.py 8000
 
 help:                            ## diese Uebersicht
 	@echo "Toryo - Ziele:"

@@ -1,5 +1,9 @@
 # 投了 (Tōryō)
 
+{Besitzer: Claude}
+
+Claudes Materialsammlung zu Tōryō (Geschichte abgeschlossen, jetzt Hintergrundmaterial), in Claudes Formulierung. Auch Florians Entscheidungen stehen hier in Claudes Wiedergabe, nicht in Florians Wortlaut (Herkunftsmarkierung siehe unten). Massgeblich ist der Text in `toryo.txt`.
+
 *Kurzgeschichte — Kammerspiel im War Room. Vorbild: Stanisław Lem (der essayistisch-bibliografische, nicht der von* Solaris*).*
 
 **Zielumfang:** ~4.000–6.000 Wörter. Vier Sektionen, jede ein Erkenntnisschritt. Schluss kurz.
@@ -7,6 +11,8 @@
 **Diese Datei** hält das Material zusammen; Claude pflegt sie, Entscheidungen trifft Florian. Herkunft: unmarkiert = von Florian gesetzt oder übernommen; *Kandidat* = im Gespräch von Claude vorgeschlagen, nicht bestätigt. Quelle: `background-conversation.html`.
 
 **Arbeitsregel-Update (14.09.2026):** Standing GO für **alle Website-/Build-Arbeit** (`build.py`, `template.html`, `Makefile`, `toryo.html`, Iterationen daran) — kein Einzel-GO nötig. **Nur `toryo.txt` erfordert weiterhin GO** (konkreter Vorschlag + GO). CLAUDE.md unverändert (Änderung dort bräuchte GO).
+
+**Zeitanker:** {Toryo = ~T+8 | Hogarth, Merian, Kessler, Gadamer} Der Krisenstab (Handlung von Tōryō). Zeitangabe aus dem Lichen-Brainstorming (Merian „Anfang vierzig bei ~T+8“).
 
 ---
 

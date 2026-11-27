@@ -1,0 +1,42 @@
+# Dashboard
+
+{Besitzer: Claude}
+
+Spezifikation der Markierungen und des Dashboards, Stand 27.11.2026. Von Claude gepflegt.
+
+Werkzeug für den Überblick über das Mosaik (Tōryō + Lichen). Änderungen in den Quelldateien zeigt das Dashboard nach spätestens 2 s (fragt die Dateien selbst ab). Entscheidungen dazu: `notes/decisions.md`.
+
+**Technik.** `dashboard/index.html`, eine Datei (HTML/CSS/JS, ohne Abhängigkeiten), parst die Quellen im Browser. `make dashboard` startet `dashboard/serve.py` (nur 127.0.0.1, Port 8000) und öffnet `http://localhost:8000/dashboard/` (nötig, weil eine Seite unter `file://` keine lokalen Dateien laden darf). Tabs sind per Adresse verlinkbar (`#timeline`, `#c:Hogarth`). Darf öffentlich werden; wie, ist offen. Die Dateiliste steht oben im Skript (`FILES`) und muss bei Umbenennungen nachgezogen werden.
+
+**Dateien.** Manuskripte `lichen.txt`, `toryo.txt` (Florian); `notes/world.md` (Welt: Überindividuelles), `notes/plot-lichen.md`, `notes/plot-toryo.md` (Plot: was Figuren in der Welt tun), `notes/decisions.md` (Claude); `notes/characters/*.md` (eine Datei pro Figur plus `ensemble.md`, Florian + Claude). Die Figurendateien werden über das Verzeichnislisting gefunden; für einen Server ohne Listing listet `notes/characters/index.txt` die Dateinamen.
+
+**Tabs** (nach Besitz geordnet). Ansichten: Timeline · Quellen · Prüfung. Dann Florians Dokumente (je ein Tab: Lichen, Tōryō). Dann Ensemble und je ein Tab pro Figur mit Symbol. Dann Claudes Dokumente mit 🤖 (Welt, Plot Lichen, Plot Tōryō, Entscheidungen). Adressen: `#timeline`, `#c:Hogarth`, `#d:world:120` (Datei, Zeile).
+
+**Querverlinkung.** Jeder Figurenalias wird überall zum Link, Ereignisnamen überall ausser in den Manuskripten (dort zu viele Fehltreffer wie „Krieg“). Nur an Wortgrenzen („Cairns-Smith“ ≠ Cairns). Klein geschriebene Aliase („die Biologin“) nur in Dateien der eigenen Geschichte. Zeilen `[name]` im Manuskript werden zum Figurenlink.
+
+**Besitzer-Kopf.** Jede Notizdatei trägt oben `{Besitzer: Claude}`, `{Besitzer: Florian}` oder `{Besitzer: Florian + Claude}`, dazu ein Satz, was das heisst. Zweck: Eine spätere Sitzung soll Claudes Notizen und Lesarten nicht für Florians Aussagen halten.
+
+**Zeit = Tōryō-Zeit (T).** T+0 = Moment, in dem der Leser liest. Nur relative Angaben, keine Jahreszahlen.
+
+**Konvention Ereignis** (irgendwo in einer Notizzeile, Rest der Zeile = Beschreibung):
+- `{Name = Zeit | Figur, Figur | Flag} Beschreibung`. Name Pflicht und eindeutig (Punkte erlaubt: `Lien.geburt`).
+- Zeit absolut `T+8`, `T-14`, `~T+65`, Spanne `T+8..T+10`, oder relativ zu jedem anderen Ereignis/jeder Epoche: `Krieg+2`, `Krieg.ende-0.5`, `Krieg..Abschaltung`. Ohne Zusatz meint ein Anker den Anfang. `~` vererbt sich.
+- Flag `*` = Geburt, `†` = Tod. Figur `Welt` für Weltereignisse.
+- Status aus der Zeile: „(open)/(offen)“ = offen, „(proposed)/(vorgeschlagen)/Kandidat“ = vorgeschlagen, Zeile beginnt mit `~~` = verworfen (standardmässig ausgeblendet), sonst gesetzt.
+- Marker in Inline-Code oder Codeblöcken zählen nicht (so stehen Beispiele wie dieses gefahrlos in den Notizen).
+
+**Konvention Epoche.** `{Epoche Krieg = T+8..T+10}`, optional `| rot` (oder Hex-Farbe). Farbige Zone über die ganze Timeline, Grenzen auch relativ. Zugleich Anker. Überlappungen halbtransparent.
+
+**Konvention Figur.** Erste Zeile der Figurendatei: `# Lien Franck {Figur: Lien, Franck, Lien Franck | Lichen | 👩🏻}` (Aliase | Geschichten | Symbol). Erster Alias = Tab-Name. Figuren in Ereignissen ohne Datei bekommen trotzdem Spur und Tab (Warnung). Figurendateien enthalten nur Geburt/Tod als Ereignisse.
+
+**Ebenen.** Ereignisse mit Figuren gehören in Plot-Dateien, Ereignisse mit `Welt` und Epochen nach `world.md`; Verstösse stehen in der Prüfung.
+
+**Konvention Quelle.** `{Quelle | verifiziert 16.09.2026 | Z. 47} Titel … URL`, URL optional. „Gesetzt“ wird nicht eingetragen, sondern abgeleitet: URL steht als `[https://…]` in einem Manuskript.
+
+**Konvention Entscheidung** (`notes/decisions.md`): `{Entscheidung name | TT.MM.JJJJ | Thema, Thema} Text`; Ersetzen mit `| ersetzt: alter-name`, das alte Bullet bleibt.
+
+**Warnliste.** Zirkelbezug (mit Kette), unbekannter Anker, unlesbarer Zeitausdruck, doppelter Name, Spanne rückwärts, Figur ohne Karte, Ereignis nach Tod oder vor Geburt, Fußnote im Manuskript, deren URL nirgends in den Notizen steht, doppelt markierte Quelle, Entscheidung ersetzt Unbekanntes.
+
+**Bearbeiten** (nur mit `serve.py`; öffentlich gehostet ist die Seite rein lesend). Als Text bearbeitbar sind nur `lichen.txt` und `notes/characters/*.md`: Klick wählt eine Zeile (= Absatz), Doppelklick bearbeitet, Enter oder Wegklicken speichert, Shift+Enter macht einen Zeilenumbruch, Esc bricht ab; bei Auswahl erscheint 🗑 (zweimal klicken). Die Timeline ist der visuelle Editor: Was-wäre-wenn an, Ereignisse ziehen, dann „In die Notizen schreiben“; geändert wird nur die Zahl in der Markierung, der Anker bleibt (`Krieg+2` → `Krieg+3.5`). Der Server schreibt nur, wenn die alte Zeile noch stimmt (sonst Konflikt-Meldung), und committet jede Änderung isoliert über einen temporären Index: nur diese Zeile, auf den HEAD-Stand angewendet; andere unkommittierte oder gestagte Änderungen bleiben unberührt. Steht die Datei noch nicht im Git oder ist die Zeile selbst unkommittiert, wird nur gespeichert. Kein automatischer Push. Für grössere Änderungen: vi.
+
+**Ansicht.** Mausrad-Zoom, Ziehen verschiebt, „Alles zeigen“, Spuren/Epochen/Status ein-/ausblenden, Filter nach Geschichte, Hover zeigt aufgelöste Anker-Kette. **Was-wäre-wenn:** Schalter an, Ereignis ziehen (Viertelschritte), Abhängige wandern mit; nur im Browser, weg beim Neuladen; Liste zeigt die Verschiebungen als Vorlage für die Änderung in den Quellen.
