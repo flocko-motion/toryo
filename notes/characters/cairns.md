@@ -4,6 +4,7 @@
 
 Figurenblatt, gemeinsam von Florian und Claude bearbeitet; die Herkunft einzelner Punkte ist nicht durchgehend markiert. Mit „(Florian)“, „Flo“ oder „Florian setzt“ markierte Punkte sind Florians Setzungen; im Zweifel nachfragen, nicht als Tatsache nehmen. Hier steht, wer jemand ist; was die Figur tut, steht in den Plot-Dateien.
 
+- Name (Florian, 27.11.2026): **Ewan Cairns.** Ewan = schottische Form (wie Euan, von gälisch *Eòghann*), gesprochen „JU-en“; Schreibweise Ewan statt Euan, damit deutsche Leser nicht „Oi-an“ lesen. Cairns ist ein schottisch/nordirischer Nachname (gälisch *càrn*, Steinhaufen). Im Trupp fällt fast nur der Nachname.
 - Brite, Royal Engineers (Sapper: Soldat, Arbeiter und Ingenieur in einem). Männlich. Nur Zeitlinie 1.
 - Warum britisch: praktisch, weltgewandt, hochentwickelt.
 - Abrisstrupp: räumt Rechenzentren, füllt die Halden, die später aktiviert werden. Ganz unten in der Hierarchie, nur Hände, nie ganz im Klaren über die Mission, lernt im Tun, setzt die Teile zusammen.
