@@ -1,5 +1,5 @@
 # Sonderkommando RZ
 
-foo bar
+lorem ipsum
 
 foo man choo
