@@ -1,4 +1,4 @@
-# Urs Schwendener {Figur: Schwendener, Urs Schwendener, Urs | Lichen | 👨🏼‍💼}
+# Urs Schwendener {Figur: Schwendener, Urs | Lichen | 👨🏼‍💼}
 
 {Besitzer: Florian + Claude}
 
