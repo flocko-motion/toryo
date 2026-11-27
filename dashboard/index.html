@@ -1366,7 +1366,7 @@ function renderMap(main, pane) {
     if (ui.mapFocus && ui.mapFocus.pane === pane && markers[ui.mapFocus.name]) {
       const pl = model.places.get(ui.mapFocus.name); map.setView([pl.lat, pl.lon], Math.max(v ? v.zoom : 0, 8)); markers[pl.name].openPopup(); ui.mapFocus = null;
     } else if (v) map.setView(v.center, v.zoom);
-    else map.fitBounds(L.latLngBounds([...model.places.values()].map(p => [p.lat, p.lon])).pad(0.2));
+    else map.fitBounds([[36, -12], [61, 30]]);   // Anfangsausschnitt: Europa
     map.on("moveend", () => { ui.mapViews[pane] = { center: map.getCenter(), zoom: map.getZoom() }; });
   }).catch(() => { box.outerHTML = `<div class="empty">Karte konnte nicht geladen werden (keine Verbindung zu cdnjs.cloudflare.com?).</div>`; });
 }
