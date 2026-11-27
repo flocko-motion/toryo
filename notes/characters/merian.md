@@ -1,4 +1,4 @@
-# Merian {Figur: Merian, Professor Merian, Sibylla Merian, die Professorin, die Biologin | Tōryō, Lichen | 👩🏼}
+# Sibylla Merian {Figur: Merian, Professor Merian, die Professorin, die Biologin | Tōryō, Lichen | 👩🏼}
 
 {Besitzer: Florian + Claude}
 
