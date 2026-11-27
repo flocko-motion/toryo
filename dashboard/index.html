@@ -117,7 +117,7 @@ tr.hl td { background: color-mix(in srgb, var(--accent) 18%, transparent); }
 .gitc { border-bottom: 1px solid var(--line); padding: 6px 0; }
 .gitc .meta { font-size: 12px; color: var(--muted); }
 .gitc.reverted .subj { text-decoration: line-through; color: var(--strike); }
-.src .ln.add { background: color-mix(in srgb, #3f9b4f 12%, transparent); }
+.src .ln.ins { background: color-mix(in srgb, #3f9b4f 12%, transparent); }
 .src .ln.dl { background: color-mix(in srgb, #c9443a 10%, transparent); }
 .dd { color: #c9443a; text-decoration: line-through; background: color-mix(in srgb, #c9443a 14%, transparent); }
 .da { color: #2f8a40; background: color-mix(in srgb, #3f9b4f 18%, transparent); }
@@ -731,7 +731,7 @@ function sourceView(f, opts = {}) {
     const attrs = edit ? ` data-edit="1" data-file="${esc(relPath(f))}" data-line="${n}"` : "";
     const inSel = ui.sel && ui.sel.file === relPath(f) && n >= selLo() && n <= selHi();
     const sel = inSel && n === selHi();   // Knöpfe an der letzten Zeile
-    const rowCls = addCls[n] ? " add" : "";
+    const rowCls = addCls[n] ? " ins" : "";
     const hc = ctlAt[n] != null && !shownHunk.has(ctlAt[n]) ? (shownHunk.add(ctlAt[n]), hunkCtl(relPath(f), ctlAt[n])) : "";
     if (inSel && !sel) { out.push(`<div class="ln sel${rowCls}" id="${realKey}-L${n}"${attrs}><span class="no">${n}</span><span class="tx ${cls}">${body}</span>${hc}</div>`); return; }
     out.push(`<div class="ln${sel ? " sel" : ""}${rowCls}" id="${realKey}-L${n}"${attrs}><span class="no">${n}</span><span class="tx ${cls}">${body}</span>${sel ? `<span class="acts"><button class="add" data-add="1" title="Neue Zeile danach">+</button><button class="del" data-del="1" title="Zeile löschen">−</button></span>` : ""}${hc}</div>`);
