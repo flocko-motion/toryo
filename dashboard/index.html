@@ -68,6 +68,9 @@ nav button.open { background: color-mix(in srgb, var(--panel) 60%, transparent);
 a, .lnk { color: var(--accent); text-decoration: none; cursor: pointer; }
 a:hover, .lnk:hover { text-decoration: underline; }
 .lnk.ev { border-bottom: 1px dotted var(--accent); }
+.lnk.place { border-bottom: 1px dashed #3fa39b; color: #3fa39b; }
+.mapbox { width: 100%; border-radius: 6px; overflow: hidden; }
+.leaflet-popup-content { font: 13px/1.4 -apple-system, sans-serif; }
 .lnk.ev:hover { text-decoration: none; }
 .chip { display: inline-block; background: var(--chip); color: var(--chip-ink); border-radius: 4px;
   padding: 0 5px; font-size: 12px; font-family: ui-monospace, Menlo, monospace; }
@@ -173,6 +176,7 @@ const FILES = [
   { path: "../notes/world.md",        key: "world",     label: "Welt",           story: null,     kind: "md", role: "welt", icon: "🌍" },
   { path: "../notes/plot-lichen.md",  key: "plotL",     label: "Plot Lichen",    story: "Lichen", kind: "md", role: "plot", icon: "🧵" },
   { path: "../notes/plot-toryo.md",   key: "plotT",     label: "Plot Tōryō",     story: "Tōryō",  kind: "md", role: "plot", icon: "🧵" },
+  { path: "../notes/locations.md",    key: "locations", label: "Orte",           story: null,     kind: "md", role: "locations", icon: "📍" },
   { path: "../notes/sources.md",      key: "sources",   label: "Quellen",        story: null,     kind: "md", role: "sources", icon: "📚" },
   { path: "../notes/decisions.md",    key: "decisions", label: "Entscheidungen", story: null,     kind: "md" },
 ];
@@ -381,6 +385,20 @@ function buildModel(files) {
         icon: rest[1] ? rest[1].trim() : null });
     });
   }
+  const places = new Map();
+  for (const f of files.filter(f => f.kind === "md" && f.text)) {
+    const lines = f.text.split("\n");
+    lines.forEach((ln, i) => {
+      const h = ln.match(/^(#{1,6})\s+(.*)$/); if (!h) return;
+      const om = h[2].match(/\{Ort:\s*(-?\d+(?:\.\d+)?)\s*,\s*(-?\d+(?:\.\d+)?)\s*(?:\|([^}]*))?\}/); if (!om) return;
+      const name = h[2].replace(/\{[^}]*\}/g, "").trim();
+      let end = lines.length;
+      for (let j = i + 1; j < lines.length; j++) { const hh = lines[j].match(/^(#{1,6})\s/); if (hh && hh[1].length <= h[1].length) { end = j; break; } }
+      const text = lines.slice(i + 1, end).join(" ").replace(/\s+/g, " ").trim();
+      if (places.has(name)) warnings.push({ kind: "Doppelter Ort", text: name, at: { file: f.key, line: i + 1 } });
+      places.set(name, { name, lat: +om[1], lon: +om[2], aliases: [name, ...(om[3] || "").split(",").map(x => x.trim()).filter(Boolean)], at: { file: f.key, line: i + 1 }, text });
+    });
+  }
   const chars = new Map(); // id -> char
   for (const f of figures) {
     if (!f.aliases.length) continue;
@@ -472,7 +490,7 @@ function buildModel(files) {
     if (o) o.replacedBy = d.name; else warnings.push({ kind: "Entscheidung", text: `${d.name} ersetzt unbekannte „${d.replaces}“`, at: d.at });
   }
 
-  return { setups: byName, events: P.events, epochs: P.epochs, table, chars, aliasIdx, sources, decisions: P.decisions, owners: P.owners, warnings };
+  return { places, setups: byName, events: P.events, epochs: P.epochs, table, chars, aliasIdx, sources, decisions: P.decisions, owners: P.owners, warnings };
 }
 
 function fmtT(t) {
@@ -627,6 +645,7 @@ function makeLinker() {
   const entries = [];
   for (const c of model.chars.values()) for (const a of c.aliases) entries.push({ s: a, type: "c", id: c.id, generic: /^\p{Ll}/u.test(a), stories: c.stories });
   for (const it of model.table.values()) if (it.name.length >= 3) entries.push({ s: it.name, type: "e", id: it.name });
+  for (const pl of model.places.values()) for (const a of pl.aliases) if (a.length >= 3) entries.push({ s: a, type: "p", id: pl.name });
   entries.sort((a, b) => b.s.length - a.s.length);
   const bySrc = new Map(); for (const e of entries) if (!bySrc.has(e.s)) bySrc.set(e.s, e);
   if (!bySrc.size) return { re: null, bySrc };
@@ -641,6 +660,7 @@ function linkify(escaped, ctx) {
     if (e.type === "e" && ctx.script) return m;
     if (e.type === "c" && e.generic && ctx.story && e.stories.length && !e.stories.includes(ctx.story)) return m;
     if (e.type === "c") return `<span class="lnk" data-char="${esc(e.id)}">${m}</span>`;
+    if (e.type === "p") return `<span class="lnk place" data-place="${esc(e.id)}" title="Auf der Karte zeigen">${m}</span>`;
     return `<span class="lnk ev" data-ev="${esc(e.id)}">${m}</span>`;
   });
 }
@@ -800,18 +820,19 @@ function sourceView(f, opts = {}) {
 const BOT = "🤖";
 function ownerOf(f) { return f.kind === "script" ? "Florian" : (model.owners[f.key] || ""); }
 function tabList() {
-  const isCharFile = f => f.role === "char" || f.role === "ensemble" || f.role === "sources"; // sources.md: über den Quellen-Tab
+  const isCharFile = f => f.role === "char" || f.role === "ensemble" || f.role === "sources" || f.role === "locations"; // sources.md: über den Quellen-Tab
   // Zeile 1: Florians Manuskripte und die Ansichten
   const t = [];
   for (const f of files) if (!isCharFile(f) && /Florian/.test(ownerOf(f))) t.push({ id: "d:" + f.key, label: (f.kind === "script" ? "📖 " : "") + f.label, missing: f.text == null });
-  t.push({ id: "timeline", label: "⏱️ Timeline" }, { id: "sources", label: "📚 Quellen" }, { id: "checks", label: "🔍 Prüfung", badge: model.warnings.length + openTodos().length }, { id: "git", label: "🕓 Verlauf" }, { id: "help", label: "❓ Hilfe" });
+  t.push({ id: "timeline", label: "⏱️ Timeline" }, { id: "map", label: "🗺️ Karte" }, { id: "sources", label: "📚 Quellen" }, { id: "checks", label: "🔍 Prüfung", badge: model.warnings.length + openTodos().length }, { id: "git", label: "🕓 Verlauf" }, { id: "help", label: "❓ Hilfe" });
   // Zeile 2: Ensemble und Figuren
   t.push({ br: true });
   const ens = files.find(f => f.role === "ensemble"); if (ens) t.push({ id: "d:" + ens.key, label: "🎭 Ensemble" });
   for (const c of [...model.chars.values()].sort((a, b) => a.order - b.order)) t.push({ id: "c:" + c.id, label: `${c.icon} ${c.id}` });
   // Zeile 3: Claudes Dokumente
   t.push({ br: true });
-  for (const f of files) if (!isCharFile(f) && f.key !== "decisions" && !/Florian/.test(ownerOf(f))) t.push({ id: "d:" + f.key, label: `${f.icon ? f.icon + " " : ""}${f.label}` });
+  const loc = files.find(f => f.role === "locations"); if (loc) t.push({ id: "d:locations", label: "📍 Orte" });
+  for (const f of files) if (!isCharFile(f) && f.key !== "decisions" && f.role !== "locations" && !/Florian/.test(ownerOf(f))) t.push({ id: "d:" + f.key, label: `${f.icon ? f.icon + " " : ""}${f.label}` });
   t.push({ id: "decisions", label: "⚖️ Entscheidungen" });
   return t;
 }
@@ -921,6 +942,7 @@ function render() {
     else if (b === "checks") renderChecks(body);
     else if (b === "git") renderGit(body);
     else if (b === "help") renderHelp(body);
+    else if (b === "map") renderMap(body, i);
     else if (b.startsWith("c:")) renderChar(body, b.slice(2), (v.split("/")[1] || "sheet"), i);
     if (ui.restore[i] != null) { body.scrollTop = ui.restore[i]; ui.restore[i] = null; }
     else if (sameView) body.scrollTop = y;
@@ -1312,6 +1334,47 @@ async function undoLast() {
   await revertCommit(c);
 }
 
+// ---------------------------------------------------------------- Karte (Leaflet + OpenStreetMap, ohne Konto)
+let leafletReady = null;
+function loadLeaflet() {
+  if (leafletReady) return leafletReady;
+  leafletReady = new Promise((res, rej) => {
+    const css = document.createElement("link"); css.rel = "stylesheet"; css.href = "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"; document.head.appendChild(css);
+    const js = document.createElement("script"); js.src = "https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"; js.onload = res; js.onerror = rej; document.head.appendChild(js);
+  });
+  return leafletReady;
+}
+ui.mapViews = [null, null];
+function renderMap(main, pane) {
+  const old = main._map; if (old) { try { old.remove(); } catch {} }
+  const box = document.createElement("div"); box.className = "mapbox";
+  box.style.height = Math.max(300, main.clientHeight - 16) + "px";
+  main.innerHTML = ""; main.appendChild(box);
+  if (!model.places.size) { box.outerHTML = `<div class="empty">Noch keine Orte. Anlegen in <code>notes/locations.md</code>: <code>## Valentia Island {Ort: 51.912, -10.322 | Valentia}</code></div>`; return; }
+  loadLeaflet().then(() => {
+    const map = L.map(box, { worldCopyJump: true });
+    main._map = map;
+    L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 18, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(map);
+    const markers = {};
+    for (const pl of model.places.values()) {
+      const m = L.marker([pl.lat, pl.lon]).addTo(map);
+      m.bindPopup(`<b>${esc(pl.name)}</b>${pl.aliases.length > 1 ? ` <span style="opacity:.6">(${pl.aliases.slice(1).map(esc).join(", ")})</span>` : ""}<br>${esc(pl.text.slice(0, 280))}${pl.text.length > 280 ? "…" : ""}<br><span class="lnk" data-goto="${pl.at.file}:${pl.at.line}">Notizen</span>`);
+      markers[pl.name] = m;
+    }
+    const v = ui.mapViews[pane];
+    if (ui.mapFocus && ui.mapFocus.pane === pane && markers[ui.mapFocus.name]) {
+      const pl = model.places.get(ui.mapFocus.name); map.setView([pl.lat, pl.lon], Math.max(v ? v.zoom : 0, 8)); markers[pl.name].openPopup(); ui.mapFocus = null;
+    } else if (v) map.setView(v.center, v.zoom);
+    else map.fitBounds(L.latLngBounds([...model.places.values()].map(p => [p.lat, p.lon])).pad(0.2));
+    map.on("moveend", () => { ui.mapViews[pane] = { center: map.getCenter(), zoom: map.getZoom() }; });
+  }).catch(() => { box.outerHTML = `<div class="empty">Karte konnte nicht geladen werden (keine Verbindung zu cdnjs.cloudflare.com?).</div>`; });
+}
+function openMapAt(name, pane) {
+  ui.mapFocus = { name, pane };
+  if (ui.panes[pane] === "map") { ui.active = pane; rerender(); } else openView("map", pane);
+}
+function resizeMaps() { document.querySelectorAll(".pbody").forEach(b => { if (b._map) { const box = b.querySelector(".mapbox"); if (box) box.style.height = Math.max(300, b.clientHeight - 16) + "px"; b._map.invalidateSize(); } }); }
+
 // ---------------------------------------------------------------- Hilfe
 function renderHelp(main) {
   const row = (syn, what) => `<tr><td style="white-space:nowrap"><code>${esc(syn)}</code></td><td>${what}</td></tr>`;
@@ -1350,6 +1413,7 @@ function renderHelp(main) {
     ${row("# Merian {Figur: Merian, die Biologin | Tōryō, Lichen | 👩🏼}", "Erste Zeile einer Figurendatei <code>notes/characters/&lt;name&gt;.md</code>: Aliase | Geschichten | Symbol. Klein geschriebene Aliase gelten nur in ihrer Geschichte.")}
     ${row("### Titel\n{Quelle | https://… | verifiziert 27.11.2026}", "Eintrag in <code>notes/sources.md</code>, darunter die Beschreibung")}
     ${row("{Entscheidung name | Datum | Thema}", "Eintrag im Entscheidungsprotokoll <code>notes/decisions.md</code>")}
+    ${row("## Valentia Island {Ort: 51.912, -10.322 | Valentia}", "Ort in <code>notes/locations.md</code>: Breite, Länge | Aliase. Erscheint auf der Karte; Name und Aliase sind überall im Text verlinkt (türkis) und öffnen die Karte an diesem Ort.")}
     ${row("{Besitzer: Claude}", "Kopf jeder Notizdatei: wem sie gehört")}
   </table>
 
@@ -1640,7 +1704,7 @@ function execCommand(c) {
 document.addEventListener("click", ev => {
   const paneEl = ev.target.closest("[data-pane]"); const fromPane = paneEl ? +paneEl.dataset.pane : null;
   if (fromPane != null && fromPane !== ui.active && !ev.target.closest("[data-full]")) { ui.active = fromPane; store.set("active", fromPane); document.querySelectorAll(".pane").forEach(p => p.classList.toggle("active", +p.dataset.pane === fromPane)); }
-  const t = ev.target.closest("[data-tab],[data-char],[data-ev],[data-src],[data-goto],[data-pick],[data-story],[data-act],[data-dtopic],[data-csub],[data-full],[data-hist]");
+  const t = ev.target.closest("[data-tab],[data-char],[data-ev],[data-place],[data-src],[data-goto],[data-pick],[data-story],[data-act],[data-dtopic],[data-csub],[data-full],[data-hist]");
   if (!t) return;
   if (t.dataset.tab) return setTab(t.dataset.tab);
   if (t.dataset.char) return openView("c:" + t.dataset.char, linkTarget(fromPane, ev.shiftKey));
@@ -1649,6 +1713,7 @@ document.addEventListener("click", ev => {
     if (t.closest(".tl-wrap")) return goto(it.at, fromPane, ev.shiftKey);   // in der Timeline: zur Quelle
     return openTimelineAt(it.name, linkTarget(fromPane, ev.shiftKey));      // sonst: in die Timeline
   }
+  if (t.dataset.place) return openMapAt(t.dataset.place, linkTarget(fromPane, ev.shiftKey));
   if (t.dataset.src) {
     const target = linkTarget(fromPane, ev.shiftKey);
     ui.jumpNext = { pane: target, id: "src-" + hash(t.dataset.src) };
@@ -1698,7 +1763,7 @@ document.addEventListener("mousemove", ev => {
   gutterDrag.g.parentElement.style.setProperty("--split", ui.split);
 });
 document.addEventListener("mouseup", () => {
-  if (!gutterDrag) return; gutterDrag.g.classList.remove("drag"); gutterDrag = null; store.set("split", ui.split);
+  if (!gutterDrag) return; gutterDrag.g.classList.remove("drag"); gutterDrag = null; store.set("split", ui.split); resizeMaps();
   rerenderTimelines();
 });
 
@@ -1778,7 +1843,7 @@ document.addEventListener("mousemove", ev => {
   }
 });
 document.addEventListener("mouseup", () => { drag = null; });
-addEventListener("resize", () => { if (model) rerenderTimelines(); });
+addEventListener("resize", () => { if (model) { rerenderTimelines(); resizeMaps(); } });
 
 // ---------------------------------------------------------------- Start + Live-Neuladen
 render = timed("render", render);
