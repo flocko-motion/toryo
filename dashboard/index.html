@@ -123,11 +123,11 @@ tr.hl td { background: color-mix(in srgb, var(--accent) 18%, transparent); }
 .dd { color: #c9443a; text-decoration: line-through; background: color-mix(in srgb, #c9443a 14%, transparent); }
 .da { color: #2f8a40; background: color-mix(in srgb, #3f9b4f 18%, transparent); }
 @media (prefers-color-scheme: dark) { .da { color: #7fd08c; } .dd { color: #ef8a80; } }
-.ln.sel .hctl { right: 100px; }
 .src .ln.ins { box-shadow: inset 3px 0 0 #3f9b4f; } .src .ln.dl { box-shadow: inset 3px 0 0 #c9443a; }
 .src .ln.hkhl { outline: 2px solid var(--accent); outline-offset: -2px; }
 .hwhat { font-size: 11px; color: var(--muted); align-self: center; margin-right: 4px; font-family: -apple-system, sans-serif; }
-.hctl { position: absolute; right: 4px; top: 2px; display: flex; gap: 4px; z-index: 1; }
+.hctl { display: flex; gap: 6px; justify-content: flex-end; align-items: center; }
+.hbar { padding: 2px 4px 2px 44px; margin-top: 4px; border-top: 1px dashed var(--line); }
 .hctl button { border-radius: 10px; cursor: pointer; font-size: 11px; font-weight: 600; height: 20px; padding: 0 8px; background: var(--panel); font-family: -apple-system, sans-serif; }
 .hctl .hok { border: 1.5px solid #3f9b4f; color: #3f9b4f; } .hctl .hno { border: 1.5px solid #c9443a; color: #c9443a; }
 .hctl .hok:hover { background: #3f9b4f; color: #fff; } .hctl .hno:hover { background: #c9443a; color: #fff; }
@@ -755,8 +755,8 @@ function sourceView(f, opts = {}) {
   f.text.split("\n").forEach((raw, i) => {
     const ln0 = i + 1 + off;
     for (const d of before[ln0] || []) {   // gelöschte Zeilen vor dieser Zeile
-      const ctl = !shownHunk.has(d.k) ? (shownHunk.add(d.k), hunkCtl(relPath(f), d.k)) : "";
-      if (d.lines.length) d.lines.forEach((t, x) => out.push(delRow(t, x === 0 ? ctl : "", d.k)));
+      if (!shownHunk.has(d.k)) { shownHunk.add(d.k); out.push(`<div class="hbar" data-hk="${d.k}">${hunkCtl(relPath(f), d.k)}</div>`); }
+      d.lines.forEach(t => out.push(delRow(t, "", d.k)));
     }
     let cls = "", body;
     if (/^\s*```/.test(raw)) { fence = !fence; body = `<span class="muted">${esc(raw)}</span>`; }
@@ -785,7 +785,8 @@ function sourceView(f, opts = {}) {
     const sel = inSel && n === selHi();   // Knöpfe an der letzten Zeile
     const rowCls = addCls[n] ? " ins" : "";
     const hkAttr = addCls[n] ? ` data-hk="${addCls[n] - 1}"` : "";
-    const hc = ctlAt[n] != null && !shownHunk.has(ctlAt[n]) ? (shownHunk.add(ctlAt[n]), hunkCtl(relPath(f), ctlAt[n])) : "";
+    if (ctlAt[n] != null && !shownHunk.has(ctlAt[n])) { shownHunk.add(ctlAt[n]); out.push(`<div class="hbar" data-hk="${ctlAt[n]}">${hunkCtl(relPath(f), ctlAt[n])}</div>`); }
+    const hc = "";
     if (inSel && !sel) { out.push(`<div class="ln sel${rowCls}" id="${realKey}-L${n}"${hkAttr}${attrs}><span class="no">${n}</span><span class="tx ${cls}">${body}</span>${hc}</div>`); return; }
     out.push(`<div class="ln${sel ? " sel" : ""}${rowCls}" id="${realKey}-L${n}"${hkAttr}${attrs}><span class="no">${n}</span><span class="tx ${cls}">${body}</span>${sel ? `<span class="acts">${selHi() > selLo() ? `<button class="mrg" data-merge="1" title="${selHi() - selLo() + 1} Zeilen zu einem Absatz zusammenführen">≡</button>` : ""}<button class="add" data-add="1" title="Neue Zeile danach">+</button><button class="del" data-del="1" title="Zeile löschen">−</button></span>` : ""}${hc}</div>`);
   });
@@ -1547,7 +1548,7 @@ async function writeDeltas() {
 }
 
 document.addEventListener("mouseover", ev => {
-  const c = ev.target.closest(".hctl"); const scope = c && c.closest(".src");
+  const c = ev.target.closest(".hbar"); const scope = c && c.closest(".src");
   document.querySelectorAll(".ln.hkhl").forEach(e => e.classList.remove("hkhl"));
   if (c && scope) scope.querySelectorAll(`.ln[data-hk="${c.dataset.hk}"]`).forEach(e => e.classList.add("hkhl"));
 });
