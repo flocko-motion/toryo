@@ -87,6 +87,7 @@ th { font-weight: 600; color: var(--muted); font-size: 12px; }
   border-radius: 6px; padding: 8px 10px; font-size: 13px; max-width: 420px; box-shadow: 0 4px 16px rgba(0,0,0,.15); display: none; }
 .src { font-size: 14px; }
 .src .ln { display: flex; gap: 10px; padding: 1px 4px; border-radius: 3px; }
+tr.hl td { background: color-mix(in srgb, var(--accent) 18%, transparent); }
 .src .ln:target, .src .ln.hl { background: color-mix(in srgb, var(--accent) 15%, transparent); }
 .src .no { color: var(--muted); font-size: 11px; min-width: 34px; text-align: right; padding-top: 3px;
   font-family: ui-monospace, Menlo, monospace; user-select: none; }
@@ -635,7 +636,7 @@ function inlineMd(raw, ctx) {
     html += textMd(raw.slice(last, m.index), ctx);
     if (m[1]) html += `<code>${esc(m[1].slice(1, -1))}</code>`;
     else if (m[2]) html += `<span class="chip">${linkify(esc(m[2]), { story: ctx.story })}</span>`;
-    else if (m[3]) { const u = m[3].slice(1, -1); fn.n++; html += `<sup class="fn"><a href="${esc(u)}" target="_blank" rel="noopener" title="${esc(u)}">${fn.n}</a></sup>`; }
+    else if (m[3]) { const u = m[3].slice(1, -1); fn.n++; html += `<sup class="fn"><span class="lnk" data-src="${esc(u)}" title="Quelle ${fn.n}: ${esc(u)}">${fn.n}</span></sup>`; }
     else if (m[4]) html += `<a href="${esc(m[4])}" target="_blank" rel="noopener">${esc(m[4])}</a>`;
     last = m.index + m[0].length;
   }
@@ -808,6 +809,7 @@ function applyHash() {
   }
   ui.panes.forEach((v, i) => { const m = v.match(/^d:([^:]+):(\d+)$/); if (m && ui.pendingJump === i) ui.jump = { pane: i, id: `${m[1]}-L${m[2]}` }; });
   ui.pendingJump = null;
+  if (ui.jumpNext) { ui.jump = ui.jumpNext; ui.jumpNext = null; }
   store.set("panes", ui.panes);
   if (!model) return;
   render();
@@ -1081,7 +1083,7 @@ function renderSources(main) {
     let host = ""; try { host = s.url ? new URL(s.url).hostname.replace(/^www\./, "") : ""; } catch {}
     const desc = mark ? mark.desc.replace(URL_RE, "").trim() : "";
     const where = [...s.uses.map(atLink), ...s.marks.map(m => atLink(m.at))].join(" · ");
-    return `<tr><td style="width:16%">${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(host)}</a>` : `<span class="muted">ohne URL</span>`}</td>
+    return `<tr id="${s.url ? "src-" + hash(s.url) : ""}"><td style="width:16%">${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(host)}</a>` : `<span class="muted">ohne URL</span>`}</td>
       <td>${mark && mark.title ? `<div style="font-weight:600">${esc(mark.title)}</div>` : ""}${desc ? `<div>${linkify(esc(desc), {})}</div>` : (s.uses.length ? `<div class="warn" style="font-size:13px">Noch keine Beschreibung in <code>notes/sources.md</code>.</div>` : "")}
         ${s.ctx ? `<div class="muted" style="font-size:13px;margin-top:4px">Im Text: „${linkify(esc(s.ctx), { script: true })}“</div>` : ""}</td>
       <td style="white-space:nowrap">${esc(status)}${mark && mark.fields.slice(1).length ? `<br><span class="muted">${esc(mark.fields.slice(1).join(" · "))}</span>` : ""}</td><td style="width:14%">${where}</td></tr>`;
@@ -1307,7 +1309,7 @@ async function writeDeltas() {
 document.addEventListener("click", ev => {
   const paneEl = ev.target.closest("[data-pane]"); const fromPane = paneEl ? +paneEl.dataset.pane : null;
   if (fromPane != null && fromPane !== ui.active && !ev.target.closest("[data-full]")) { ui.active = fromPane; store.set("active", fromPane); document.querySelectorAll(".pane").forEach(p => p.classList.toggle("active", +p.dataset.pane === fromPane)); }
-  const t = ev.target.closest("[data-tab],[data-char],[data-ev],[data-goto],[data-pick],[data-story],[data-act],[data-dtopic],[data-csub],[data-full],[data-hist]");
+  const t = ev.target.closest("[data-tab],[data-char],[data-ev],[data-src],[data-goto],[data-pick],[data-story],[data-act],[data-dtopic],[data-csub],[data-full],[data-hist]");
   if (!t) return;
   if (t.dataset.tab) return setTab(t.dataset.tab);
   if (t.dataset.char) return openView("c:" + t.dataset.char, linkTarget(fromPane, ev.shiftKey));
@@ -1315,6 +1317,12 @@ document.addEventListener("click", ev => {
     const it = model.table.get(t.dataset.ev); if (!it) return;
     if (t.closest(".tl-wrap")) return goto(it.at, fromPane, ev.shiftKey);   // in der Timeline: zur Quelle
     return openTimelineAt(it.name, linkTarget(fromPane, ev.shiftKey));      // sonst: in die Timeline
+  }
+  if (t.dataset.src) {
+    const target = linkTarget(fromPane, ev.shiftKey);
+    ui.jumpNext = { pane: target, id: "src-" + hash(t.dataset.src) };
+    if (ui.panes[target] === "sources") { ui.active = target; ui.jump = ui.jumpNext; ui.jumpNext = null; return rerender(); }
+    return openView("sources", target);
   }
   if (t.dataset.goto) { const [file, line] = t.dataset.goto.split(":"); return goto({ file, line: +line }, fromPane, ev.shiftKey); }
   if (t.dataset.story) { ui.story = t.dataset.story; store.set("story", ui.story); ui.view = null; return rerender(); }

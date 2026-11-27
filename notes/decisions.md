@@ -64,3 +64,4 @@ Format: `{Entscheidung name | TT.MM.JJJJ | Thema, Thema}` am Anfang eines Bullet
 - {Entscheidung timeline-links | 27.11.2026 | Dashboard} Zeitanker-Links verhalten sich wie alle Links: öffnen in derselben Spalte, mit Shift in der anderen. Die Timeline darf dafür in beiden Spalten gleichzeitig offen sein.
 - {Entscheidung spaltenfarben | 27.11.2026 | Dashboard} Jede Spalte hat eine dezente Farbe (links blasses Violett, rechts blasses Grün) in ihrer Kopfzeile; der Tab, den sie zeigt, trägt dieselbe Farbe. Zeigen beide Spalten denselben Tab, bekommt er einen Verlauf zwischen beiden Farben.
 - {Entscheidung bereichsauswahl | 27.11.2026 | Dashboard} Klick wählt einen Absatz, Shift-Klick auf einen weiteren wählt den ganzen Bereich dazwischen.
+- {Entscheidung fussnote-quellen | 27.11.2026 | Dashboard, Quellen} Ein Klick auf eine Fussnotenziffer im Text springt zur Quelle im Quellen-Tab (gleiche Spalte, Shift: andere), nicht direkt zur URL.
