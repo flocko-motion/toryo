@@ -104,6 +104,7 @@ tr.hl td { background: color-mix(in srgb, var(--accent) 18%, transparent); }
 .src .acts { position: absolute; right: 4px; top: 2px; display: flex; gap: 4px; }
 .src .del, .src .add { border: none; border-radius: 4px; cursor: pointer; font-size: 15px; font-weight: 700; line-height: 18px; width: 22px; height: 20px; padding: 0; color: #fff; }
 .src .add { background: #3f9b4f; }
+.src .mrg { border: none; border-radius: 4px; cursor: pointer; font-size: 15px; font-weight: 700; line-height: 18px; width: 22px; height: 20px; padding: 0; color: #fff; background: #4f7fc0; }
 .src .del { background: #c9443a; }
 .src .del.confirm { width: auto; padding: 0 6px; font-size: 12px; }
 .src textarea { width: 100%; font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--accent); border-radius: 4px; padding: 2px 4px; resize: none; overflow: hidden; }
@@ -122,7 +123,7 @@ tr.hl td { background: color-mix(in srgb, var(--accent) 18%, transparent); }
 .dd { color: #c9443a; text-decoration: line-through; background: color-mix(in srgb, #c9443a 14%, transparent); }
 .da { color: #2f8a40; background: color-mix(in srgb, #3f9b4f 18%, transparent); }
 @media (prefers-color-scheme: dark) { .da { color: #7fd08c; } .dd { color: #ef8a80; } }
-.ln.sel .hctl { right: 74px; }
+.ln.sel .hctl { right: 100px; }
 .src .ln.ins { box-shadow: inset 3px 0 0 #3f9b4f; } .src .ln.dl { box-shadow: inset 3px 0 0 #c9443a; }
 .src .ln.hkhl { outline: 2px solid var(--accent); outline-offset: -2px; }
 .hwhat { font-size: 11px; color: var(--muted); align-self: center; margin-right: 4px; font-family: -apple-system, sans-serif; }
@@ -754,10 +755,10 @@ function sourceView(f, opts = {}) {
     const hkAttr = addCls[n] ? ` data-hk="${addCls[n] - 1}"` : "";
     const hc = ctlAt[n] != null && !shownHunk.has(ctlAt[n]) ? (shownHunk.add(ctlAt[n]), hunkCtl(relPath(f), ctlAt[n])) : "";
     if (inSel && !sel) { out.push(`<div class="ln sel${rowCls}" id="${realKey}-L${n}"${hkAttr}${attrs}><span class="no">${n}</span><span class="tx ${cls}">${body}</span>${hc}</div>`); return; }
-    out.push(`<div class="ln${sel ? " sel" : ""}${rowCls}" id="${realKey}-L${n}"${hkAttr}${attrs}><span class="no">${n}</span><span class="tx ${cls}">${body}</span>${sel ? `<span class="acts"><button class="add" data-add="1" title="Neue Zeile danach">+</button><button class="del" data-del="1" title="Zeile löschen">−</button></span>` : ""}${hc}</div>`);
+    out.push(`<div class="ln${sel ? " sel" : ""}${rowCls}" id="${realKey}-L${n}"${hkAttr}${attrs}><span class="no">${n}</span><span class="tx ${cls}">${body}</span>${sel ? `<span class="acts">${selHi() > selLo() ? `<button class="mrg" data-merge="1" title="${selHi() - selLo() + 1} Zeilen zu einem Absatz zusammenführen">≡</button>` : ""}<button class="add" data-add="1" title="Neue Zeile danach">+</button><button class="del" data-del="1" title="Zeile löschen">−</button></span>` : ""}${hc}</div>`);
   });
   const own = model.owners[realKey];
-  const hint = edit && !opts.offset ? `<div class="owner">Klick wählt aus, Shift-Klick einen Bereich (+ fügt danach ein, − löscht) · Doppelklick bearbeitet · Enter oder Wegklicken speichert (mit Commit) · Esc bricht ab</div>` : "";
+  const hint = edit && !opts.offset ? `<div class="owner">Klick wählt aus, Shift-Klick einen Bereich (≡ führt ihn zu einem Absatz zusammen, + fügt danach ein, − löscht) · Doppelklick bearbeitet · Enter oder Wegklicken speichert (mit Commit) · Esc bricht ab</div>` : "";
   return `${own ? `<div class="owner">Besitzer: ${esc(own)}</div>` : ""}${hint}<div class="src ${prose ? "prose" : ""}">${out.join("")}</div>`;
 }
 
@@ -1360,6 +1361,15 @@ document.addEventListener("click", async ev => {
   const rb = ev.target.closest("[data-revert]");
   if (rb) { const c = (gitState.commits || []).find(x => x.hash === rb.dataset.revert); if (c) revertCommit(c); return; }
   if (ev.target.closest("[data-gitreload]")) { gitState.commits = null; return rerender(); }
+  const mb = ev.target.closest("[data-merge]");
+  if (mb && ui.sel) {
+    const f = fileByRel(ui.sel.file); const lo = selLo(), hi = selHi();
+    const block = f.text.split("\n").slice(lo - 1, hi);
+    const merged = block.map(l => l.trim()).filter(Boolean).join(" ");
+    ui.sel = { file: ui.sel.file, line: lo };
+    await postEdit({ kind: "text", file: f.path.replace(/^\.\.\//, ""), line: lo, old: block.join("\n"), new: merged, label: `${hi - lo + 1} Zeilen zusammengeführt` });
+    return refreshNow();
+  }
   const add = ev.target.closest("[data-add]");
   if (add) { if (!ui.editing) startInsert(add.closest(".ln")); return; }
   const del = ev.target.closest("[data-del]");
@@ -1389,7 +1399,7 @@ function paintSelection(scope) {
   for (const e of scope.querySelectorAll(`.ln[data-file="${CSS.escape(ui.sel.file)}"]`)) {
     const l = +e.dataset.line; if (l < lo || l > hi) continue;
     e.classList.add("sel");
-    if (l === hi) e.insertAdjacentHTML("beforeend", `<span class="acts"><button class="add" data-add="1" title="Neue Zeile danach">+</button><button class="del" data-del="1" title="${n > 1 ? n + " Zeilen" : "Zeile"} löschen">−</button></span>`);
+    if (l === hi) e.insertAdjacentHTML("beforeend", `<span class="acts">${n > 1 ? `<button class="mrg" data-merge="1" title="${n} Zeilen zu einem Absatz zusammenführen">≡</button>` : ""}<button class="add" data-add="1" title="Neue Zeile danach">+</button><button class="del" data-del="1" title="${n > 1 ? n + " Zeilen" : "Zeile"} löschen">−</button></span>`);
   }
 }
 function selLo() { return Math.min(ui.sel.line, ui.sel.end ?? ui.sel.line); }
