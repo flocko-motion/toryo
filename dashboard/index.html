@@ -505,6 +505,7 @@ const ui = {
   full: null,
   split: store.get("split", 0.5),
   restore: [null, null],
+  views: [null, null],   // Zeitausschnitt der Timeline je Spalte
   view: null,            // {t0, t1} Zeitfenster der Timeline
   hiddenLanes: new Set(store.get("hiddenLanes", [])),
   hiddenEpochs: new Set(store.get("hiddenEpochs", [])),
@@ -979,9 +980,9 @@ function histGo(p, d) {
 function openTimelineAt(name, pane) {
   const it = model.table.get(name); if (!it || !it.res || it.res.err) return;
   const r = effRes(it), mid = (r.start + r.end) / 2;
-  const span = ui.view ? ui.view.t1 - ui.view.t0 : 60;
+  const cur = ui.views[pane], span = cur ? cur.t1 - cur.t0 : 60;
   const need = Math.max(span, (r.end - r.start) * 1.6);
-  ui.view = { t0: mid - need / 2, t1: mid + need / 2 };
+  ui.views[pane] = { t0: mid - need / 2, t1: mid + need / 2 };
   ui.tlFocus = name; ui.tlFocusScroll = pane;
   if (it.status === "verworfen") ui.showStatus.verworfen = true;
   for (const c of it.chars || []) ui.hiddenLanes.delete(c);
@@ -1035,7 +1036,8 @@ function renderTimeline(main) {
   let lo = Math.min(...ts, 0), hi = Math.max(...ts, 0);
   if (hi - lo < 4) { lo -= 2; hi += 2; }
   const pad = (hi - lo) * 0.05; lo -= pad; hi += pad;
-  if (!ui.view) ui.view = { t0: lo, t1: hi };
+  const pi = paneOf(main);
+  if (!ui.views[pi]) ui.views[pi] = { t0: lo, t1: hi };
 
   const statusBox = Object.keys(ui.showStatus).map(s => `<label><input type="checkbox" data-status="${s}" ${ui.showStatus[s] ? "checked" : ""}> ${s}</label>`).join("");
   const laneBox = allLanes.map(l => `<label><input type="checkbox" data-lane="${esc(l)}" ${ui.hiddenLanes.has(l) ? "" : "checked"}> ${esc(l)}</label>`).join("");
@@ -1079,10 +1081,11 @@ function clampView(v) {
   return { t0, t1: t0 + span };
 }
 
+function paneOf(el) { const p = el && el.closest && el.closest("[data-pane]"); return p ? +p.dataset.pane : 0; }
 function rerenderTimelines() { for (const w of document.querySelectorAll(".tl-wrap")) if (w._container) renderTimeline(w._container); }
 function drawTimeline(wrap, L, evs, eps, full) {
   const W = wrap.clientWidth || 1000, left = 130, right = 20, top = 30 + 14 * Math.max(1, eps.length);
-  const { t0, t1 } = ui.view;
+  const { t0, t1 } = ui.views[paneOf(wrap)] || { t0: full[0], t1: full[1] };
   const X = t => left + (t - t0) / (t1 - t0) * (W - left - right);
   const cs = getComputedStyle(document.documentElement);
   const C = k => cs.getPropertyValue(k).trim();
@@ -1563,7 +1566,7 @@ function collectContext() {
     const v = ui.panes[i], b = viewBase(v), body = document.querySelector(`[data-pbody="${i}"]`);
     const p = { pane: i, view: v, title: viewTitle(v), active: i === ui.active, shown: ui.full == null || ui.full === i };
     if (b.startsWith("c:")) { p.character = b.slice(2); p.subpage = v.split("/")[1] || "sheet"; }
-    if (b === "timeline") p.timeline = { from: ui.view && +ui.view.t0.toFixed(2), to: ui.view && +ui.view.t1.toFixed(2), focus: ui.tlFocus || null };
+    if (b === "timeline") { const vw = ui.views[i]; p.timeline = { from: vw && +vw.t0.toFixed(2), to: vw && +vw.t1.toFixed(2), focus: ui.tlFocus || null }; }
     if (body && p.shown) {
       const r = body.getBoundingClientRect(); let first = null, last = null, file = null;
       for (const el of body.querySelectorAll(".ln[id]")) {
@@ -1652,12 +1655,12 @@ document.addEventListener("click", ev => {
     return openView("sources", target);
   }
   if (t.dataset.goto) { const [file, line] = t.dataset.goto.split(":"); return goto({ file, line: +line }, fromPane, ev.shiftKey); }
-  if (t.dataset.story) { ui.story = t.dataset.story; store.set("story", ui.story); ui.view = null; return rerender(); }
+  if (t.dataset.story) { ui.story = t.dataset.story; store.set("story", ui.story); ui.views = [null, null]; return rerender(); }
   if (t.dataset.csub) { const [i, k] = t.dataset.csub.split(":"); const base = viewBase(ui.panes[+i]); return openView(base + "/" + k, +i); }
   if (t.dataset.hist) { const [i, d] = t.dataset.hist.split(":").map(Number); return histGo(i, d); }
   if (t.dataset.full !== undefined) { const i = +t.dataset.full; ui.full = ui.full === i ? null : i; ui.active = i; return nav(); }
   if (t.dataset.dtopic !== undefined) { ui.dtopic = t.dataset.dtopic || null; return rerender(); }
-  if (t.dataset.act === "fit") { ui.view = null; return rerender(); }
+  if (t.dataset.act === "fit") { ui.views[fromPane ?? ui.active] = null; return rerender(); }
   if (t.dataset.act === "reset") { ui.deltas = {}; return rebuild(); }
   if (t.dataset.act === "write") { return writeDeltas(); }
 });
@@ -1712,35 +1715,36 @@ document.addEventListener("mousemove", ev => {
 // Zoom / Pan / Was-wäre-wenn-Ziehen
 let drag = null;
 document.addEventListener("wheel", ev => {
-  const wrap = ev.target.closest(".tl-wrap"); if (!wrap || !ui.view) return;
+  const wrap = ev.target.closest(".tl-wrap"); const pi = wrap ? paneOf(wrap) : 0; if (!wrap || !ui.views[pi]) return;
   const zoom = ev.ctrlKey || ev.metaKey;           // Pinch auf dem Trackpad setzt ctrlKey
   const pan = !zoom && Math.abs(ev.deltaX) > Math.abs(ev.deltaY);
   if (!zoom && !pan) return;                         // normales Scrollen scrollt die Seite
   ev.preventDefault();
   const { left, right, W } = wrap._geom; const rect = wrap.getBoundingClientRect();
-  const { t0, t1 } = ui.view;
-  if (pan) { const dt = ev.deltaX * (t1 - t0) / (W - left - right); ui.view = clampView({ t0: t0 + dt, t1: t1 + dt }); }
+  const { t0, t1 } = ui.views[pi];
+  if (pan) { const dt = ev.deltaX * (t1 - t0) / (W - left - right); ui.views[pi] = clampView({ t0: t0 + dt, t1: t1 + dt }); }
   else {
     const fx = Math.min(1, Math.max(0, (ev.clientX - rect.left - left) / (W - left - right)));
     const tm = t0 + fx * (t1 - t0);
     const k = Math.exp(Math.max(-50, Math.min(50, ev.deltaY)) * 0.01);
     const span = (t1 - t0) * k;
-    ui.view = clampView({ t0: tm - fx * span, t1: tm + (1 - fx) * span });
+    ui.views[pi] = clampView({ t0: tm - fx * span, t1: tm + (1 - fx) * span });
   }
   redrawTimeline();
 }, { passive: false });
 document.addEventListener("mousedown", ev => {
   const wrap = ev.target.closest(".tl-wrap"); if (!wrap) return;
   const g = ev.target.closest("[data-ev]");
-  const { left, right, W } = wrap._geom; const perPx = (ui.view.t1 - ui.view.t0) / (W - left - right);
+  const pi = paneOf(wrap), vw = ui.views[pi]; if (!vw) return;
+  const { left, right, W } = wrap._geom; const perPx = (vw.t1 - vw.t0) / (W - left - right);
   if (ui.whatif && g && model.table.has(g.dataset.ev)) drag = { mode: "ev", name: g.dataset.ev, x: ev.clientX, base: ui.deltas[g.dataset.ev] || 0, perPx };
-  else drag = { mode: "pan", x: ev.clientX, view: { ...ui.view }, perPx };
+  else drag = { mode: "pan", x: ev.clientX, view: { ...vw }, perPx, pi };
   ev.preventDefault();
 });
 document.addEventListener("mousemove", ev => {
   if (!drag) return;
   const dt = (ev.clientX - drag.x) * drag.perPx;
-  if (drag.mode === "pan") { ui.view = clampView({ t0: drag.view.t0 - dt, t1: drag.view.t1 - dt }); redrawTimeline(); }
+  if (drag.mode === "pan") { ui.views[drag.pi] = clampView({ t0: drag.view.t0 - dt, t1: drag.view.t1 - dt }); redrawTimeline(); }
   else {
     ui.deltas[drag.name] = Math.round((drag.base + dt) * 4) / 4;
     if (!rafPending) { rafPending = true; requestAnimationFrame(() => { rafPending = false; model.whatifModel = buildModelWithDeltas(); rerenderTimelines(); }); }
