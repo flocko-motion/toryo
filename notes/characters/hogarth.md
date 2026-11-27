@@ -1,4 +1,4 @@
-# Hogarth {Figur: Hogarth, Jackson Hogarth, Jackson | Tōryō, Lichen | 👴🏼}
+# Jackson Hogarth {Figur: Hogarth, Jackson | Tōryō, Lichen | 👴🏼}
 
 {Besitzer: Florian + Claude}
 
