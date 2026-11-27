@@ -71,9 +71,9 @@ th { font-weight: 600; color: var(--muted); font-size: 12px; }
 .controls button, .seg button { font: inherit; font-size: 13px; padding: 2px 10px; border: 1px solid var(--line);
   background: var(--panel); color: var(--ink); border-radius: 5px; cursor: pointer; }
 .seg button.on { background: var(--accent); color: var(--panel); border-color: var(--accent); }
-#tl-wrap { overflow: hidden; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); user-select: none; }
-#tl-wrap svg { display: block; }
-#tl-wrap.whatif { outline: 2px dashed var(--warn); }
+.tl-wrap { overflow: hidden; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); user-select: none; }
+.tl-wrap svg { display: block; }
+.tl-wrap.whatif { outline: 2px dashed var(--warn); }
 .tip { position: fixed; pointer-events: none; z-index: 10; background: var(--panel); border: 1px solid var(--line);
   border-radius: 6px; padding: 8px 10px; font-size: 13px; max-width: 420px; box-shadow: 0 4px 16px rgba(0,0,0,.15); display: none; }
 .src { font-size: 14px; }
@@ -94,9 +94,20 @@ th { font-weight: 600; color: var(--muted); font-size: 12px; }
 .src .del { background: #c9443a; }
 .src .del.confirm { width: auto; padding: 0 6px; font-size: 12px; }
 .src textarea { width: 100%; font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--accent); border-radius: 4px; padding: 2px 4px; resize: none; overflow: hidden; }
+.modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 30; display: flex; align-items: center; justify-content: center; }
+.modal { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 16px; width: min(720px, 92vw); max-height: 80vh; overflow: auto; box-shadow: 0 8px 32px rgba(0,0,0,.3); }
+.modal h2 { margin: 0 0 8px; } .modal .btns { display: flex; gap: 8px; justify-content: flex-end; margin-top: 12px; }
+.modal button { font: inherit; padding: 4px 12px; border-radius: 5px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); cursor: pointer; }
+.modal button.go { background: #c9443a; color: #fff; border-color: #c9443a; }
+.diff { font-family: ui-monospace, Menlo, monospace; font-size: 12px; white-space: pre-wrap; overflow-wrap: anywhere; margin: 4px 0; }
+.diff .m { color: #c9443a; } .diff .p { color: #3f9b4f; }
+.gitc { border-bottom: 1px solid var(--line); padding: 6px 0; }
+.gitc .meta { font-size: 12px; color: var(--muted); }
+.gitc.reverted .subj { text-decoration: line-through; color: var(--strike); }
 .toast { position: fixed; bottom: 16px; right: 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; font-size: 13px; box-shadow: 0 4px 16px rgba(0,0,0,.15); z-index: 20; }
 .src .tag { font-size: 11px; color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; }
 sup.fn a { font-size: 11px; }
+.sticky { position: sticky; top: -8px; z-index: 2; background: var(--bg); margin: -8px -8px 8px; padding: 8px 8px 8px; border-bottom: 1px solid var(--line); }
 .chead { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; margin-bottom: 10px; }
 .grid2 { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; }
 @media (max-width: 900px) { .grid2 { grid-template-columns: 1fr; } }
@@ -110,7 +121,7 @@ ul.plain { list-style: none; padding: 0; margin: 0; } ul.plain li { padding: 4px
 </head>
 <body>
 <header>
-  <div class="bar"><h1>Mosaik · Tōryō + Lichen</h1><span class="status" id="status"></span></div>
+  <div class="bar"><h1>Mosaik · Tōryō + Lichen</h1><button id="undo" class="pbtn" style="display:none" title="Letzte Änderung aus dem Dashboard zurücknehmen">↶ Rückgängig</button><span class="status" id="status"></span></div>
   <nav id="tabs"></nav>
 </header>
 <main id="main"><div class="empty">Lade Dateien …</div></main>
@@ -514,6 +525,7 @@ async function loadAll(first) {
 function hash(s) { let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return h; }
 
 function rebuild() {
+  ui.dataVersion = (ui.dataVersion || 0) + 1;
   model = buildModel(files);
   // Was-wäre-wenn-Verschiebungen anwenden: neu auflösen mit Deltas.
   if (Object.keys(ui.deltas).length) {
@@ -613,7 +625,7 @@ function inlineMd(raw, ctx) {
   while ((m = re.exec(raw))) {
     html += textMd(raw.slice(last, m.index), ctx);
     if (m[1]) html += `<code>${esc(m[1].slice(1, -1))}</code>`;
-    else if (m[2]) html += `<span class="chip">${esc(m[2])}</span>`;
+    else if (m[2]) html += `<span class="chip">${linkify(esc(m[2]), { story: ctx.story })}</span>`;
     else if (m[3]) { const u = m[3].slice(1, -1); fn.n++; html += `<sup class="fn"><a href="${esc(u)}" target="_blank" rel="noopener" title="${esc(u)}">${fn.n}</a></sup>`; }
     else if (m[4]) html += `<a href="${esc(m[4])}" target="_blank" rel="noopener">${esc(m[4])}</a>`;
     last = m.index + m[0].length;
@@ -670,7 +682,7 @@ function tabList() {
   // Zeile 1: Florians Manuskripte und die Ansichten
   const t = [];
   for (const f of files) if (!isCharFile(f) && /Florian/.test(ownerOf(f))) t.push({ id: "d:" + f.key, label: (f.kind === "script" ? "📖 " : "") + f.label, missing: f.text == null });
-  t.push({ id: "timeline", label: "⏱️ Timeline" }, { id: "sources", label: "📚 Quellen" }, { id: "checks", label: "🔍 Prüfung", badge: model.warnings.length });
+  t.push({ id: "timeline", label: "⏱️ Timeline" }, { id: "sources", label: "📚 Quellen" }, { id: "checks", label: "🔍 Prüfung", badge: model.warnings.length }, { id: "git", label: "🕓 Verlauf" });
   // Zeile 2: Ensemble und Figuren
   t.push({ br: true });
   const ens = files.find(f => f.role === "ensemble"); if (ens) t.push({ id: "d:" + ens.key, label: "🎭 Ensemble" });
@@ -702,6 +714,7 @@ function viewTitle(v) {
   if (b.startsWith("d:")) { const f = files.find(x => x.key === b.slice(2)); if (f && (!t || t.id !== b)) return f ? relPath(f) : b; }
   return t ? t.label : b;
 }
+function rerender() { ui.forceRender = true; render(); }
 function render() {
   if (!model) return;   // noch nicht geladen
   const tabs = tabList();
@@ -716,32 +729,45 @@ function render() {
     `<button draggable="true" data-tab="${esc(t.id)}" class="${t.id === onA ? "on" : t.id === onB ? "open" : ""}">${esc(t.label)}${t.missing ? ' <span class="muted">(fehlt)</span>' : ""}${t.badge ? `<span class="badge">${t.badge}</span>` : ""}</button>`).join("");
   document.documentElement.style.setProperty("--hdr", $("header").offsetHeight + "px");
 
-  // Scrollpositionen merken (nur behalten, wenn die Spalte dieselbe Ansicht zeigt)
-  const old = [...document.querySelectorAll(".pane")].map(p => ({ v: p.dataset.view, y: p.querySelector(".pbody")?.scrollTop || 0 }));
+  // Nur neu zeichnen, was sich geändert hat: Gerüst einmal, Spalten nur bei anderer
+  // Ansicht oder neuen Daten. Spart DOM-Arbeit (auch für Browser-Erweiterungen).
   const main = $("#main");
   const full = ui.full;
-  main.innerHTML = `<div class="panes${full != null ? " full" : ""}" style="--split:${ui.split}">
-    ${[0, 1].map(i => `<section class="pane${i === ui.active ? " active" : ""}${full != null && full !== i ? " hidden" : ""}" data-pane="${i}" data-view="${esc(ui.panes[i])}">
-      <div class="phead"><button class="pbtn" data-hist="${i}:-1" title="Zurück" ${histCan(i, -1) ? "" : "disabled"}>◀</button><button class="pbtn" data-hist="${i}:1" title="Vor" ${histCan(i, 1) ? "" : "disabled"}>▶</button><span class="ptitle">${esc(viewTitle(ui.panes[i]))}</span>
-        <button class="pbtn" data-full="${i}" title="${full === i ? "Zurück auf Spaltenbreite" : "Volle Breite"}">${full === i ? "⤡" : "⤢"}</button></div>
-      <div class="pbody" data-pbody="${i}"></div></section>${i === 0 ? `<div class="gutter${full != null ? " hidden" : ""}" title="Ziehen ändert die Breite"></div>` : ""}`).join("")}
-  </div>`;
-  ui.tlContainer = null;
+  let panesEl = main.querySelector(".panes");
+  const skeletonKey = String(full);
+  if (!panesEl || panesEl.dataset.key !== skeletonKey) {
+    main.innerHTML = `<div class="panes${full != null ? " full" : ""}" data-key="${skeletonKey}" style="--split:${ui.split}">
+      ${[0, 1].map(i => `<section class="pane${full != null && full !== i ? " hidden" : ""}" data-pane="${i}">
+        <div class="phead"></div><div class="pbody" data-pbody="${i}"></div></section>${i === 0 ? `<div class="gutter${full != null ? " hidden" : ""}" title="Ziehen ändert die Breite"></div>` : ""}`).join("")}
+    </div>`;
+    panesEl = main.querySelector(".panes");
+    ui.rendered = [null, null];
+  }
+  if (!ui.rendered) ui.rendered = [null, null];
   [0, 1].forEach(i => {
+    const pane = panesEl.querySelector(`[data-pane="${i}"]`);
+    pane.classList.toggle("active", i === ui.active);
+    pane.querySelector(".phead").innerHTML = `<button class="pbtn" data-hist="${i}:-1" title="Zurück" ${histCan(i, -1) ? "" : "disabled"}>◀</button><button class="pbtn" data-hist="${i}:1" title="Vor" ${histCan(i, 1) ? "" : "disabled"}>▶</button><span class="ptitle">${esc(viewTitle(ui.panes[i]))}</span>
+        <button class="pbtn" data-full="${i}" title="${full === i ? "Zurück auf Spaltenbreite" : "Volle Breite"}">${full === i ? "⤡" : "⤢"}</button>`;
     if (full != null && full !== i) return;
-    const body = main.querySelector(`[data-pbody="${i}"]`), v = ui.panes[i], b = viewBase(v);
-    if (b === "timeline") {
-      if (ui.panes[1 - i] === "timeline" && i === 1 && full == null) body.innerHTML = `<div class="empty">Die Timeline ist schon in der anderen Spalte offen.</div>`;
-      else { const box = document.createElement("div"); body.appendChild(box); renderTimeline(box); }
-    }
+    const v = ui.panes[i], key = v + "#" + ui.dataVersion;
+    if (ui.rendered[i] === key && !ui.forceRender) return;   // unverändert
+    const body = pane.querySelector(".pbody"), b = viewBase(v);
+    const sameView = pane.dataset.view === v, y = body.scrollTop;
+    pane.dataset.view = v;
+    body.innerHTML = "";
+    if (b === "timeline") { const box = document.createElement("div"); body.appendChild(box); renderTimeline(box); }
     else if (b.startsWith("d:")) renderDoc(body, b.slice(2), i);
     else if (b === "sources") renderSources(body);
     else if (b === "decisions") renderDecisions(body);
     else if (b === "checks") renderChecks(body);
+    else if (b === "git") renderGit(body);
     else if (b.startsWith("c:")) renderChar(body, b.slice(2), (v.split("/")[1] || "sheet"), i);
     if (ui.restore[i] != null) { body.scrollTop = ui.restore[i]; ui.restore[i] = null; }
-    else if (old[i] && old[i].v === v) body.scrollTop = old[i].y;
+    else if (sameView) body.scrollTop = y;
+    ui.rendered[i] = key;
   });
+  ui.forceRender = false;
   if (ui.jump) {
     const body = main.querySelector(`[data-pbody="${ui.jump.pane}"]`);
     const el = body && body.querySelector(`[id="${ui.jump.id}"]`); ui.jump = null;
@@ -790,6 +816,19 @@ function histGo(p, d) {
   ui.panes[p] = h.list[h.i].v; ui.restore[p] = h.list[h.i].y; ui.active = p;
   nav();
 }
+function openTimelineAt(name, pane) {
+  const it = model.table.get(name); if (!it || !it.res || it.res.err) return;
+  const r = effRes(it), mid = (r.start + r.end) / 2;
+  const span = ui.view ? ui.view.t1 - ui.view.t0 : 60;
+  const need = Math.max(span, (r.end - r.start) * 1.6);
+  ui.view = { t0: mid - need / 2, t1: mid + need / 2 };
+  ui.tlFocus = name; ui.tlFocusScroll = pane;
+  if (it.status === "verworfen") ui.showStatus.verworfen = true;
+  for (const c of it.chars || []) ui.hiddenLanes.delete(c);
+  if (it.epoch) ui.hiddenEpochs.delete(name);
+  if (ui.panes[pane] === "timeline") { ui.active = pane; rerender(); } else openView("timeline", pane);
+  clearTimeout(ui.tlFocusTimer); ui.tlFocusTimer = setTimeout(() => { ui.tlFocus = null; redrawTimeline(); }, 4000);
+}
 function openView(v, pane) { histPush(pane, v); ui.panes[pane] = v; ui.active = pane; if (ui.full != null && ui.full !== pane) ui.full = null; nav(); }
 function setTab(id) { openView(id, ui.active); }
 // Links öffnen in derselben Spalte; mit Shift in der anderen (ausser bei voller Breite).
@@ -827,7 +866,6 @@ function lanes() {
   return L;
 }
 function renderTimeline(main) {
-  ui.tlContainer = main;
   const { evs, eps } = visibleItems();
   const allLanes = lanes();
   const L = allLanes.filter(l => !ui.hiddenLanes.has(l));
@@ -859,18 +897,19 @@ function renderTimeline(main) {
     <div class="controls"><span class="muted">Status:</span> ${statusBox}</div>
     ${allLanes.length ? `<div class="controls"><span class="muted">Spuren:</span> ${laneBox}</div>` : ""}
     ${model.epochs.length ? `<div class="controls"><span class="muted">Epochen:</span> ${epBox}</div>` : ""}
-    <div id="tl-wrap" class="${ui.whatif ? "whatif" : ""}"></div>
+    <div class="tl-wrap${ui.whatif ? " whatif" : ""}"></div>
     ${changes ? `<div class="panel" style="margin-top:12px"><h2>Was-wäre-wenn: Änderungen (nur im Browser)</h2><ul>${changes}</ul></div>` : ""}
     ${!evs.length && !eps.length ? `<div class="empty">Noch keine Ereignisse. Markierung: <code>{Name = T+8 | Figur} Beschreibung</code> in den Notizen.</div>` : ""}`;
   ui.tlFull = [lo, hi];
-  ui.tlArgs = [L, evs, eps, [lo, hi]];
-  drawTimeline(...ui.tlArgs);
+  const wrap = main.querySelector(".tl-wrap");
+  wrap._container = main; wrap._args = [L, evs, eps, [lo, hi]];
+  drawTimeline(wrap, ...wrap._args);
 }
 // Beim Zoomen/Ziehen nur das SVG neu zeichnen, höchstens einmal pro Frame.
 let rafPending = false;
 function redrawTimeline() {
   if (rafPending) return; rafPending = true;
-  requestAnimationFrame(() => { rafPending = false; if (ui.tlArgs && $("#tl-wrap")) drawTimeline(...ui.tlArgs); });
+  requestAnimationFrame(() => { rafPending = false; for (const w of document.querySelectorAll(".tl-wrap")) if (w._args) drawTimeline(w, ...w._args); });
 }
 function clampView(v) {
   const [lo, hi] = ui.tlFull || [v.t0, v.t1], full = hi - lo;
@@ -880,8 +919,8 @@ function clampView(v) {
   return { t0, t1: t0 + span };
 }
 
-function drawTimeline(L, evs, eps, full) {
-  const wrap = $("#tl-wrap");
+function rerenderTimelines() { for (const w of document.querySelectorAll(".tl-wrap")) if (w._container) renderTimeline(w._container); }
+function drawTimeline(wrap, L, evs, eps, full) {
   const W = wrap.clientWidth || 1000, left = 130, right = 20, top = 30 + 14 * Math.max(1, eps.length);
   const { t0, t1 } = ui.view;
   const X = t => left + (t - t0) / (t1 - t0) * (W - left - right);
@@ -918,7 +957,8 @@ function drawTimeline(L, evs, eps, full) {
   eps.forEach((e, i) => {
     const r = effRes(e); const col = (e.color && (NAMED[e.color.toLowerCase()] || e.color)) || PALETTE[i % PALETTE.length];
     const xa = X(r.start), xb = Math.max(X(r.end), xa + 2);
-    svg += `<rect data-ev="${esc(e.name)}" x="${xa}" y="4" width="${xb - xa}" height="${H - 4}" fill="${col}" fill-opacity="0.13" stroke="${col}" stroke-opacity="0.5" ${e.res.approx ? 'stroke-dasharray="4 3"' : ""}/>`;
+    const foc = ui.tlFocus === e.name;
+    svg += `<rect data-ev="${esc(e.name)}" x="${xa}" y="4" width="${xb - xa}" height="${H - 4}" fill="${col}" fill-opacity="${foc ? 0.25 : 0.13}" stroke="${col}" stroke-opacity="${foc ? 1 : 0.5}" stroke-width="${foc ? 2.5 : 1}" ${e.res.approx ? 'stroke-dasharray="4 3"' : ""}/>`;
     svg += `<text data-ev="${esc(e.name)}" x="${xa + 4}" y="${18 + i * 14}" fill="${col}" font-weight="600" style="cursor:pointer">${esc(e.name)}${e.res.approx ? " ~" : ""}</text>`;
   });
   // Gitter
@@ -941,6 +981,7 @@ function drawTimeline(L, evs, eps, full) {
     const xa = X(r.start), xb = X(r.end);
     const sym = e.flag === "*" ? "*" : e.flag === "†" ? "†" : "";
     svg += `<g data-ev="${esc(e.name)}" style="cursor:${ui.whatif ? "ew-resize" : "pointer"}">`;
+    if (ui.tlFocus === e.name) svg += `<circle class="focus" cx="${xa}" cy="${yy}" r="13" fill="none" stroke="${C("--accent")}" stroke-width="2.5"><animate attributeName="r" values="9;16;9" dur="1.2s" repeatCount="3"/></circle>`;
     if (r.span) svg += `<rect x="${xa}" y="${yy - 5}" width="${Math.max(xb - xa, 3)}" height="10" rx="3" fill="${col}" fill-opacity="${r.approx ? 0.25 : 0.5}" stroke="${col}" ${dash}/>`;
     else if (sym) svg += `<text x="${xa}" y="${yy + 5}" text-anchor="middle" font-size="16" font-weight="700" fill="${col}">${sym}</text>`;
     else svg += `<circle cx="${xa}" cy="${yy}" r="5" fill="${r.approx ? C("--panel") : col}" stroke="${col}" stroke-width="2" ${dash}/>`;
@@ -956,6 +997,12 @@ function drawTimeline(L, evs, eps, full) {
   svg += `</svg>`;
   wrap.innerHTML = svg;
   wrap._X = X; wrap._full = full; wrap._geom = { left, right, W };
+  const myPane = wrap.closest("[data-pane]");
+  if (ui.tlFocusScroll != null && ui.tlFocusScroll !== false && myPane && +myPane.dataset.pane === ui.tlFocusScroll) {   // fokussiertes Ereignis senkrecht in die Mitte der Spalte holen
+    ui.tlFocusScroll = null;
+    const el = wrap.querySelector(`.focus`) || wrap.querySelector(`[data-ev="${CSS.escape(ui.tlFocus || "")}"]`);
+    if (el) el.scrollIntoView({ block: "center", inline: "nearest" });
+  }
 }
 
 // ---------------------------------------------------------------- Tooltip
@@ -1007,9 +1054,9 @@ function renderChar(main, id, sub, pane) {
         <ul class="plain">${list.slice(0, 200).map(m => `<li>${atLink(m)} <span class="muted">${esc(m.snip)}</span></li>`).join("")}${list.length > 200 ? `<li class="muted">… ${list.length - 200} weitere</li>` : ""}</ul>`).join("") || `<div class="muted">Keine.</div>` },
   };
   if (!views[sub]) sub = "sheet";
-  main.innerHTML = `<div class="chead"><h2 style="margin:0">${c.icon || ""} ${esc(id)}</h2>
+  main.innerHTML = `<div class="sticky"><div class="chead"><h2 style="margin:0">${c.icon || ""} ${esc(id)}</h2>
       <span class="muted" style="font-size:13px">${c.aliases.map(esc).join(", ")}${c.stories.length ? " · " + c.stories.map(esc).join(", ") : ""}${c.birth != null ? ` · * T${fmtT(c.birth)}` : ""}${c.death != null ? ` · † T${fmtT(c.death)}` : ""}</span></div>
-    <div class="controls seg">${Object.entries(views).map(([k, x]) => `<button data-csub="${pane}:${k}" class="${k === sub ? "on" : ""}">${esc(x.label)}</button>`).join("")}</div>
+    <div class="controls seg" style="margin-bottom:0">${Object.entries(views).map(([k, x]) => `<button data-csub="${pane}:${k}" class="${k === sub ? "on" : ""}">${esc(x.label)}</button>`).join("")}</div></div>
     <div class="panel">${views[sub].html}</div>`;
 }
 
@@ -1048,6 +1095,59 @@ function renderDecisions(main) {
     <ul class="plain">${ds.filter(d => !ui.dtopic || d.topics.includes(ui.dtopic)).reverse().map(item).join("")}</ul></div>`;
 }
 
+// ---------------------------------------------------------------- Verlauf (Git)
+const gitState = { commits: null, loading: false, onlyDash: false };
+async function loadLog() {
+  if (!ui.canEdit) return null;
+  try { const r = await fetch("/api/log?n=300", { cache: "no-store" }); const j = await r.json(); gitState.commits = j.commits || []; }
+  catch { gitState.commits = []; }
+  return gitState.commits;
+}
+function diffHtml(c, max = 12) {
+  return c.files.map(f => `<div class="meta">${esc(f.file)}${f.line ? ":" + f.line : ""}</div><div class="diff">${f.lines.slice(0, max).map(l => `<span class="${l[0] === "-" ? "m" : "p"}">${esc(l)}</span>`).join("\n")}${f.lines.length > max || f.more ? `\n<span class="muted">… ${(f.lines.length - max > 0 ? f.lines.length - max : 0) + (f.more || 0)} weitere Zeilen</span>` : ""}</div>`).join("");
+}
+function revertedSet(cs) { return new Set(cs.filter(c => c.revertOf).map(c => c.revertOf.slice(0, 7))); }
+function renderGit(main) {
+  if (!ui.canEdit) { main.innerHTML = `<div class="empty">Der Verlauf braucht den lokalen Server (<code>make dashboard</code>).</div>`; return; }
+  if (!gitState.commits) { main.innerHTML = `<div class="empty">Lade Verlauf …</div>`; if (!gitState.loading) { gitState.loading = true; loadLog().then(() => { gitState.loading = false; rerender(); }); } return; }
+  const rev = revertedSet(gitState.commits);
+  const cs = gitState.commits.filter(c => !gitState.onlyDash || c.subject.startsWith("dashboard:"));
+  main.innerHTML = `<div class="controls"><label><input type="checkbox" data-gitdash ${gitState.onlyDash ? "checked" : ""}> nur Änderungen aus dem Dashboard</label>
+      <button data-gitreload="1">Neu laden</button><span class="muted">Commits, die Manuskripte oder Notizen betreffen (${cs.length})</span></div>
+    <div class="panel">${cs.map(c => `<div class="gitc${rev.has(c.short.slice(0, 7)) ? " reverted" : ""}">
+      <div><span class="subj">${esc(c.subject)}</span> ${c.revertable && !c.revertOf && !rev.has(c.short.slice(0, 7)) ? `<button class="pbtn" data-revert="${c.hash}">Zurückrollen</button>` : ""}</div>
+      <div class="meta">${esc(c.short)} · ${esc(new Date(c.date).toLocaleString("de"))} · ${esc(c.author)}${rev.has(c.short.slice(0, 7)) ? " · zurückgenommen" : ""}</div>
+      ${diffHtml(c, 6)}</div>`).join("") || `<div class="muted">Keine Commits.</div>`}</div>`;
+}
+function confirmModal(title, html, goLabel) {
+  return new Promise(res => {
+    const bg = document.createElement("div"); bg.className = "modal-bg";
+    bg.innerHTML = `<div class="modal"><h2>${esc(title)}</h2>${html}<div class="btns"><button data-m="0">Abbrechen</button><button class="go" data-m="1">${esc(goLabel)}</button></div></div>`;
+    const done = v => { bg.remove(); removeEventListener("keydown", key, true); res(v); };
+    const key = e => { if (e.key === "Escape") { e.stopPropagation(); done(false); } if (e.key === "Enter") { e.stopPropagation(); done(true); } };
+    bg.addEventListener("click", e => { const b = e.target.closest("[data-m]"); if (b) done(b.dataset.m === "1"); else if (e.target === bg) done(false); });
+    addEventListener("keydown", key, true);
+    document.body.appendChild(bg); bg.querySelector(".go").focus();
+  });
+}
+async function revertCommit(c) {
+  const ok = await confirmModal("Änderung zurücknehmen?", `<p>${esc(c.subject)}<br><span class="muted">${esc(c.short)} · ${esc(new Date(c.date).toLocaleString("de"))}</span></p>${diffHtml(c, 40)}<p class="muted">Erzeugt einen neuen Commit, der genau diese Änderung umkehrt. Andere Änderungen bleiben.</p>`, "Zurücknehmen");
+  if (!ok) return;
+  try {
+    const r = await fetch("/api/revert", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ hash: c.hash }) });
+    const j = await r.json();
+    if (!r.ok) toast(j.error, true); else toast(`Zurückgenommen, Commit ${j.info}`);
+  } catch (e) { toast("Server nicht erreichbar: " + e, true); }
+  gitState.commits = null; await loadLog(); await refreshNow();
+}
+async function undoLast() {
+  const cs = await loadLog(); if (!cs) return;
+  const rev = revertedSet(cs);
+  const c = cs.find(c => c.subject.startsWith("dashboard:") && !c.revertOf && !rev.has(c.short.slice(0, 7)) && c.revertable);
+  if (!c) { toast("Keine Dashboard-Änderung zum Zurücknehmen gefunden.", true); return; }
+  await revertCommit(c);
+}
+
 // ---------------------------------------------------------------- Prüfung
 function renderChecks(main) {
   const w = model.warnings;
@@ -1071,7 +1171,7 @@ async function postEdit(body) {
     return true;
   } catch (e) { toast("Server nicht erreichbar: " + e, true); return false; }
 }
-async function refreshNow() { lastSig = ""; await loadAll(); rebuild(); }
+async function refreshNow() { lastSig = ""; gitState.commits = null; await loadAll(); rebuild(); }
 function startEdit(ln) {
   const f = fileByRel(ln.dataset.file); if (!f || f.text == null) return;
   const line = +ln.dataset.line, old = f.text.split("\n")[line - 1];
@@ -1085,7 +1185,7 @@ function startEdit(ln) {
     if (done) return; done = true; ui.editing = false;
     const val = ta.value;
     if (save && val !== old) { await postEdit({ kind: "text", file: ln.dataset.file, line, old, new: val }); await refreshNow(); }
-    else render();
+    else rerender();
   };
   ta.addEventListener("keydown", e => {
     if (e.key === "Escape") { e.preventDefault(); finish(false); }
@@ -1126,6 +1226,10 @@ function startInsert(ln) {
   ta.addEventListener("blur", () => finish(true));
 }
 document.addEventListener("click", async ev => {
+  if (ev.target.closest("#undo")) return undoLast();
+  const rb = ev.target.closest("[data-revert]");
+  if (rb) { const c = (gitState.commits || []).find(x => x.hash === rb.dataset.revert); if (c) revertCommit(c); return; }
+  if (ev.target.closest("[data-gitreload]")) { gitState.commits = null; return rerender(); }
   const add = ev.target.closest("[data-add]");
   if (add) { if (!ui.editing) startInsert(add.closest(".ln")); return; }
   const del = ev.target.closest("[data-del]");
@@ -1145,7 +1249,7 @@ document.addEventListener("click", async ev => {
     if (ui.sel) { ln.classList.add("sel"); ln.insertAdjacentHTML("beforeend", `<span class="acts"><button class="add" data-add="1" title="Neue Zeile danach">+</button><button class="del" data-del="1" title="Zeile löschen">−</button></span>`); }
   }
 });
-document.addEventListener("keydown", ev => { if (ev.key === "Escape" && ui.sel && !ui.editing) { ui.sel = null; render(); } });
+document.addEventListener("keydown", ev => { if (ev.key === "Escape" && ui.sel && !ui.editing) { ui.sel = null; rerender(); } });
 
 // Zeitmarken zurückschreiben: Verschiebung auf alle Terme des Ausdrucks addieren.
 function shiftExpr(expr, d) {
@@ -1181,23 +1285,28 @@ document.addEventListener("click", ev => {
   if (!t) return;
   if (t.dataset.tab) return setTab(t.dataset.tab);
   if (t.dataset.char) return openView("c:" + t.dataset.char, linkTarget(fromPane, ev.shiftKey));
-  if (t.dataset.ev && !(ui.whatif && t.closest("#tl-wrap"))) { const it = model.table.get(t.dataset.ev); if (it) goto(it.at, fromPane, ev.shiftKey); return; }
+  if (t.dataset.ev && !(ui.whatif && t.closest(".tl-wrap"))) {
+    const it = model.table.get(t.dataset.ev); if (!it) return;
+    if (t.closest(".tl-wrap")) return goto(it.at, fromPane, ev.shiftKey);   // in der Timeline: zur Quelle
+    return openTimelineAt(it.name, linkTarget(fromPane, ev.shiftKey));      // sonst: in die Timeline
+  }
   if (t.dataset.goto) { const [file, line] = t.dataset.goto.split(":"); return goto({ file, line: +line }, fromPane, ev.shiftKey); }
-  if (t.dataset.story) { ui.story = t.dataset.story; store.set("story", ui.story); ui.view = null; return render(); }
+  if (t.dataset.story) { ui.story = t.dataset.story; store.set("story", ui.story); ui.view = null; return rerender(); }
   if (t.dataset.csub) { const [i, k] = t.dataset.csub.split(":"); const base = viewBase(ui.panes[+i]); return openView(base + "/" + k, +i); }
   if (t.dataset.hist) { const [i, d] = t.dataset.hist.split(":").map(Number); return histGo(i, d); }
   if (t.dataset.full !== undefined) { const i = +t.dataset.full; ui.full = ui.full === i ? null : i; ui.active = i; return nav(); }
-  if (t.dataset.dtopic !== undefined) { ui.dtopic = t.dataset.dtopic || null; return render(); }
-  if (t.dataset.act === "fit") { ui.view = null; return render(); }
+  if (t.dataset.dtopic !== undefined) { ui.dtopic = t.dataset.dtopic || null; return rerender(); }
+  if (t.dataset.act === "fit") { ui.view = null; return rerender(); }
   if (t.dataset.act === "reset") { ui.deltas = {}; return rebuild(); }
   if (t.dataset.act === "write") { return writeDeltas(); }
 });
 document.addEventListener("change", ev => {
   const t = ev.target;
-  if (t.dataset.status) { ui.showStatus[t.dataset.status] = t.checked; store.set("showStatus", ui.showStatus); return render(); }
-  if (t.dataset.lane) { t.checked ? ui.hiddenLanes.delete(t.dataset.lane) : ui.hiddenLanes.add(t.dataset.lane); store.set("hiddenLanes", [...ui.hiddenLanes]); return render(); }
-  if (t.dataset.epoch) { t.checked ? ui.hiddenEpochs.delete(t.dataset.epoch) : ui.hiddenEpochs.add(t.dataset.epoch); store.set("hiddenEpochs", [...ui.hiddenEpochs]); return render(); }
-  if (t.dataset.act === "whatif") { ui.whatif = t.checked; return render(); }
+  if (t.dataset.gitdash !== undefined) { gitState.onlyDash = t.checked; return rerender(); }
+  if (t.dataset.status) { ui.showStatus[t.dataset.status] = t.checked; store.set("showStatus", ui.showStatus); return rerender(); }
+  if (t.dataset.lane) { t.checked ? ui.hiddenLanes.delete(t.dataset.lane) : ui.hiddenLanes.add(t.dataset.lane); store.set("hiddenLanes", [...ui.hiddenLanes]); return rerender(); }
+  if (t.dataset.epoch) { t.checked ? ui.hiddenEpochs.delete(t.dataset.epoch) : ui.hiddenEpochs.add(t.dataset.epoch); store.set("hiddenEpochs", [...ui.hiddenEpochs]); return rerender(); }
+  if (t.dataset.act === "whatif") { ui.whatif = t.checked; return rerender(); }
 });
 // Tabs in eine Spalte ziehen
 document.addEventListener("dragstart", ev => { const t = ev.target.closest("[data-tab]"); if (t) { ev.dataTransfer.setData("text/mosaik-view", t.dataset.tab); ev.dataTransfer.effectAllowed = "copy"; } });
@@ -1224,7 +1333,7 @@ document.addEventListener("mousemove", ev => {
 });
 document.addEventListener("mouseup", () => {
   if (!gutterDrag) return; gutterDrag.g.classList.remove("drag"); gutterDrag = null; store.set("split", ui.split);
-  if (ui.tlContainer && $("#tl-wrap")) renderTimeline(ui.tlContainer);
+  rerenderTimelines();
 });
 
 // Tooltip
@@ -1232,7 +1341,7 @@ document.addEventListener("mousemove", ev => {
   const tip = $("#tip");
   if (drag) { tip.style.display = "none"; return; }
   const t = ev.target.closest("[data-ev]");
-  if (!t || !t.closest("#tl-wrap,.lnk")) { tip.style.display = "none"; return; }
+  if (!t || !t.closest(".tl-wrap,.lnk")) { tip.style.display = "none"; return; }
   if (tip.dataset.for !== t.dataset.ev) { tip.innerHTML = evTip(t.dataset.ev); tip.dataset.for = t.dataset.ev; }
   tip.style.display = "block";
   const x = Math.min(ev.clientX + 14, innerWidth - tip.offsetWidth - 8), y = Math.min(ev.clientY + 14, innerHeight - tip.offsetHeight - 8);
@@ -1241,7 +1350,7 @@ document.addEventListener("mousemove", ev => {
 // Zoom / Pan / Was-wäre-wenn-Ziehen
 let drag = null;
 document.addEventListener("wheel", ev => {
-  const wrap = ev.target.closest("#tl-wrap"); if (!wrap || !ui.view) return;
+  const wrap = ev.target.closest(".tl-wrap"); if (!wrap || !ui.view) return;
   const zoom = ev.ctrlKey || ev.metaKey;           // Pinch auf dem Trackpad setzt ctrlKey
   const pan = !zoom && Math.abs(ev.deltaX) > Math.abs(ev.deltaY);
   if (!zoom && !pan) return;                         // normales Scrollen scrollt die Seite
@@ -1259,7 +1368,7 @@ document.addEventListener("wheel", ev => {
   redrawTimeline();
 }, { passive: false });
 document.addEventListener("mousedown", ev => {
-  const wrap = ev.target.closest("#tl-wrap"); if (!wrap) return;
+  const wrap = ev.target.closest(".tl-wrap"); if (!wrap) return;
   const g = ev.target.closest("[data-ev]");
   const { left, right, W } = wrap._geom; const perPx = (ui.view.t1 - ui.view.t0) / (W - left - right);
   if (ui.whatif && g && model.table.has(g.dataset.ev)) drag = { mode: "ev", name: g.dataset.ev, x: ev.clientX, base: ui.deltas[g.dataset.ev] || 0, perPx };
@@ -1272,11 +1381,11 @@ document.addEventListener("mousemove", ev => {
   if (drag.mode === "pan") { ui.view = clampView({ t0: drag.view.t0 - dt, t1: drag.view.t1 - dt }); redrawTimeline(); }
   else {
     ui.deltas[drag.name] = Math.round((drag.base + dt) * 4) / 4;
-    if (!rafPending) { rafPending = true; requestAnimationFrame(() => { rafPending = false; model.whatifModel = buildModelWithDeltas(); if (ui.tlContainer) renderTimeline(ui.tlContainer); }); }
+    if (!rafPending) { rafPending = true; requestAnimationFrame(() => { rafPending = false; model.whatifModel = buildModelWithDeltas(); rerenderTimelines(); }); }
   }
 });
 document.addEventListener("mouseup", () => { drag = null; });
-addEventListener("resize", () => { if (model && ui.tlContainer && $("#tl-wrap")) renderTimeline(ui.tlContainer); });
+addEventListener("resize", () => { if (model) rerenderTimelines(); });
 
 // ---------------------------------------------------------------- Start + Live-Neuladen
 render = timed("render", render);
@@ -1310,6 +1419,7 @@ async function checkSelf() {
     return;
   }
   try { const r = await fetch("/api/ping", { cache: "no-store" }); ui.canEdit = r.ok && (await r.json()).edit === true; } catch { ui.canEdit = false; }
+  if (ui.canEdit) $("#undo").style.display = "";
   applyHash();
   histInit();
   addEventListener("hashchange", applyHash);

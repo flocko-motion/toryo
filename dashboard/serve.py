@@ -155,9 +155,9 @@ def revert_commit(h):
     names = [x for x in git("show", "--name-only", "--format=", h).decode().split("\n") if x]
     if not names or not all(path_ok_for_revert(x) for x in names):
         return False, "Der Commit betrifft auch andere Dateien als Manuskripte und Notizen; bitte von Hand zurücknehmen."
-    patch = git("show", "--no-color", "--format=", "--binary", h, "--", *names)
+    patch = git("show", "--no-color", "--format=", "-U0", h, "--", *names)   # ohne Kontext: Nachbarzeilen duerfen sich geaendert haben
     try:
-        git("apply", "-R", "--check", input=patch)
+        git("apply", "-R", "--unidiff-zero", "--check", input=patch)
     except RuntimeError as e:
         return False, "Lässt sich nicht sauber zurücknehmen (die Stellen wurden inzwischen geändert): " + str(e)[:200]
     head = git("rev-parse", "HEAD").decode().strip()
@@ -165,7 +165,7 @@ def revert_commit(h):
         env = {"GIT_INDEX_FILE": os.path.join(tmp, "index")}
         git("read-tree", "HEAD", env=env)
         try:
-            git("apply", "-R", "--cached", input=patch, env=env)
+            git("apply", "-R", "--unidiff-zero", "--cached", input=patch, env=env)
         except RuntimeError as e:
             return False, "Lässt sich im letzten Commit nicht zurücknehmen: " + str(e)[:200]
         tree = git("write-tree", env=env).decode().strip()
@@ -173,7 +173,7 @@ def revert_commit(h):
     msg = f"dashboard: Rückgängig: {info}\n\nRevert-of: {h}"
     commit = git("commit-tree", tree, "-p", head, "-m", msg).decode().strip()
     git("update-ref", "HEAD", commit, head)
-    git("apply", "-R", input=patch)   # Arbeitskopie nachziehen (oben geprueft)
+    git("apply", "-R", "--unidiff-zero", input=patch)   # Arbeitskopie nachziehen (oben geprueft)
     for n in names:   # echten Index nachziehen, wo er dem alten HEAD entsprach
         staged = git("ls-files", "-s", "--", n).decode().split()
         new = git("ls-tree", "HEAD", "--", n).decode().split()
