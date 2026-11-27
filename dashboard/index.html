@@ -1135,6 +1135,7 @@ function drawTimeline(wrap, L, evs, eps, full) {
     const c = model.chars.get(l); if (!c || (c.birth == null && c.death == null)) continue;
     const yy = laneY.get(l) + 5; const a = c.birth ?? t0 - span, b = c.death ?? t1 + span;
     svg += `<line x1="${X(a)}" y1="${yy}" x2="${X(b)}" y2="${yy}" stroke="${C("--muted")}" stroke-opacity="0.35" stroke-width="6" stroke-linecap="round"/>`;
+    svg += `<line data-life="${esc(l)}" x1="${X(a)}" y1="${yy}" x2="${X(b)}" y2="${yy}" stroke="transparent" stroke-width="16" style="cursor:crosshair"/>`;   // Trefferfläche für das Alter
   }
   // Ereignisse
   for (const p of placed) {
@@ -1159,7 +1160,7 @@ function drawTimeline(wrap, L, evs, eps, full) {
   }
   svg += `</svg>`;
   wrap.innerHTML = svg;
-  wrap._X = X; wrap._full = full; wrap._geom = { left, right, W };
+  wrap._X = X; wrap._full = full; wrap._geom = { left, right, W, t0, t1 };
   const myPane = wrap.closest("[data-pane]");
   if (ui.tlFocusScroll != null && ui.tlFocusScroll !== false && myPane && +myPane.dataset.pane === ui.tlFocusScroll) {   // fokussiertes Ereignis senkrecht in die Mitte der Spalte holen
     ui.tlFocusScroll = null;
@@ -1705,6 +1706,19 @@ document.addEventListener("mouseup", () => {
 document.addEventListener("mousemove", ev => {
   const tip = $("#tip");
   if (drag) { tip.style.display = "none"; return; }
+  const life = ev.target.closest && ev.target.closest("[data-life]");
+  if (life) {   // Alter der Figur an der Mausposition
+    const wrap = life.closest(".tl-wrap"), g = wrap._geom, c = model.chars.get(life.dataset.life);
+    const x = ev.clientX - wrap.getBoundingClientRect().left;
+    const t = g.t0 + (x - g.left) / (g.W - g.left - g.right) * (g.t1 - g.t0);
+    if (c) {
+      const age = c.birth != null ? t - c.birth : null, ep = epochsAt(t).map(e => e.name);
+      tip.innerHTML = `<b>${esc(c.icon || "")} ${esc(c.id)}</b><br>T${fmtT(Math.round(t * 10) / 10)}${age != null ? ` · <b>${Math.floor(age)} Jahre</b>` : ""}${c.death != null && t > c.death ? " · tot" : ""}${ep.length ? `<br><span class="muted">${ep.map(esc).join(", ")}</span>` : ""}`;
+      tip.dataset.for = ""; tip.style.display = "block";
+      tip.style.left = Math.min(ev.clientX + 14, innerWidth - tip.offsetWidth - 8) + "px"; tip.style.top = Math.min(ev.clientY + 14, innerHeight - tip.offsetHeight - 8) + "px";
+      return;
+    }
+  }
   const t = ev.target.closest("[data-ev]");
   if (!t || !t.closest(".tl-wrap,.lnk")) { tip.style.display = "none"; return; }
   if (tip.dataset.for !== t.dataset.ev) { tip.innerHTML = evTip(t.dataset.ev); tip.dataset.for = t.dataset.ev; }
