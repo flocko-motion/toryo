@@ -1249,15 +1249,16 @@ function startInsert(ln) {
   ui.editing = true;
   const row = document.createElement("div"); row.className = "ln";
   row.innerHTML = `<span class="no">+</span>`;
-  const ta = document.createElement("textarea"); ta.placeholder = "Neuer Absatz … (Enter speichert, Esc bricht ab)";
+  const ta = document.createElement("textarea"); ta.placeholder = "Neuer Absatz … (Enter speichert, auch leer; Esc bricht ab)";
   row.appendChild(ta); ln.after(row);
   const fit = () => { ta.style.height = "auto"; ta.style.height = ta.scrollHeight + "px"; };
   fit(); ta.focus(); ta.addEventListener("input", fit);
   let done = false;
-  const finish = async save => {
+  // Enter speichert immer (auch einen leeren Absatz), Wegklicken nur mit Inhalt, Esc bricht ab.
+  const finish = async (save, explicit) => {
     if (done) return; done = true; ui.editing = false;
     const val = ta.value;
-    if (save && val.trim()) {
+    if (save && (explicit || val.trim())) {
       // Im Manuskript trennt eine Leerzeile die Absätze; in Notizen reicht ein Zeilenumbruch.
       const sep = f.kind === "script" && old.trim() ? "\n\n" : "\n";
       ui.sel = { file: ln.dataset.file, line: line + sep.length };
@@ -1267,7 +1268,7 @@ function startInsert(ln) {
   };
   ta.addEventListener("keydown", e => {
     if (e.key === "Escape") { e.preventDefault(); finish(false); }
-    else if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); finish(true); }
+    else if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); finish(true, true); }
   });
   ta.addEventListener("blur", () => finish(true));
 }
