@@ -1,4 +1,4 @@
-# Ewan Cairns {Figur: Cairns, Ewan Cairns, Ewan | Lichen | 👷🏻‍♂️}
+# Ewan Cairns {Figur: Cairns, Ewan | Lichen | 👷🏻‍♂️}
 
 {Besitzer: Florian + Claude}
 
