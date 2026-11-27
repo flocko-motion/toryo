@@ -1,5 +1,4 @@
 # Sonderkommando RZ
 
-lorem ipsum dolor sit amet sed do eiusmod
 
 ut labore et dolore magna aliqua
