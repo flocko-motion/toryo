@@ -10,5 +10,5 @@ Figurenblatt, gemeinsam von Florian und Claude bearbeitet; die Herkunft einzelne
 
 ## Lebensdaten
 
-- {Minakata.geburt = ~TL2-50 | Minakata | *} (proposed) Annahme von Claude: um die fünfzig in TL2, etablierte Biologin oder etablierter Biologe.
+- {Minakata.geburt = ~TL2-50 | Minakata | *} (proposed) Annahme von Claude: um die fünfzig in TL2, etablierte Biologin.
 - {Minakata.tod = ~Minakata.geburt+80 | Minakata | †} (proposed) Platzhalter: Tod mit 80 (Florian, 27.11.2026), bis etwas anderes entschieden ist.
