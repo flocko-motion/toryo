@@ -15,12 +15,14 @@
   --bg: #fbfaf7; --panel: #ffffff; --ink: #1d1c1a; --muted: #6b6760; --line: #e3e0d8;
   --accent: #2f5d8a; --warn: #a0461d; --chip: #eef2f6; --chip-ink: #2f4d6a;
   --lane-alt: #f4f2ec; --strike: #9a958c;
+  --pane0: #ece6f7; --pane1: #e2f1ec;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     --bg: #17171a; --panel: #1f1f23; --ink: #e8e6e1; --muted: #9b978f; --line: #34343a;
     --accent: #7fb0e0; --warn: #e08a5f; --chip: #26303b; --chip-ink: #a9c6e4;
     --lane-alt: #1b1b1f; --strike: #6f6b64;
+    --pane0: #372c4e; --pane1: #233f36;
   }
 }
 * { box-sizing: border-box; }
@@ -43,6 +45,13 @@ main { padding: 6px 8px; }
 .pane.active { border-color: color-mix(in srgb, var(--accent) 60%, var(--line)); }
 .pane.hidden, .gutter.hidden { display: none; }
 .pane.drop { outline: 2px dashed var(--accent); outline-offset: -2px; }
+.pane[data-pane="0"] .phead { background: var(--pane0); }
+.pane[data-pane="1"] .phead { background: var(--pane1); }
+.phead { border-radius: 6px 6px 0 0; }
+nav button.p0 { background: var(--pane0); color: var(--ink); border-color: var(--line); margin-bottom: -1px; }
+nav button.p1 { background: var(--pane1); color: var(--ink); border-color: var(--line); margin-bottom: -1px; }
+nav button.p01 { background: linear-gradient(90deg, var(--pane0), var(--pane1)); color: var(--ink); border-color: var(--line); margin-bottom: -1px; }
+nav button.act { font-weight: 600; }
 .phead { display: flex; align-items: center; gap: 8px; padding: 3px 8px; border-bottom: 1px solid var(--line); font-size: 12px; color: var(--muted); }
 .ptitle { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .pbtn { border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 4px; cursor: pointer; font-size: 12px; padding: 0 6px; }
@@ -724,9 +733,11 @@ function render() {
     const ok = tabIds.includes(b) || (b.startsWith("d:") && files.some(f => "d:" + f.key === b)) || (b.startsWith("c:") && model.chars.has(b.slice(2)));
     return ok ? v : "timeline";
   });
-  const onA = tabOfView(ui.panes[ui.active], tabs), onB = tabOfView(ui.panes[1 - ui.active], tabs);
+  const t0 = tabOfView(ui.panes[0], tabs), t1 = tabOfView(ui.panes[1], tabs);
+  const shown = i => ui.full == null || ui.full === i;
+  const cls = id => { const a = id === t0 && shown(0), b = id === t1 && shown(1); return (a && b ? "p01" : a ? "p0" : b ? "p1" : "") + (id === tabOfView(ui.panes[ui.active], tabs) ? " act" : ""); };
   $("#tabs").innerHTML = tabs.map(t => t.br ? `<span class="br"></span>` :
-    `<button draggable="true" data-tab="${esc(t.id)}" class="${t.id === onA ? "on" : t.id === onB ? "open" : ""}">${esc(t.label)}${t.missing ? ' <span class="muted">(fehlt)</span>' : ""}${t.badge ? `<span class="badge">${t.badge}</span>` : ""}</button>`).join("");
+    `<button draggable="true" data-tab="${esc(t.id)}" class="${cls(t.id)}">${esc(t.label)}${t.missing ? ' <span class="muted">(fehlt)</span>' : ""}${t.badge ? `<span class="badge">${t.badge}</span>` : ""}</button>`).join("");
   document.documentElement.style.setProperty("--hdr", $("header").offsetHeight + "px");
 
   // Nur neu zeichnen, was sich geändert hat: Gerüst einmal, Spalten nur bei anderer
