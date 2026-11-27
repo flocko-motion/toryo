@@ -1,4 +1,4 @@
-# Gadamer {Figur: Gadamer, Yuval Gadamer, Professor Gadamer | Tōryō, Lichen | 🧔🏻}
+# Yuval Gadamer {Figur: Gadamer, Yuval Gadamer, Professor Gadamer | Tōryō, Lichen | 🧔🏻}
 
 {Besitzer: Florian + Claude}
 
