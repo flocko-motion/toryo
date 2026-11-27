@@ -25,6 +25,9 @@ Konventionen im .txt (kein zusaetzliches Markup noetig):
     Figuren-Tag fuer das Dashboard, wird beim Build entfernt. Erkannt werden nur
     Aliase aus notes/characters/*.md ({Figur: ...}), damit andere Klammern
     unberuehrt bleiben.
+  - Zeile, die mit %% beginnt = Notiz (%% TODO: ... = offene Aufgabe), und
+    %%...%% mitten im Satz = kurze Notiz: werden beim Build entfernt; offene
+    TODOs erzeugen eine Warnung.
   - {Name = Zeit | Figur} irgendwo im Text = Zeitmarke fuer die Timeline des
     Dashboards (Szene oder Moment in einer Szene), wird beim Build entfernt.
 """
@@ -456,6 +459,11 @@ def main() -> int:
     out = Path(sys.argv[3] if len(sys.argv) > 3 else "toryo.html")
 
     raw = src.read_text(encoding="utf-8")
+    todos = re.findall(r"(?mi)^[ \t]*%%\s?TODO\b.*$|%%\s*TODO\b[^%\n]*%%", raw)
+    if todos:
+        print(f"build: Warnung: {len(todos)} offene TODOs in {src}", file=sys.stderr)
+    raw = re.sub(r"(?m)^[ \t]*%%.*(\n|$)", "", raw)          # Notizzeilen entfernen
+    raw = re.sub(r"[ \t]?%%[^%\n]+%%", "", raw)               # Notizen im Satz entfernen
     raw = TAG_LINE_RE.sub("", raw)   # Navigations-Tags entfernen
     raw = strip_inline_tags(raw, figure_aliases(here.parent))   # wort[Figur]-Tags entfernen
     raw = re.sub(r"[ \t]?\{[^{}\n]*=[^{}\n]*\}", "", raw)    # Zeitmarken entfernen

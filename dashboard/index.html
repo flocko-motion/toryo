@@ -134,6 +134,10 @@ tr.hl td { background: color-mix(in srgb, var(--accent) 18%, transparent); }
 .src .ln.dl, .src .ln.hrow { position: relative; }
 .toast { position: fixed; bottom: 16px; right: 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; font-size: 13px; box-shadow: 0 4px 16px rgba(0,0,0,.15); z-index: 20; }
 .src.prose .chip { font-size: 10px; opacity: .75; vertical-align: middle; }
+.src .tx.note { font-family: -apple-system, sans-serif; font-size: 13px; background: color-mix(in srgb, #d6b03c 18%, transparent); border-left: 3px solid #d6b03c; padding: 1px 6px; border-radius: 3px; color: var(--ink); }
+.src .tx.note.todo { border-left-color: #d7843a; background: color-mix(in srgb, #d7843a 18%, transparent); }
+.nicon { margin-right: 6px; }
+.inote { font-family: -apple-system, sans-serif; font-size: 12px; background: color-mix(in srgb, #d6b03c 22%, transparent); border-radius: 3px; padding: 0 4px; }
 .itag { font-size: 10px; color: var(--muted); vertical-align: super; font-family: -apple-system, sans-serif; margin-left: 1px; }
 .src .tag { font-size: 11px; color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; }
 sup.fn a { font-size: 11px; }
@@ -654,18 +658,19 @@ function mentions(charId) {
 function inlineMd(raw, ctx) {
   // Code-Spans und Marker schützen, Rest escapen, verlinken, dann **/~~/*.
   const parts = []; let rest = raw;
-  const re = /(`[^`]*`)|(\{[^{}\n]+\})|(\[https?:\/\/[^\]\s]+\])|(https?:\/\/[^\s\])>"„“]+[^\s\])>"„“.,;:])|([^\s\[\]„“"(]+)\[([^\[\]\n]{1,40})\]/g;
+  const re = /(%%[^%\n]+%%)|(`[^`]*`)|(\{[^{}\n]+\})|(\[https?:\/\/[^\]\s]+\])|(https?:\/\/[^\s\])>"„“]+[^\s\])>"„“.,;:])|([^\s\[\]„“"(]+)\[([^\[\]\n]{1,40})\]/g;
   let last = 0, m, html = "";
   const fn = ctx.fnCounter;
   while ((m = re.exec(raw))) {
     html += textMd(raw.slice(last, m.index), ctx);
-    if (m[1]) html += `<code>${esc(m[1].slice(1, -1))}</code>`;
-    else if (m[2]) html += `<span class="chip">${linkify(esc(m[2]), { story: ctx.story })}</span>`;
-    else if (m[3]) { const u = m[3].slice(1, -1); fn.n++; html += `<sup class="fn"><span class="lnk" data-src="${esc(u)}" title="Quelle ${fn.n}: ${esc(u)}">${fn.n}</span></sup>`; }
-    else if (m[4]) html += `<a href="${esc(m[4])}" target="_blank" rel="noopener">${esc(m[4])}</a>`;
-    else if (m[5]) {   // wort[Figur]: Wort auf die Figur verlinken, Tag klein anzeigen (fällt im Buch weg)
-      const id = model.aliasIdx.get(m[6].trim().toLowerCase());
-      html += id ? `<span class="lnk" data-char="${esc(id)}">${esc(m[5])}</span><span class="itag">[${esc(m[6])}]</span>` : textMd(m[0], ctx);
+    if (m[1]) html += `<span class="inote" title="Notiz (erscheint nicht im Buch)">📝 ${esc(m[1].slice(2, -2).trim())}</span>`;
+    else if (m[2]) html += `<code>${esc(m[2].slice(1, -1))}</code>`;
+    else if (m[3]) html += `<span class="chip">${linkify(esc(m[3]), { story: ctx.story })}</span>`;
+    else if (m[4]) { const u = m[4].slice(1, -1); fn.n++; html += `<sup class="fn"><span class="lnk" data-src="${esc(u)}" title="Quelle ${fn.n}: ${esc(u)}">${fn.n}</span></sup>`; }
+    else if (m[5]) html += `<a href="${esc(m[5])}" target="_blank" rel="noopener">${esc(m[5])}</a>`;
+    else if (m[6]) {   // wort[Figur]: Wort auf die Figur verlinken, Tag klein anzeigen (fällt im Buch weg)
+      const id = model.aliasIdx.get(m[7].trim().toLowerCase());
+      html += id ? `<span class="lnk" data-char="${esc(id)}">${esc(m[6])}</span><span class="itag">[${esc(m[7])}]</span>` : textMd(m[0], ctx);
     }
     last = m.index + m[0].length;
   }
@@ -748,6 +753,11 @@ function sourceView(f, opts = {}) {
       const t = raw.trim().slice(1, -1); const id = model.aliasIdx.get(t.toLowerCase());
       body = id ? `<span class="tag lnk" data-char="${esc(id)}">${esc(t)}</span>` : `<span class="tag">${esc(t)}</span>`;
     }
+    else if (/^\s*%%/.test(raw)) {   // Notiz/TODO: erscheint nie im Buch
+      const t = raw.replace(/^\s*%%\s?/, ""), todo = /^TODO\b:?/i.test(t);
+      cls = todo ? "note todo" : "note";
+      body = `<span class="nicon">${todo ? "☐" : "📝"}</span>${inlineMd(todo ? t.replace(/^TODO\b:?\s*/i, "") : t, { ...ctx, prose: false })}`;
+    }
     else {
       const h = raw.match(/^(#{1,4})\s+(.*)$/);
       if (h) { cls = "h" + h[1].length; body = inlineMd(h[2], ctx); }
@@ -779,7 +789,7 @@ function tabList() {
   // Zeile 1: Florians Manuskripte und die Ansichten
   const t = [];
   for (const f of files) if (!isCharFile(f) && /Florian/.test(ownerOf(f))) t.push({ id: "d:" + f.key, label: (f.kind === "script" ? "📖 " : "") + f.label, missing: f.text == null });
-  t.push({ id: "timeline", label: "⏱️ Timeline" }, { id: "sources", label: "📚 Quellen" }, { id: "checks", label: "🔍 Prüfung", badge: model.warnings.length }, { id: "git", label: "🕓 Verlauf" });
+  t.push({ id: "timeline", label: "⏱️ Timeline" }, { id: "sources", label: "📚 Quellen" }, { id: "checks", label: "🔍 Prüfung", badge: model.warnings.length + openTodos().length }, { id: "git", label: "🕓 Verlauf" });
   // Zeile 2: Ensemble und Figuren
   t.push({ br: true });
   const ens = files.find(f => f.role === "ensemble"); if (ens) t.push({ id: "d:" + ens.key, label: "🎭 Ensemble" });
@@ -794,15 +804,21 @@ function tabList() {
 function scenesOf(f) {
   if (!f || f.text == null) return [];
   const out = [];
-  f.text.split("\n").forEach((l, i) => { const m = l.match(/^(#{1,3})\s+(.*)$/); if (m) out.push({ line: i + 1, level: m[1].length, title: m[2].trim() }); });
+  let lvl = 1;
+  f.text.split("\n").forEach((l, i) => {
+    const m = l.match(/^(#{1,3})\s+(.*)$/);
+    if (m) { lvl = m[1].length; out.push({ line: i + 1, level: lvl, title: m[2].replace(/\{[^{}]*\}/g, "").trim() }); return; }
+    const n = l.match(/^\s*%%\s?(.*)$/);
+    if (n) { const todo = /^TODO\b:?/i.test(n[1]); out.push({ line: i + 1, level: lvl + 1, title: (todo ? "☐ " : "📝 ") + n[1].replace(/^TODO\b:?\s*/i, "").slice(0, 60), note: true }); }
+  });
   return out;
 }
 function sceneSelect(i) {
   const b = viewBase(ui.panes[i]); if (!b.startsWith("d:")) return "";
   const f = files.find(x => x.key === b.slice(2)); if (!f || f.kind !== "script") return "";
   const sc = scenesOf(f);
-  const hint = "Szenen anlegen: eine eigene Zeile, die mit # beginnt.\n# Teil I: Krieg  (Teil)\n## Das Umspannwerk  (Szene)\n### …  (darunter)\nDann erscheinen sie hier zum Springen.";
-  if (!sc.length) return `<select class="scenes" disabled title="${esc(hint)}"><option>Noch keine Szenen (Hinweis: Maus darüber)</option></select>`;
+  const hint = "Szenen anlegen: eine eigene Zeile, die mit # beginnt.\n# Teil I: Krieg  (Teil)\n## Das Umspannwerk  (Szene)\n### …  (darunter)\n\nNotizen (erscheinen nie im Buch):\n%% Notiz\n%% TODO: offene Aufgabe\n… im Satz %%kurze Notiz%% …\n\nAlles erscheint hier zum Springen.";
+  if (!sc.length) return `<select class="scenes" disabled title="${esc(hint)}"><option>Noch keine Szenen oder Notizen (Hinweis: Maus darüber)</option></select>`;
   return `<select class="scenes" data-scenes="${i}" title="${esc("Zu einer Szene springen.\n\n" + hint)}"><option value="">Szene …</option>${sc.map(x => `<option value="${x.line}">${"\u2003".repeat(x.level - 1)}${esc(x.title)}</option>`).join("")}</select>`;
 }
 function scrollPaneToLine(i, key, line) {
@@ -1278,9 +1294,19 @@ async function undoLast() {
 }
 
 // ---------------------------------------------------------------- Prüfung
+function openTodos() {
+  const out = [];
+  for (const f of files) if (f.text) f.text.split("\n").forEach((l, i) => {
+    const m = l.match(/^\s*%%\s?TODO\b:?\s*(.*)$/i) || l.match(/%%\s*TODO\b:?\s*([^%\n]*)%%/i);
+    if (m) out.push({ file: f.key, line: i + 1, text: m[1].trim() });
+  });
+  return out;
+}
 function renderChecks(main) {
-  const w = model.warnings;
-  main.innerHTML = `<div class="panel"><h2>Prüfung (${w.length})</h2>
+  const w = model.warnings, todos = openTodos();
+  main.innerHTML = `<div class="panel"><h2>Offene TODOs (${todos.length})</h2>
+    ${todos.length ? `<ul class="plain">${todos.map(t => `<li>☐ ${esc(t.text)} <span class="muted">${atLink(t)}</span></li>`).join("")}</ul>` : `<div class="muted">Keine. Anlegen mit einer Zeile <code>%% TODO: …</code></div>`}
+    <h2 style="margin-top:18px">Prüfung (${w.length})</h2>
     ${w.length ? `<table><tr><th>Art</th><th>Befund</th><th>Ort</th></tr>${w.map(x => `<tr><td class="warn" style="white-space:nowrap">${esc(x.kind)}</td><td>${esc(x.text)}</td><td>${atLink(x.at)}${x.also ? " · " + atLink(x.also) : ""}</td></tr>`).join("")}</table>` : `<div class="muted">Keine Befunde.</div>`}
     <h3>Dateien</h3><table>${files.map(f => `<tr><td>${esc(f.label)}</td><td class="muted">${esc(f.path)}</td><td>${f.text == null ? `<span class="warn">fehlt</span>` : f.text.split("\n").length + " Zeilen"}</td><td>${esc(model.owners[f.key] || (f.kind === "script" ? "Florian (Manuskript)" : "kein Besitzer-Kopf"))}</td></tr>`).join("")}</table></div>`;
 }
