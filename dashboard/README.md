@@ -43,4 +43,11 @@ Werkzeug für den Überblick über das Mosaik (Tōryō + Lichen). Änderungen in
 
 **Rückgängig und Verlauf** (nur mit `serve.py`). „↶ Rückgängig“ oben nimmt die letzte noch nicht zurückgenommene Dashboard-Änderung zurück, nach Bestätigung in einem Dialog, der den Diff zeigt. Der Tab „🕓 Verlauf“ listet die Commits, die Manuskripte oder Notizen betreffen, je mit kompaktem Diff; „Zurückrollen“ kehrt einen einzelnen Commit um. Beides erzeugt einen neuen Commit („dashboard: Rückgängig: …“, im Text `Revert-of: <hash>`), isoliert wie beim Bearbeiten und ohne Kontextzeilen, damit Nachbaränderungen nicht stören. Commits, die auch andere Dateien betreffen (z. B. Code), lassen sich so nicht zurückrollen.
 
+**Unkommittierte Änderungen** werden im Text als Diff gezeigt (Arbeitskopie gegen den letzten Commit): gelöschte Zeilen rot und durchgestrichen, neue grün, bei geänderten Zeilen Wort für Wort. Pro Änderung (Hunk) übernimmt ✓ sie als eigenen Commit (isoliert, nur dieser Hunk), ✗ verwirft sie in der Arbeitskopie. So lassen sich Änderungen von Claude direkt im Editor prüfen.
+
+**Zusammenarbeit mit Claude (API von `serve.py`).** Das Dashboard meldet laufend seinen Zustand; nur eine offene Instanz ist erlaubt (weitere Tabs zeigen „Hier übernehmen“).
+- `curl -s localhost:8000/api/context` (auch `.dashboard-context.json`, gitignored): Spalten mit Ansicht, aktive Spalte, sichtbarer Zeilenbereich und Szene je Spalte, Figur und Unterseite, Timeline-Ausschnitt, die Absatz-Auswahl mit Text, eine Maus-Markierung mit Text, Zeitstempel.
+- `curl -s -X POST localhost:8000/api/command -d '{...}'` steuert das Dashboard: `{"action":"open","view":"c:Merian/events","pane":1}`, `{"action":"jump","file":"lichen.txt","line":12}`, `{"action":"focus","event":"Krieg"}`, `{"action":"select","file":"lichen.txt","fromLine":3,"toLine":7}`, `{"action":"message","text":"…"}`, `{"action":"reload"}`. Ohne `pane` gilt die aktive Spalte.
+- `curl -s localhost:8000/api/diffs`: unkommittierte Hunks je Datei.
+
 **Ansicht.** Mausrad-Zoom, Ziehen verschiebt, „Alles zeigen“, Spuren/Epochen/Status ein-/ausblenden, Filter nach Geschichte, Hover zeigt aufgelöste Anker-Kette. **Was-wäre-wenn:** Schalter an, Ereignis ziehen (Viertelschritte), Abhängige wandern mit; nur im Browser, weg beim Neuladen; Liste zeigt die Verschiebungen als Vorlage für die Änderung in den Quellen.

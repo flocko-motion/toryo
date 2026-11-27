@@ -6,3 +6,6 @@ site/*.typ
 
 # macOS
 .DS_Store
+
+# Dashboard: aktueller Ansichtszustand fuer Claude (lokal)
+.dashboard-context.json

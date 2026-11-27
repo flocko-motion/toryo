@@ -117,6 +117,16 @@ tr.hl td { background: color-mix(in srgb, var(--accent) 18%, transparent); }
 .gitc { border-bottom: 1px solid var(--line); padding: 6px 0; }
 .gitc .meta { font-size: 12px; color: var(--muted); }
 .gitc.reverted .subj { text-decoration: line-through; color: var(--strike); }
+.src .ln.add { background: color-mix(in srgb, #3f9b4f 12%, transparent); }
+.src .ln.dl { background: color-mix(in srgb, #c9443a 10%, transparent); }
+.dd { color: #c9443a; text-decoration: line-through; background: color-mix(in srgb, #c9443a 14%, transparent); }
+.da { color: #2f8a40; background: color-mix(in srgb, #3f9b4f 18%, transparent); }
+@media (prefers-color-scheme: dark) { .da { color: #7fd08c; } .dd { color: #ef8a80; } }
+.ln.sel .hctl { right: 56px; }
+.hctl { position: absolute; right: 4px; top: 2px; display: flex; gap: 4px; z-index: 1; }
+.hctl button { border: none; border-radius: 4px; cursor: pointer; font-size: 13px; font-weight: 700; width: 22px; height: 20px; padding: 0; color: #fff; }
+.hctl .hok { background: #3f9b4f; } .hctl .hno { background: #c9443a; }
+.src .ln.dl, .src .ln.hrow { position: relative; }
 .toast { position: fixed; bottom: 16px; right: 16px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 8px 12px; font-size: 13px; box-shadow: 0 4px 16px rgba(0,0,0,.15); z-index: 20; }
 .src .tag { font-size: 11px; color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; }
 sup.fn a { font-size: 11px; }
@@ -529,7 +539,9 @@ async function loadAll(first) {
     try { const r = await fetch(f.path, { cache: "no-store" }); return r.ok ? await r.text() : null; }
     catch { return null; }
   }));
-  const sig = got.map(t => t == null ? "∅" : t.length + ":" + hash(t)).join("|");
+  let diffsText = "";
+  if (ui.canEdit) { try { const r = await fetch("/api/diffs", { cache: "no-store" }); diffsText = await r.text(); ui.diffs = JSON.parse(diffsText).diffs || {}; } catch { ui.diffs = {}; } }
+  const sig = got.map(t => t == null ? "∅" : t.length + ":" + hash(t)).join("|") + "|d" + hash(diffsText);
   if (sig === lastSig) return false;
   lastSig = sig;
   files = files.map((f, i) => ({ ...f, text: got[i] }));
@@ -655,6 +667,23 @@ function textMd(s, ctx) {
 }
 function relPath(f) { return f.path.replace(/^\.\.\//, ""); }
 function canEditText(f) { return ui.canEdit && (f.key === "lichen" || f.role === "char" || f.role === "ensemble"); }
+// Wort-Diff für eine geänderte Zeile (alt ↔ neu): gelöschte Wörter rot durchgestrichen, neue grün.
+function wordDiff(a, b) {
+  const A = a.split(/(\s+)/), B = b.split(/(\s+)/);
+  if (A.length * B.length > 250000) return `<span class="dd">${esc(a)}</span> <span class="da">${esc(b)}</span>`;
+  const L = Array.from({ length: A.length + 1 }, () => new Uint16Array(B.length + 1));
+  for (let i = A.length - 1; i >= 0; i--) for (let j = B.length - 1; j >= 0; j--) L[i][j] = A[i] === B[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+  let i = 0, j = 0, out = "";
+  while (i < A.length && j < B.length) {
+    if (A[i] === B[j]) { out += esc(A[i]); i++; j++; }
+    else if (L[i + 1][j] >= L[i][j + 1]) { out += `<span class="dd">${esc(A[i])}</span>`; i++; }
+    else { out += `<span class="da">${esc(B[j])}</span>`; j++; }
+  }
+  while (i < A.length) out += `<span class="dd">${esc(A[i++])}</span>`;
+  while (j < B.length) out += `<span class="da">${esc(B[j++])}</span>`;
+  return out;
+}
+function hunkCtl(rel, k) { return `<span class="hctl"><button class="hok" data-hunk="${esc(rel)}|${k}|approve" title="Übernehmen (Commit)">✓</button><button class="hno" data-hunk="${esc(rel)}|${k}|reject" title="Verwerfen">✗</button></span>`; }
 function sourceView(f, opts = {}) {
   const off = opts.offset || 0, realKey = opts.key || f.key;
   const edit = canEditText(f);
@@ -663,7 +692,25 @@ function sourceView(f, opts = {}) {
   const ctx = { story: f.story, script: prose, prose, fnCounter: { n: 0 } };
   const out = [];
   let fence = false, inHead = prose;
+  // Unkommittierte Änderungen: pro Zeile der Arbeitskopie Markierungen vorbereiten
+  const hunks = (ui.diffs && ui.diffs[relPath(f)]) || [];
+  const before = {}, addCls = {}, pairOld = {}, ctlAt = {};
+  hunks.forEach((h, k) => {
+    const pairs = Math.min(h.old.length, h.new.length);
+    for (let q = 0; q < h.new.length; q++) { addCls[h.newStart + q] = true; if (q < pairs) pairOld[h.newStart + q] = h.old[q]; }
+    const delLines = h.old.slice(pairs);
+    const at = h.new.length ? h.newStart : h.newStart + 1;   // reine Löschung: vor der Folgezeile
+    if (delLines.length) (before[at] = before[at] || []).push({ lines: delLines, k, h });
+    else ctlAt[h.newStart] = k;                               // Knöpfe an die erste neue Zeile
+  });
+  const shownHunk = new Set();
+  const delRow = (txt, ctl) => `<div class="ln dl"><span class="no">−</span><span class="tx"><span class="dd">${esc(txt) || "&nbsp;"}</span></span>${ctl || ""}</div>`;
   f.text.split("\n").forEach((raw, i) => {
+    const ln0 = i + 1 + off;
+    for (const d of before[ln0] || []) {   // gelöschte Zeilen vor dieser Zeile
+      const ctl = !shownHunk.has(d.k) ? (shownHunk.add(d.k), hunkCtl(relPath(f), d.k)) : "";
+      if (d.lines.length) d.lines.forEach((t, x) => out.push(delRow(t, x === 0 ? ctl : "")));
+    }
     let cls = "", body;
     if (/^\s*```/.test(raw)) { fence = !fence; body = `<span class="muted">${esc(raw)}</span>`; }
     else if (fence) body = `<code>${esc(raw)}</code>`;
@@ -678,11 +725,16 @@ function sourceView(f, opts = {}) {
       else body = inlineMd(raw, ctx) || "&nbsp;";
     }
     const n = i + 1 + off;
+    if (addCls[n]) {
+      body = pairOld[n] != null ? wordDiff(pairOld[n], raw) : `<span class="da">${esc(raw) || "&nbsp;"}</span>`;
+    }
     const attrs = edit ? ` data-edit="1" data-file="${esc(relPath(f))}" data-line="${n}"` : "";
     const inSel = ui.sel && ui.sel.file === relPath(f) && n >= selLo() && n <= selHi();
     const sel = inSel && n === selHi();   // Knöpfe an der letzten Zeile
-    if (inSel && !sel) { out.push(`<div class="ln sel" id="${realKey}-L${n}"${attrs}><span class="no">${n}</span><span class="tx ${cls}">${body}</span></div>`); return; }
-    out.push(`<div class="ln${sel ? " sel" : ""}" id="${realKey}-L${n}"${attrs}><span class="no">${n}</span><span class="tx ${cls}">${body}</span>${sel ? `<span class="acts"><button class="add" data-add="1" title="Neue Zeile danach">+</button><button class="del" data-del="1" title="Zeile löschen">−</button></span>` : ""}</div>`);
+    const rowCls = addCls[n] ? " add" : "";
+    const hc = ctlAt[n] != null && !shownHunk.has(ctlAt[n]) ? (shownHunk.add(ctlAt[n]), hunkCtl(relPath(f), ctlAt[n])) : "";
+    if (inSel && !sel) { out.push(`<div class="ln sel${rowCls}" id="${realKey}-L${n}"${attrs}><span class="no">${n}</span><span class="tx ${cls}">${body}</span>${hc}</div>`); return; }
+    out.push(`<div class="ln${sel ? " sel" : ""}${rowCls}" id="${realKey}-L${n}"${attrs}><span class="no">${n}</span><span class="tx ${cls}">${body}</span>${sel ? `<span class="acts"><button class="add" data-add="1" title="Neue Zeile danach">+</button><button class="del" data-del="1" title="Zeile löschen">−</button></span>` : ""}${hc}</div>`);
   });
   const own = model.owners[realKey];
   const hint = edit && !opts.offset ? `<div class="owner">Klick wählt aus, Shift-Klick einen Bereich (+ fügt danach ein, − löscht) · Doppelklick bearbeitet · Enter oder Wegklicken speichert (mit Commit) · Esc bricht ab</div>` : "";
@@ -813,6 +865,7 @@ function render() {
     ui.rendered[i] = key;
   });
   ui.forceRender = false;
+  reportContext();
   if (ui.jump) {
     const body = main.querySelector(`[data-pbody="${ui.jump.pane}"]`);
     const el = body && body.querySelector(`[id="${ui.jump.id}"]`); ui.jump = null;
@@ -1274,6 +1327,16 @@ function startInsert(ln) {
 }
 document.addEventListener("click", async ev => {
   if (ev.target.closest("#undo")) return undoLast();
+  const hb = ev.target.closest("[data-hunk]");
+  if (hb) {
+    const [rel, k, action] = hb.dataset.hunk.split("|"); const h = (ui.diffs[rel] || [])[+k]; if (!h) return;
+    try {
+      const r = await fetch("/api/hunk", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ file: rel, hunk: h, action }) });
+      const j = await r.json();
+      if (!r.ok) toast(j.error, true); else toast(action === "approve" ? `Übernommen, Commit ${j.info}` : "Verworfen");
+    } catch (e) { toast("Server nicht erreichbar: " + e, true); }
+    return refreshNow();
+  }
   const rb = ev.target.closest("[data-revert]");
   if (rb) { const c = (gitState.commits || []).find(x => x.hash === rb.dataset.revert); if (c) revertCommit(c); return; }
   if (ev.target.closest("[data-gitreload]")) { gitState.commits = null; return rerender(); }
@@ -1299,6 +1362,7 @@ document.addEventListener("click", async ev => {
 });
 document.addEventListener("keydown", ev => { if (ev.key === "Escape" && ui.sel && !ui.editing) { ui.sel = null; rerender(); } });
 function paintSelection(scope) {
+  reportContext();
   document.querySelectorAll(".ln.sel").forEach(e => { e.classList.remove("sel"); e.querySelector(".acts")?.remove(); });
   if (!ui.sel || !scope) return;
   const lo = selLo(), hi = selHi(), n = hi - lo + 1;
@@ -1335,6 +1399,85 @@ async function writeDeltas() {
     await refreshNow();
   }
   ui.deltas = {}; await refreshNow();
+}
+
+// ---------------------------------------------------------------- Zusammenarbeit mit Claude
+// Das Dashboard meldet seinen Zustand an den Server (GET /api/context liest ihn, auch
+// .dashboard-context.json) und führt Befehle aus, die Claude per POST /api/command schickt.
+function keyToRel(key) { const f = files.find(x => x.key === key); return f ? relPath(f) : key; }
+function relToKey(rel) { const f = files.find(x => relPath(x) === rel || x.key === rel); return f ? f.key : null; }
+function collectContext() {
+  const panes = [0, 1].map(i => {
+    const v = ui.panes[i], b = viewBase(v), body = document.querySelector(`[data-pbody="${i}"]`);
+    const p = { pane: i, view: v, title: viewTitle(v), active: i === ui.active, shown: ui.full == null || ui.full === i };
+    if (b.startsWith("c:")) { p.character = b.slice(2); p.subpage = v.split("/")[1] || "sheet"; }
+    if (b === "timeline") p.timeline = { from: ui.view && +ui.view.t0.toFixed(2), to: ui.view && +ui.view.t1.toFixed(2), focus: ui.tlFocus || null };
+    if (body && p.shown) {
+      const r = body.getBoundingClientRect(); let first = null, last = null, file = null;
+      for (const el of body.querySelectorAll(".ln[id]")) {
+        const q = el.getBoundingClientRect(); if (q.bottom < r.top || q.top > r.bottom) continue;
+        const m = el.id.match(/^(.*)-L(\d+)$/); if (!m) continue;
+        file = keyToRel(m[1]); if (first == null) first = +m[2]; last = +m[2];
+      }
+      if (first != null) p.visible = { file, fromLine: first, toLine: last };
+      const sc = document.querySelector(`[data-scenes="${i}"]`); if (sc && sc.value) p.scene = sc.options[sc.selectedIndex].textContent.trim();
+      p.scrollTop = Math.round(body.scrollTop);
+    }
+    return p;
+  });
+  let selection = null;
+  if (ui.sel) { const f = fileByRel(ui.sel.file); const lo = selLo(), hi = selHi(); selection = { file: ui.sel.file, fromLine: lo, toLine: hi, text: f && f.text ? f.text.split("\n").slice(lo - 1, hi).join("\n") : null }; }
+  let textSelection = null;
+  const ws = window.getSelection && window.getSelection();
+  if (ws && ws.toString().trim()) {
+    const ln = ws.anchorNode && (ws.anchorNode.nodeType === 1 ? ws.anchorNode : ws.anchorNode.parentElement)?.closest(".ln[id]");
+    const m = ln && ln.id.match(/^(.*)-L(\d+)$/);
+    textSelection = { text: ws.toString().slice(0, 4000), file: m ? keyToRel(m[1]) : null, line: m ? +m[2] : null };
+  }
+  return { instance: INSTANCE, time: new Date().toISOString(), activePane: ui.active, fullWidthPane: ui.full, panes, selection, textSelection, url: location.href };
+}
+let ctxTimer = null;
+function reportContext() {
+  if (!ui.canEdit || ui.isOwner === false) return;
+  clearTimeout(ctxTimer);
+  ctxTimer = setTimeout(() => { fetch("/api/context", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(collectContext()) }).catch(() => {}); }, 400);
+}
+document.addEventListener("scroll", reportContext, true);
+document.addEventListener("selectionchange", reportContext);
+// Nur eine offene Instanz (ein Kontext). Der Server vergibt die Sperre; andere Tabs zeigen einen Hinweis.
+const INSTANCE = Math.random().toString(36).slice(2, 10);
+function showLock(owner) {
+  let el = document.getElementById("lock");
+  if (owner) { if (el) el.remove(); return; }
+  if (el) return;
+  el = document.createElement("div"); el.id = "lock"; el.className = "modal-bg";
+  el.innerHTML = `<div class="modal"><h2>Dashboard ist schon offen</h2><p>Das Dashboard ist bereits in einem anderen Tab oder Fenster offen. Es darf nur eines gleichzeitig offen sein, damit es genau einen Kontext für Claude gibt.</p><div class="btns"><button class="go" id="takeover">Hier übernehmen</button></div></div>`;
+  document.body.appendChild(el);
+  el.querySelector("#takeover").onclick = async () => { await fetch("/api/takeover", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ inst: INSTANCE }) }); showLock(true); ui.isOwner = true; reportContext(); };
+}
+let lastCmd = null;
+async function pollCommands() {
+  if (!ui.canEdit) return;
+  try {
+    const j = await (await fetch("/api/commands?since=" + (lastCmd || 0) + "&inst=" + INSTANCE, { cache: "no-store" })).json();
+    ui.isOwner = j.owner !== false; showLock(ui.isOwner);
+    if (!ui.isOwner) return;
+    const cs = j.commands || [];
+    if (lastCmd == null) { lastCmd = cs.length ? cs[cs.length - 1].id : 0; return; }   // alte Befehle nicht nachholen
+    for (const c of cs) { lastCmd = c.id; try { execCommand(c); } catch (e) { console.warn("[mosaik] Befehl fehlgeschlagen", c, e); } }
+  } catch {}
+}
+function execCommand(c) {
+  const pane = c.pane != null ? +c.pane : ui.active;
+  if (c.action === "open") {
+    if (c.line && c.view.startsWith("d:")) { ui.pendingJump = pane; return openView(`${c.view}:${c.line}`, pane); }
+    return openView(c.view, pane);
+  }
+  if (c.action === "jump") { const key = relToKey(c.file); if (!key) return; ui.pendingJump = pane; return openView(`d:${key}:${c.line || 1}`, pane); }
+  if (c.action === "focus") return openTimelineAt(c.event, pane);
+  if (c.action === "select") { ui.sel = { file: c.file, line: +c.fromLine, end: c.toLine != null ? +c.toLine : undefined }; const key = relToKey(c.file); if (key) { ui.pendingJump = pane; return openView(`d:${key}:${c.fromLine}`, pane); } return rerender(); }
+  if (c.action === "message") return toast(c.text || "");
+  if (c.action === "reload") return refreshNow();
 }
 
 // ---------------------------------------------------------------- Ereignisse
@@ -1497,7 +1640,7 @@ async function checkSelf() {
   await loadAll(true);
   console.info(`[mosaik] Dateien geladen in ${Math.round(performance.now() - tl)} ms (${files.filter(f => f.text != null).length} Dateien)`);
   $("#status").textContent = "Werte aus …"; await new Promise(r => setTimeout(r, 0)); rebuild();
-  checkSelf();
+  checkSelf(); pollCommands(); setInterval(pollCommands, 1000);
   setInterval(async () => { if (!drag && !ui.editing && await loadAll()) rebuild(); checkSelf(); }, 2000);
 })();
 </script>

@@ -25,6 +25,7 @@ import subprocess
 import sys
 import tempfile
 import threading
+import time
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 
@@ -185,6 +186,73 @@ def revert_commit(h):
     return True, commit[:8]
 
 
+# ---------------------------------------------------------------- Diff (unkommittierte Aenderungen)
+DIFF_RE = re.compile(r"^@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@")
+
+
+def diff_hunks(rel):
+    """Hunks Arbeitskopie gegen HEAD, ohne Kontext. Neue (unversionierte) Dateien: keine."""
+    try:
+        out = git("diff", "--no-color", "-U0", "HEAD", "--", rel).decode(errors="replace")
+    except RuntimeError:
+        return []
+    hunks, cur = [], None
+    for line in out.split("\n"):
+        m = DIFF_RE.match(line)
+        if m:
+            os_, oc, ns, nc = m.groups()
+            cur = {"oldStart": int(os_), "oldCount": int(oc) if oc is not None else 1,
+                   "newStart": int(ns), "newCount": int(nc) if nc is not None else 1, "old": [], "new": []}
+            hunks.append(cur)
+        elif cur is not None and line.startswith("-") and not line.startswith("---"):
+            cur["old"].append(line[1:])
+        elif cur is not None and line.startswith("+") and not line.startswith("+++"):
+            cur["new"].append(line[1:])
+    return hunks
+
+
+def hunk_patch(rel, h):
+    oc, nc = len(h["old"]), len(h["new"])
+    head = f"@@ -{h['oldStart']}{'' if oc == 1 else ',' + str(oc)} +{h['newStart']}{'' if nc == 1 else ',' + str(nc)} @@"
+    body = "".join("-" + l + "\n" for l in h["old"]) + "".join("+" + l + "\n" for l in h["new"])
+    return (f"diff --git a/{rel} b/{rel}\n--- a/{rel}\n+++ b/{rel}\n{head}\n{body}").encode()
+
+
+def apply_hunk(rel, h, action):
+    """approve: genau diesen Hunk committen (Arbeitskopie hat ihn schon).
+    reject: diesen Hunk in der Arbeitskopie zuruecknehmen (kein Commit)."""
+    current = {(x["oldStart"], x["newStart"], tuple(x["old"]), tuple(x["new"])) for x in diff_hunks(rel)}
+    if (h["oldStart"], h["newStart"], tuple(h["old"]), tuple(h["new"])) not in current:
+        return False, "Die Änderung hat sich inzwischen verändert; bitte neu laden."
+    patch = hunk_patch(rel, h)
+    if action == "reject":
+        git("apply", "-R", "--unidiff-zero", input=patch)
+        return True, "verworfen"
+    head = git("rev-parse", "HEAD").decode().strip()
+    entry = git("ls-tree", "HEAD", "--", rel).decode().split()
+    with tempfile.TemporaryDirectory() as tmp:
+        env = {"GIT_INDEX_FILE": os.path.join(tmp, "index")}
+        git("read-tree", "HEAD", env=env)
+        git("apply", "--unidiff-zero", "--cached", input=patch, env=env)
+        tree = git("write-tree", env=env).decode().strip()
+    first = (h["new"] or h["old"] or [""])[0][:50]
+    msg = f"dashboard: {rel}:{h['newStart']} übernommen ({'+' + str(len(h['new'])) if h['new'] else ''}{' −' + str(len(h['old'])) if h['old'] else ''}): {first}"
+    commit = git("commit-tree", tree, "-p", head, "-m", msg).decode().strip()
+    git("update-ref", "HEAD", commit, head)
+    staged = git("ls-files", "-s", "--", rel).decode().split()
+    new = git("ls-tree", "HEAD", "--", rel).decode().split()
+    if staged and entry and new and staged[1] == entry[2]:
+        git("update-index", "--cacheinfo", f"{new[0]},{new[2]},{rel}")
+    return True, commit[:8]
+
+
+# ---------------------------------------------------------------- Kontext und Befehle (fuer Claude)
+CONTEXT = {"state": None}
+LOCKHOLDER = {"id": None, "seen": 0}
+COMMANDS = []          # [{id, ...}] vom Agenten an das Dashboard
+CONTEXT_FILE = ROOT / ".dashboard-context.json"
+
+
 class Handler(SimpleHTTPRequestHandler):
     def __init__(self, *a, **kw):
         super().__init__(*a, directory=str(ROOT), **kw)
@@ -219,6 +287,35 @@ class Handler(SimpleHTTPRequestHandler):
                 del self.headers[h]
         if self.path == "/api/ping":
             return self.send_json(200, {"edit": True})
+        if self.path == "/api/context":
+            return self.send_json(200, CONTEXT["state"] or {"error": "noch kein Zustand gemeldet"})
+        if self.path.startswith("/api/commands"):
+            m = re.search(r"since=(\d+)", self.path)
+            since = int(m.group(1)) if m else 0
+            inst = re.search(r"inst=([\w-]+)", self.path)
+            inst = inst.group(1) if inst else None
+            now = time.time()
+            # Nur eine offene Instanz: wer zuletzt die Sperre hat und sich meldet, besitzt sie.
+            if inst and (LOCKHOLDER["id"] is None or now - LOCKHOLDER["seen"] > 6):
+                LOCKHOLDER.update(id=inst, seen=now)
+            if inst and LOCKHOLDER["id"] == inst:
+                LOCKHOLDER["seen"] = now
+            owner = LOCKHOLDER["id"] == inst
+            return self.send_json(200, {"commands": [c for c in COMMANDS if c["id"] > since] if owner else [], "owner": owner})
+        if self.path == "/api/diffs":
+            try:
+                out = git("diff", "--no-color", "-U0", "--name-only", "HEAD", "--", *LOG_PATHS).decode()
+            except RuntimeError:
+                out = ""
+            files = [f for f in out.split("\n") if f]
+            return self.send_json(200, {"diffs": {f: diff_hunks(f) for f in files}})
+        if self.path.startswith("/api/diff"):
+            m = re.search(r"file=([^&]+)", self.path)
+            from urllib.parse import unquote
+            rel = unquote(m.group(1)) if m else ""
+            if not editable(rel, "marker") and not editable(rel, "text") and not (len(Path(rel).parts) == 1 and rel.endswith(".txt")):
+                return self.send_json(403, {"error": "nicht erlaubt"})
+            return self.send_json(200, {"file": rel, "hunks": diff_hunks(rel)})
         if self.path.startswith("/api/log"):
             m = re.search(r"n=(\d+)", self.path)
             try:
@@ -227,7 +324,53 @@ class Handler(SimpleHTTPRequestHandler):
                 return self.send_json(500, {"error": str(e)})
         return super().do_GET()
 
+    def read_json(self):
+        return json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))) or b"{}")
+
     def do_POST(self):
+        if self.path == "/api/takeover":
+            try:
+                LOCKHOLDER.update(id=self.read_json()["inst"], seen=time.time())
+            except Exception as e:
+                return self.send_json(400, {"error": str(e)})
+            return self.send_json(200, {"ok": True})
+        if self.path == "/api/context":
+            try:
+                st = self.read_json()
+                if st.get("instance") and LOCKHOLDER["id"] and st["instance"] != LOCKHOLDER["id"]:
+                    return self.send_json(409, {"error": "nicht die aktive Instanz"})
+            except Exception as e:
+                return self.send_json(400, {"error": str(e)})
+            CONTEXT["state"] = st
+            try:
+                CONTEXT_FILE.write_text(json.dumps(st, ensure_ascii=False, indent=1), encoding="utf-8")
+            except OSError:
+                pass
+            return self.send_json(200, {"ok": True})
+        if self.path == "/api/command":
+            try:
+                cmd = self.read_json()
+            except Exception as e:
+                return self.send_json(400, {"error": str(e)})
+            cmd["id"] = (COMMANDS[-1]["id"] + 1) if COMMANDS else 1
+            COMMANDS.append(cmd)
+            del COMMANDS[:-50]
+            return self.send_json(200, {"ok": True, "id": cmd["id"]})
+        if self.path == "/api/hunk":
+            try:
+                req = self.read_json()
+                rel, h, action = req["file"], req["hunk"], req["action"]
+                assert action in ("approve", "reject")
+            except Exception as e:
+                return self.send_json(400, {"error": f"Anfrage unlesbar: {e}"})
+            if not editable(rel, "marker") and not (len(Path(rel).parts) == 1 and rel.endswith(".txt")):
+                return self.send_json(403, {"error": f"nicht erlaubt: {rel}"})
+            with LOCK:
+                try:
+                    ok, info = apply_hunk(rel, h, action)
+                except RuntimeError as e:
+                    ok, info = False, str(e)[:300]
+            return self.send_json(200 if ok else 409, {"ok": ok, "info": info} if ok else {"error": info})
         if self.path == "/api/revert":
             try:
                 req = json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))))
