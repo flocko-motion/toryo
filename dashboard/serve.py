@@ -61,13 +61,16 @@ def git(*args, input=None, env=None):
 
 
 def replace_once(text, old, new_lines):
-    """Ersetzt die Zeile `old` (muss genau einmal vorkommen). new_lines=None loescht."""
+    """Ersetzt den Zeilenblock `old` (eine oder mehrere Zeilen, muss genau einmal
+    vorkommen). new_lines=None loescht."""
     lines = text.split("\n")
-    idx = [i for i, l in enumerate(lines) if l == old]
+    block = old.split("\n")
+    n = len(block)
+    idx = [i for i in range(len(lines) - n + 1) if lines[i:i + n] == block]
     if len(idx) != 1:
         return None
     i = idx[0]
-    lines[i:i + 1] = [] if new_lines is None else new_lines
+    lines[i:i + n] = [] if new_lines is None else new_lines
     return "\n".join(lines)
 
 
@@ -255,13 +258,15 @@ class Handler(SimpleHTTPRequestHandler):
         with LOCK:
             text = path.read_text(encoding="utf-8")
             lines = text.split("\n")
-            if not (1 <= line <= len(lines)) or lines[line - 1] != old:
+            block = old.split("\n")
+            n = len(block)
+            if not (1 <= line <= len(lines) - n + 1) or lines[line - 1:line - 1 + n] != block:
                 cur = lines[line - 1] if 1 <= line <= len(lines) else None
                 return self.send_json(409, {"error": "Die Zeile hat sich inzwischen geändert.", "current": cur})
             new_lines = None if new is None else new.split("\n")
-            lines[line - 1:line] = [] if new_lines is None else new_lines
+            lines[line - 1:line - 1 + n] = [] if new_lines is None else new_lines
             path.write_text("\n".join(lines), encoding="utf-8")
-            what = "gelöscht" if new is None else (label or "bearbeitet")
+            what = (f"{n} Zeilen gelöscht" if n > 1 else "gelöscht") if new is None else (label or "bearbeitet")
             ok, info = commit_line(str(path.relative_to(ROOT)), old, new_lines, f"dashboard: {rel}:{line} {what}")
         return self.send_json(200, {"saved": True, "committed": ok, "info": info})
 
