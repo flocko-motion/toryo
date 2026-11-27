@@ -1,4 +1,4 @@
-# Kessler {Figur: Kessler, Milton Kessler | Tōryō, Lichen | 👨🏻‍💼}
+# Milton Kessler {Figur: Kessler | Tōryō, Lichen | 👨🏻‍💼}
 
 {Besitzer: Florian + Claude}
 
