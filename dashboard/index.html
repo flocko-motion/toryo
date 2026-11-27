@@ -95,6 +95,7 @@ tr.hl td { background: color-mix(in srgb, var(--accent) 18%, transparent); }
 .src.prose .tx { font-family: "Iowan Old Style", Georgia, serif; font-size: 16px; line-height: 1.6; }
 .src .h1 { font-size: 22px; font-weight: 700; }
 .src.prose .h1, .src.prose .h2, .src.prose .h3 { margin-top: 18px; }
+.scenes:disabled { opacity: .7; cursor: help; }
 .scenes { font: inherit; font-size: 12px; max-width: 45%; background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; } .src .h2 { font-size: 18px; font-weight: 700; margin-top: 8px; }
 .src .h3 { font-size: 16px; font-weight: 650; } .src .h4 { font-weight: 600; }
 .src del { color: var(--strike); }
@@ -717,8 +718,10 @@ function scenesOf(f) {
 function sceneSelect(i) {
   const b = viewBase(ui.panes[i]); if (!b.startsWith("d:")) return "";
   const f = files.find(x => x.key === b.slice(2)); if (!f || f.kind !== "script") return "";
-  const sc = scenesOf(f); if (!sc.length) return "";
-  return `<select class="scenes" data-scenes="${i}" title="Zu einer Szene springen"><option value="">Szene …</option>${sc.map(x => `<option value="${x.line}">${"\u2003".repeat(x.level - 1)}${esc(x.title)}</option>`).join("")}</select>`;
+  const sc = scenesOf(f);
+  const hint = "Szenen anlegen: eine eigene Zeile, die mit # beginnt.\n# Teil I: Krieg  (Teil)\n## Das Umspannwerk  (Szene)\n### …  (darunter)\nDann erscheinen sie hier zum Springen.";
+  if (!sc.length) return `<select class="scenes" disabled title="${esc(hint)}"><option>Noch keine Szenen (Hinweis: Maus darüber)</option></select>`;
+  return `<select class="scenes" data-scenes="${i}" title="${esc("Zu einer Szene springen.\n\n" + hint)}"><option value="">Szene …</option>${sc.map(x => `<option value="${x.line}">${"\u2003".repeat(x.level - 1)}${esc(x.title)}</option>`).join("")}</select>`;
 }
 function scrollPaneToLine(i, key, line) {
   const body = document.querySelector(`[data-pbody="${i}"]`); const el = body && body.querySelector(`[id="${key}-L${line}"]`);
