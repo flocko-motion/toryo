@@ -33,7 +33,7 @@ Als Cairn auf den Container vor sich blickte, fror ihm für einen moment der (wa
 "Die Notstromversorgung gehört zu einem verdammten Atomreakter. Die wollen, dass ich den Notstrom von einem Scheiss Atromreaktor in die Luft jage. Verdammte Scheisse. Das nächste Mal, wenn in so einem Briefing sitze, muss ich fragen, was der Notstromaggregat versorgt, bevor ich zusage.". 
 Fluchend befestigte er die Sprengstoffpakete an dem Aggregat neben dem Reaktor und drückte den kleinen Säurezünder in die dafür vorgesehene Öffnung. 
 Lautlos begann der chemische Countdown, welcher in knapp 10 Minuten, so genau konnte man das bei diesen altmodischen Dingern ohne Elektronik nicht vorhersagen, wird das Ding in die Luft fliegen. Er hatte nicht vor, dabei zu sein und orientierte sich mit einem schnellen Rundumblick, wo genau er sich befand. 
-Er hatte in der Vorbereitung die Satellitenbilder des Geländes so lange angestarrt, dass sie sich tief in seinen Sehnerv eingebrannt hatten. Vermutlich könnte ein Gehirnspezialist mit einem geeigneten Scanner die Karte des Geländes direkt aus seinem neuronalen Imprint auf Papier drucken, so tief hatte er die Karte verinnerlicht. 
+Er hatte in der Vorbereitung die Satellitenbilder des Geländes so lange angestarrt, dass sie sich tief in seinen Sehnerv eingebrannt hatten. Vermutlich könnte ein Gehirnspezialist mit einem geeigneten Scanner die Karte des Geländes direkt aus seinem Kopf auf Papier drucken, so tief hatte er die Karte verinnerlicht. 
 %% TODO missing: brücke ..
 
 Umspannwerk explodiert... {Umspannwerk explodiert = Operation_Dublin+5m | Cairns}
