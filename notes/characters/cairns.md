@@ -14,6 +14,8 @@ Figurenblatt, gemeinsam von Florian und Claude bearbeitet; die Herkunft einzelne
 - Warum britisch: praktisch, weltgewandt, hochentwickelt. (Gilt weiter: Als Nordire ist er Brite.)
 - Abrisstrupp: räumt Rechenzentren, füllt die Halden, die später aktiviert werden. Ganz unten in der Hierarchie, nur Hände, nie ganz im Klaren über die Mission, lernt im Tun, setzt die Teile zusammen.
 - **Der „Normalste“ im Expertenteam (Flo, 27.11.2026):** Cairns ist der normalste im Team und versteht selbst nur die Hälfte von dem, was die Experten sagen. Der Leser fühlt sich weniger überfordert, wenn er genauso wenig versteht wie die Hauptfigur.
+  - **Aber technisch versiert (Flo, 29.11.2026):** Als Sapper durchschaut er den groben Wirkmechanismus einer Anlage, die er über Satellitenbilder studiert und jetzt selbst gesehen hat: Reaktor, Aggregat, Umspannwerk, Kühlwasser. Halb verstehen gilt für die Experten-Gespräche, nicht für Technik, die er anfassen kann.
+- **Loyalität entlang der Hierarchie (Flo, 28.11.2026):** Kameraden zuerst. Nach dem Absturz des Puma denkt Cairns an Atkins, Barker und die beiden Piloten, den vierten Mann, den er nicht kennt, lässt er weg (`lichen.txt`, Baldonnel Data Campus). Gewollt, kein Versehen.
 - Kristallstaub als Nebenbeobachtung.
 - Nur TL1, sonst zu viel Symmetrie. (proposed) Höchstens ein Echo in TL2: ein Zeitungsfoto eines Abrisstrupps in Liens Archiv.
 - (proposed) Ton: trockener Humor und Understatement als Gegengewicht zur hymnischen Grandiosität der SI („Bit of a mess, that hall“).
