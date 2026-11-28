@@ -32,7 +32,7 @@ Er verdrängte den kurz aufflammenden Gedanken daran, was wohl mit dem Puma gesc
 Als Cairn auf den Container vor sich blickte, fror ihm für einen moment der (was) ein. "SCRAM SMR-7" prangte in grossen blauen Lettern auf dem Schiffscontainer. "SMR" das stand für "Small Modular Reactor".
 "Die Notstromversorgung gehört zu einem verdammten Atomreakter. Die wollen, dass ich den Notstrom von einem Scheiss Atromreaktor in die Luft jage. Verdammte Scheisse. Das nächste Mal, wenn in so einem Briefing sitze, muss ich fragen, was der Notstromaggregat versorgt, bevor ich zusage.". 
 Fluchend befestigte er die Sprengstoffpakete an dem Aggregat neben dem Reaktor und drückte den kleinen Säurezünder in die dafür vorgesehene Öffnung. 
-
+Lautlos begann der chemische Countdown, welcher in knapp 10 Minuten, so genau konnte man das bei diesen altmodischen Dingern ohne Elektronik nicht vorhersagen, wird das Ding in die Luft fliegen. Er hatte nicht vor, dabei zu sein und orientierte sich mit einem schnellen Rundumblick, wo genau er sich befand. 
 %% TODO missing: brücke ..
 
 Umspannwerk explodiert... {Umspannwerk explodiert = Operation_Dublin+5m | Cairns}
