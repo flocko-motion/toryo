@@ -46,7 +46,7 @@ endef
 DE_OUT := $(call artefacts,toryo)
 EN_OUT := $(if $(SRC_EN),$(call artefacts,toryo-en),)
 
-.PHONY: all clean open watch index de en help dashboard
+.PHONY: all clean open watch index de en help dashboard terminal
 
 all: $(INDEX) $(FAVICON) $(GISCUSCSS) $(HTACCESS) de en   ## alles bauen (Vorgabe)
 
@@ -145,9 +145,22 @@ watch:                           ## bei jeder Aenderung neu bauen
 # Dashboard: dashboard/index.html liest die Quellen per fetch und parst sie im
 # Browser. dashboard/serve.py liefert das Repo aus und nimmt Bearbeitungen an
 # (lichen.txt, Figurenblaetter, Zeitmarken), jede als eigener Commit.
-dashboard:                       ## Dashboard lokal (http://localhost:8000/dashboard/)
+# Terminal im Dashboard: ttyd zeigt die tmux-Sitzung $(TMUX_SESSION) im Browser
+# (nur lo0, nur Verbindungen von der eigenen Seite). Dieselbe Sitzung oeffnet
+# "make terminal" im normalen Terminal.
+TMUX_SESSION := toryo
+TTYD_PORT    := 7681
+
+dashboard:                       ## Dashboard lokal (http://localhost:8000/dashboard/) samt Terminal
 	@(sleep 1; open "http://localhost:8000/dashboard/?v=$$(date +%s)") &
-	@$(PYTHON) dashboard/serve.py 8000
+	@if command -v ttyd >/dev/null; then \
+	  ttyd -p $(TTYD_PORT) -i lo0 -O -W -w "$(CURDIR)" -t titleFixed=Terminal tmux new -A -s $(TMUX_SESSION) >/dev/null 2>&1 & TTYD=$$!; \
+	  trap 'kill $$TTYD 2>/dev/null' EXIT INT TERM; \
+	else echo "Hinweis: ttyd fehlt (brew install ttyd), Terminal-Tab bleibt leer."; fi; \
+	$(PYTHON) dashboard/serve.py 8000
+
+terminal:                        ## dieselbe tmux-Sitzung wie im Dashboard-Terminal
+	@tmux new -A -s $(TMUX_SESSION) -c "$(CURDIR)"
 
 help:                            ## diese Uebersicht
 	@echo "Toryo - Ziele:"

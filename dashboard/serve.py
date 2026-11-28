@@ -20,6 +20,7 @@ Commit-Regeln:
 """
 import json
 import re
+import socket
 import os
 import subprocess
 import sys
@@ -31,6 +32,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 LOCK = threading.Lock()
+TTYD_PORT = int(os.environ.get("TTYD_PORT", "7681"))   # zum Testen umstellbar
 
 
 def editable(rel, kind):
@@ -302,7 +304,63 @@ class Handler(SimpleHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(body)
 
+    def proxy_terminal(self):
+        """/term/... an ttyd (127.0.0.1:7681) durchreichen, auch den WebSocket. So liegt das
+        Terminal auf derselben Herkunft wie das Dashboard, und dessen Tastenkürzel greifen auch dort.
+        Fremde Seiten dürfen keinen WebSocket öffnen (Origin-Prüfung)."""
+        host = self.headers.get("Host", "")
+        if self.headers.get("Upgrade", "").lower() == "websocket" and self.headers.get("Origin", "") != f"http://{host}":
+            self.send_error(403, "fremde Herkunft")
+            return
+        try:
+            up = socket.create_connection(("127.0.0.1", TTYD_PORT), timeout=5)
+        except OSError:
+            self.send_error(502, "Terminal (ttyd) läuft nicht - make dashboard startet es")
+            return
+        up.settimeout(None)
+        path = self.path[len("/term"):] or "/"
+        upgrade = self.headers.get("Upgrade", "").lower() == "websocket"
+        head = [f"{self.command} {path} {self.request_version}"]
+        for k, v in self.headers.items():
+            if k.lower() == "host":
+                v = f"localhost:{TTYD_PORT}"
+            elif k.lower() == "origin":
+                v = f"http://localhost:{TTYD_PORT}"
+            elif k.lower() in ("connection", "keep-alive") and not upgrade:
+                continue
+            head.append(f"{k}: {v}")
+        if not upgrade:
+            # Wichtig: sonst haelt der Browser die Verbindung offen und schickt spaetere
+            # Dashboard-Anfragen ueber sie - die landen dann bei ttyd (404).
+            head.append("Connection: close")
+        up.sendall(("\r\n".join(head) + "\r\n\r\n").encode())
+        client = self.connection
+
+        def pipe(a, b):
+            try:
+                while True:
+                    d = a.recv(65536)
+                    if not d:
+                        break
+                    b.sendall(d)
+            except OSError:
+                pass
+            finally:
+                for x in (a, b):
+                    try:
+                        x.shutdown(socket.SHUT_RDWR)
+                    except OSError:
+                        pass
+
+        t = threading.Thread(target=pipe, args=(up, client), daemon=True)
+        t.start()
+        pipe(client, up)
+        t.join(timeout=2)
+        self.close_connection = True
+
     def do_GET(self):
+        if self.path.startswith("/term/") or self.path == "/term":
+            return self.proxy_terminal()
         for h in ("If-Modified-Since", "If-None-Match"):
             if h in self.headers:
                 del self.headers[h]

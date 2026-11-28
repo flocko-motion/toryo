@@ -37,6 +37,8 @@ nav button { border: 1px solid transparent; border-bottom: none; background: non
   padding: 6px 10px; font: inherit; font-size: 13px; cursor: pointer; border-radius: 6px 6px 0 0; white-space: nowrap; }
 nav button.on { background: var(--panel); color: var(--ink); border-color: var(--line); margin-bottom: -1px; }
 nav .br { flex-basis: 100%; height: 0; }
+nav .cbadge { background: var(--muted); color: var(--bg); border-radius: 8px; padding: 0 6px; font-size: 11px; margin-left: 4px; }
+nav .hbadge { background: #3f9b4f; color: #fff; border-radius: 8px; padding: 0 6px; font-size: 11px; margin-left: 4px; font-weight: 600; }
 nav .badge { background: var(--warn); color: #fff; border-radius: 8px; padding: 0 6px; font-size: 11px; margin-left: 4px; }
 main { padding: 6px 8px; }
 .panes { display: grid; grid-template-columns: calc((100% - 8px) * var(--split)) 8px 1fr; gap: 0; height: calc(100vh - var(--hdr, 120px) - 12px); }
@@ -47,7 +49,14 @@ main { padding: 6px 8px; }
 .pane.drop { outline: 2px dashed var(--accent); outline-offset: -2px; }
 .pane[data-pane="0"] .phead { background: var(--pane0); }
 .pane[data-pane="1"] .phead { background: var(--pane1); }
-.phead { border-radius: 6px 6px 0 0; }
+.ptabs { display: flex; gap: 2px; padding: 4px 6px 0; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--line); }
+.ptab { font-size: 12px; padding: 2px 6px 3px 9px; border: 1px solid var(--line); border-bottom: none; border-radius: 6px 6px 0 0; color: var(--muted); cursor: pointer; white-space: nowrap; max-width: 180px; overflow: hidden; text-overflow: ellipsis; display: flex; align-items: center; gap: 4px; background: var(--bg); }
+.ptab.on { color: var(--ink); font-weight: 600; margin-bottom: -1px; }
+.pane[data-pane="0"] .ptab.on { background: var(--pane0); } .pane[data-pane="1"] .ptab.on { background: var(--pane1); }
+.ptab .pclose { opacity: .5; padding: 0 2px; } .ptab .pclose:hover { opacity: 1; color: var(--warn); }
+.ptab.padd { padding: 2px 8px 3px; font-weight: 700; }
+.ptabs.drop { background: color-mix(in srgb, var(--accent) 15%, transparent); }
+.phead { border-radius: 0; }
 nav button.p0 { background: var(--pane0); color: var(--ink); border-color: var(--line); margin-bottom: -1px; }
 nav button.p1 { background: var(--pane1); color: var(--ink); border-color: var(--line); margin-bottom: -1px; }
 nav button.p01 { background: linear-gradient(90deg, var(--pane0), var(--pane1)); color: var(--ink); border-color: var(--line); margin-bottom: -1px; }
@@ -69,7 +78,13 @@ a, .lnk { color: var(--accent); text-decoration: none; cursor: pointer; }
 a:hover, .lnk:hover { text-decoration: underline; }
 .lnk.ev { border-bottom: 1px dotted var(--accent); }
 .lnk.place { border-bottom: 1px dashed #3fa39b; color: #3fa39b; }
+.termframe { width: 100%; border: 0; display: block; background: #000; }
 .mapbox { width: 100%; border-radius: 6px; overflow: hidden; position: relative; z-index: 0; isolation: isolate; }   /* Leaflet-Ebenen einkapseln */
+.rulertip { background: #c9443a; color: #fff; border: none; font: 600 12px -apple-system, sans-serif; }
+.rulertip::before { display: none; }
+.maplegend { background: rgba(255,255,255,.9); color: #222; padding: 4px 8px; border-radius: 4px; font: 12px/1.6 -apple-system, sans-serif; }
+.maplegend .dot { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 4px; vertical-align: middle; }
+.maplegend .dot.used { background: #d7843a; border: 2px solid #fff; box-shadow: 0 0 0 1px #d7843a; } .maplegend .dot.res { background: #9aa5b1; border: 1px dashed #555; opacity: .8; }
 .leaflet-popup-content { font: 13px/1.4 -apple-system, sans-serif; }
 .lnk.ev:hover { text-decoration: none; }
 .chip { display: inline-block; background: var(--chip); color: var(--chip-ink); border-radius: 4px;
@@ -98,11 +113,14 @@ tr.hl td { background: color-mix(in srgb, var(--accent) 18%, transparent); }
 .src.prose .tx { font-family: "Iowan Old Style", Georgia, serif; font-size: 16px; line-height: 1.6; }
 .src .h1 { font-size: 22px; font-weight: 700; }
 .src.prose .h1, .src.prose .h2, .src.prose .h3 { margin-top: 18px; }
+.hnav { display: flex; align-items: center; gap: 3px; } .hcount { font-size: 11px; color: #d7843a; font-weight: 600; padding: 0 2px; }
+.pgmark { display: block; font-size: 9px; color: #d7843a; font-weight: 600; line-height: 1; margin-bottom: 1px; }
 .scenes:disabled { opacity: .7; cursor: help; }
 .scenes { font: inherit; font-size: 12px; max-width: 45%; background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; } .src .h2 { font-size: 18px; font-weight: 700; margin-top: 8px; }
 .src .h3 { font-size: 16px; font-weight: 650; } .src .h4 { font-weight: 600; }
 .src del { color: var(--strike); }
 .src .ln[data-edit] { cursor: pointer; position: relative; }
+.src .ln.sel { padding-right: 86px; }   /* Platz für ≡ + −, damit sie keinen Text verdecken */
 .src .ln.sel { outline: 1px solid var(--accent); background: color-mix(in srgb, var(--accent) 8%, transparent); }
 .src .acts { position: absolute; right: 4px; top: 2px; display: flex; gap: 4px; }
 .src .del, .src .add { border: none; border-radius: 4px; cursor: pointer; font-size: 15px; font-weight: 700; line-height: 18px; width: 22px; height: 20px; padding: 0; color: #fff; }
@@ -142,6 +160,7 @@ tr.hl td { background: color-mix(in srgb, var(--accent) 18%, transparent); }
 .nicon { margin-right: 6px; }
 .inote { font-family: -apple-system, sans-serif; font-size: 12px; background: color-mix(in srgb, #d6b03c 22%, transparent); border-radius: 3px; padding: 0 4px; }
 .help table { margin-bottom: 8px; } .help td code { font-size: 12px; } .help li { margin: 3px 0; }
+.hwarn { font: 600 11px -apple-system, sans-serif; color: #d7843a; background: color-mix(in srgb, #d7843a 14%, transparent); border-radius: 4px; padding: 1px 6px; vertical-align: middle; white-space: nowrap; cursor: help; }
 .itag { font-size: 10px; color: var(--muted); vertical-align: super; font-family: -apple-system, sans-serif; margin-left: 1px; }
 .src .tag { font-size: 11px; color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; }
 sup.fn a { font-size: 11px; }
@@ -152,6 +171,7 @@ sup.fn a { font-size: 11px; }
 h2 { font-size: 17px; margin: 0 0 10px; } h3 { font-size: 14px; margin: 16px 0 6px; color: var(--muted); }
 .warn { color: var(--warn); }
 ul.plain { list-style: none; padding: 0; margin: 0; } ul.plain li { padding: 4px 0; border-bottom: 1px solid var(--line); }
+li.decnew { background: color-mix(in srgb, #3f9b4f 10%, transparent); box-shadow: inset 3px 0 0 #3f9b4f; padding-left: 8px; }
 .dec-old { color: var(--strike); text-decoration: line-through; }
 .owner { font-size: 12px; color: var(--muted); }
 .empty { padding: 24px; text-align: center; color: var(--muted); }
@@ -182,6 +202,8 @@ const FILES = [
 ];
 
 const NAME_RE = /^[\p{L}_][\p{L}\p{N}_.]*/u;
+const YEAR_D = 365.25;
+const UNIT_Y = { Y: 1, M: 1 / 12, D: 1 / YEAR_D, h: 1 / (YEAR_D * 24), m: 1 / (YEAR_D * 1440), s: 1 / (YEAR_D * 86400) };
 const FN_RE = /\[(https?:\/\/[^\]\s]+)\]/g;
 const URL_RE = /https?:\/\/[^\s\])>`"„“]+[^\s\])>`"„“.,;:]/g;
 
@@ -209,7 +231,7 @@ function restOf(raw, end) {
 }
 
 function parseMarkers(files) {
-  const res = { events: [], epochs: [], sources: [], decisions: [], figures: [], setups: [], owners: {}, warnings: [] };
+  const res = { events: [], epochs: [], sources: [], decisions: [], figures: [], setups: [], placeRefs: [], owners: {}, warnings: [] };
   for (const f of files) {
     if (!f.text) continue;
     // Manuskripte: nur Ereignisse und Epochen (Szenen auf der Timeline), keine Figuren/Quellen-Definitionen
@@ -225,6 +247,8 @@ function parseMarkers(files) {
         const desc = restOf(L.raw, m.index + m[0].length) || L.raw.slice(0, m.index).replace(/^#+\s*/, "").replace(/^[-*]\s*/, "").trim();
         const status = lineStatus(L.raw);
         let mm;
+        if ((mm = body.match(/^T0\s*=\s*(\d{3,4}(?:\.\d+)?)\s*$/))) { if (res.t0 != null) res.warnings.push({ kind: "T0 doppelt", text: body, at }); res.t0 = +mm[1]; continue; }   // Bezugsjahr für T+0
+        if ((mm = body.match(/^@\s*(.+)$/))) { res.placeRefs.push({ name: mm[1].trim(), at }); continue; }   // Ortsreferenz {@Ort}
         if ((mm = body.match(/^(Setup|Payoff)\s+(.+)$/))) { res.setups.push({ type: mm[1], name: mm[2].trim(), at, desc }); continue; }
         if (f.kind === "script" && !/=/.test(body)) continue;
         if ((mm = body.match(/^Besitzer:\s*(.+)$/))) { res.owners[f.key] = mm[1].trim(); continue; }
@@ -292,9 +316,13 @@ function parseExpr(expr) {
     if (!nm) return null;
     let name = nm[0], rest = x.slice(name.length), off = 0;
     if (rest) {
-      const o = rest.match(/^([+-])(\d+(?:\.\d+)?)$/);
+      // Versatz: Zahl allein = Jahre; sonst Einheiten Y M D (Jahr, Monat, Tag) und h m s (Stunde, Minute, Sekunde), kombinierbar: +2Y3M, -1D12h
+      const o = rest.match(/^([+-])((?:\d+(?:\.\d+)?[YMDhms])+|\d+(?:\.\d+)?)$/);
       if (!o) return null;
-      off = (o[1] === "-" ? -1 : 1) * parseFloat(o[2]);
+      let v = 0;
+      if (/^[\d.]+$/.test(o[2])) v = parseFloat(o[2]);
+      else for (const [, n, u] of o[2].matchAll(/(\d+(?:\.\d+)?)([YMDhms])/g)) v += parseFloat(n) * UNIT_Y[u];
+      off = (o[1] === "-" ? -1 : 1) * v;
     }
     terms.push({ ref: name, off, approx });
   }
@@ -399,6 +427,13 @@ function buildModel(files) {
       places.set(name, { name, lat: +om[1], lon: +om[2], aliases: [name, ...(om[3] || "").split(",").map(x => x.trim()).filter(Boolean)], at: { file: f.key, line: i + 1 }, text });
     });
   }
+  const placeAlias = new Map();
+  for (const pl of places.values()) for (const a of pl.aliases) placeAlias.set(a.toLowerCase(), pl.name);
+  for (const r of P.placeRefs) {
+    const name = placeAlias.get(r.name.toLowerCase());
+    if (!name) warnings.push({ kind: "Unbekannter Ort", text: `{@${r.name}}: nicht in notes/locations.md`, at: r.at });
+    else (places.get(name).refs = places.get(name).refs || []).push(r.at);
+  }
   const chars = new Map(); // id -> char
   for (const f of figures) {
     if (!f.aliases.length) continue;
@@ -430,6 +465,21 @@ function buildModel(files) {
     const persons = ev.chars.filter(c => c !== "Welt");
     if (f.role === "welt" && persons.length) warnings.push({ kind: "Ebene", text: `„${ev.name}“ hat Figuren (${persons.join(", ")}), steht aber in der Welt; gehört in eine Plot-Datei`, at: ev.at });
     if ((f.role === "plot" || f.kind === "script") && ev.chars.includes("Welt")) warnings.push({ kind: "Ebene", text: `„${ev.name}“ ist ein Weltereignis in einer Plot-Datei; gehört nach world.md`, at: ev.at });
+  }
+
+  // Kapitel im Manuskript: jeder Abschnitt unter # oder ## braucht eine Ortsmarke {@…} und eine Zeitmarke {… = …}.
+  for (const f of files.filter(f => f.kind === "script" && f.text)) {
+    const lines = f.text.split("\n"), heads = [];
+    lines.forEach((l, i) => { const h = l.match(/^(#{1,2})\s+(.*)$/); if (h) heads.push({ i, level: h[1].length, title: h[2].replace(/\{[^}]*\}/g, "").trim() }); });
+    heads.forEach((h, k) => {
+      let end = lines.length;
+      for (let j = k + 1; j < heads.length; j++) if (heads[j].level <= h.level) { end = heads[j].i; break; }
+      const sec = lines.slice(h.i, end).join("\n").replace(/`[^`]*`/g, "");
+      const at = { file: f.key, line: h.i + 1 };
+      if (onlyNotes(lines.slice(h.i + 1, end))) return;   // Platzhalter-Kapitel (nur Notizen): keine Warnung
+      if (!/\{@[^}]+\}/.test(sec)) warnings.push({ kind: "Kapitel ohne Ort", text: `„${h.title}“: keine Ortsmarke {@…}`, at });
+      if (!/\{[^{}@]*=[^{}]*\}/.test(sec)) warnings.push({ kind: "Kapitel ohne Zeit", text: `„${h.title}“: keine Zeitmarke {Name = Zeit | Figur}`, at });
+    });
   }
 
   // Setup/Payoff: jedes Setup braucht einen Payoff und umgekehrt; im selben Manuskript nicht vor dem Setup.
@@ -490,15 +540,17 @@ function buildModel(files) {
     if (o) o.replacedBy = d.name; else warnings.push({ kind: "Entscheidung", text: `${d.name} ersetzt unbekannte „${d.replaces}“`, at: d.at });
   }
 
-  return { places, setups: byName, events: P.events, epochs: P.epochs, table, chars, aliasIdx, sources, decisions: P.decisions, owners: P.owners, warnings };
+  return { t0: P.t0 ?? null, places, setups: byName, events: P.events, epochs: P.epochs, table, chars, aliasIdx, sources, decisions: P.decisions, owners: P.owners, warnings };
 }
 
+// Abschnitt ohne Prosa: nur Leerzeilen, %%-Notizen und Unterüberschriften (Platzhalter)
+function onlyNotes(lines) { return lines.every(l => !l.trim() || /^\s*%%/.test(l) || /^#{1,6}\s/.test(l)); }
 function fmtT(t) {
   const r = Math.round(t * 100) / 100;
   return (r >= 0 ? "+" : "−") + Math.abs(r);
 }
 
-if (typeof module !== "undefined") module.exports = { parseExpr, buildModel, scanLines, fmtT, FILES };
+if (typeof module !== "undefined") module.exports = { UNIT_Y, parseExpr, buildModel, scanLines, fmtT, FILES };
 
 // ======================================================================
 // CORE END
@@ -523,7 +575,8 @@ const ui = {
   full: null,
   split: store.get("split", 0.5),
   restore: [null, null],
-  views: [null, null],   // Zeitausschnitt der Timeline je Spalte
+  views: [null, null],
+  showDeps: store.get("showDeps", true),   // Zeitausschnitt der Timeline je Spalte
   view: null,            // {t0, t1} Zeitfenster der Timeline
   hiddenLanes: new Set(store.get("hiddenLanes", [])),
   hiddenEpochs: new Set(store.get("hiddenEpochs", [])),
@@ -588,7 +641,11 @@ async function loadAll(first) {
   const sig = got.map(t => t == null ? "∅" : t.length + ":" + hash(t)).join("|") + "|d" + hash(diffsText);
   if (sig === lastSig) return false;
   lastSig = sig;
+  const prevDiffs = ui.prevDiffsText || "", prevTexts = Object.fromEntries(files.map(f => [f.key, f.text]));
   files = files.map((f, i) => ({ ...f, text: got[i] }));
+  ui.changed = new Set(files.filter(f => prevTexts[f.key] !== f.text).map(f => f.key));
+  if (diffsText !== prevDiffs) { try { const a = JSON.parse(prevDiffs || "{}").diffs || {}, b = ui.diffs || {}; for (const f of files) if (JSON.stringify(a[relPath(f)] || null) !== JSON.stringify(b[relPath(f)] || null)) ui.changed.add(f.key); } catch { files.forEach(f => ui.changed.add(f.key)); } }
+  ui.prevDiffsText = diffsText;
   return true;
 }
 function hash(s) { let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return h; }
@@ -699,6 +756,16 @@ function inlineMd(raw, ctx) {
     html += textMd(raw.slice(last, m.index), ctx);
     if (m[1]) html += `<span class="inote" title="Notiz (erscheint nicht im Buch)">📝 ${esc(m[1].slice(2, -2).trim())}</span>`;
     else if (m[2]) html += `<code>${esc(m[2].slice(1, -1))}</code>`;
+    else if (m[3] && /^\{@/.test(m[3])) {
+      const nm = m[3].slice(2, -1).trim(), pl = [...model.places.values()].find(p => p.aliases.some(a => a.toLowerCase() === nm.toLowerCase()));
+      html += pl ? `<span class="chip lnk place" data-place="${esc(pl.name)}" title="Ort: ${esc(pl.name)}">📍 ${esc(nm)}</span>` : `<span class="chip warn" title="Unbekannter Ort">📍 ${esc(nm)}?</span>`;
+    }
+    else if (m[3] && /^\{\s*[^{}=|@]+?\s*=/.test(m[3]) && !/^\{\s*(Epoche|Entscheidung|Quelle)\b/.test(m[3])) {   // Zeitmarke: zur Timeline
+      const nm = m[3].slice(1).split("=")[0].trim(), it = model.table.get(nm), r = it && it.res && !it.res.err ? effRes(it) : null;
+      const figs = (m[3].slice(1, -1).split("|")[1] || "").split(",").map(x => x.trim()).filter(Boolean);
+      const figHtml = figs.map(n => { const id = model.aliasIdx.get(n.toLowerCase()); return id ? `<span class="lnk" data-char="${esc(id)}">${esc(n)}</span>` : esc(n); }).join(", ");
+      html += it ? `<span class="chip tchip"><span class="lnk ev" data-ev="${esc(nm)}" title="In der Timeline zeigen">⏱ ${esc(nm)}${r ? ` · ${tlx(Math.round(r.start * 100) / 100)}${r.approx ? "~" : ""}` : ""}</span>${figHtml ? ` · ${figHtml}` : ""}</span>` : `<span class="chip warn">${esc(m[3])}</span>`;
+    }
     else if (m[3]) html += `<span class="chip">${linkify(esc(m[3]), { story: ctx.story })}</span>`;
     else if (m[4]) { const u = m[4].slice(1, -1); fn.n++; html += `<sup class="fn"><span class="lnk" data-src="${esc(u)}" title="Quelle ${fn.n}: ${esc(u)}">${fn.n}</span></sup>`; }
     else if (m[5]) html += `<a href="${esc(m[5])}" target="_blank" rel="noopener">${esc(m[5])}</a>`;
@@ -753,6 +820,44 @@ function hunkCtl(rel, k) {
   if (h && h.newFile) return `<span class="hctl" data-hk="${k}"><span class="hwhat">Neue Datei (${n} Zeilen)</span><button class="hok" data-hunk="${esc(rel)}|${k}|approve" title="Die neue Datei übernehmen (Commit)">✓ Datei übernehmen</button></span>`;
   return `<span class="hctl" data-hk="${k}"><span class="hwhat">Block: ${what}</span><button class="hok" data-hunk="${esc(rel)}|${k}|approve" title="Den ganzen markierten Block übernehmen (Commit)">✓ übernehmen</button><button class="hno" data-hunk="${esc(rel)}|${k}|reject" title="Den ganzen markierten Block verwerfen">✗ verwerfen</button></span>`;
 }
+// Buchseiten schätzen: nur Text, der ins Buch kommt (ohne Kopf, Marken, Notizen, Tags, Fussnoten-URLs).
+// Annahme: eine Taschenbuchseite ≈ 1.900 Zeichen mit Leerzeichen (≈ 280 Wörter); Absätze und Überschriften kosten Zeilenreste.
+const PAGE_CHARS = 1900, LINE_CHARS = 63;
+function bookText(raw) {
+  return raw.replace(/^\s*%%.*$/, "").replace(/%%[^%\n]+%%/g, "").replace(/\{[^{}\n]*\}/g, "")
+    .replace(/\[https?:\/\/[^\]\s]+\]/g, "").replace(/(?<=\S)\[[^\[\]\n]{1,40}\]/g, "").replace(/^\s*\[[A-Za-zÀ-ÿ_-]+\]\s*$/, "").replace(/^#+\s*/, "").trim();
+}
+function pageInfo(f) {
+  if (f._piText === f.text) return f._pi;
+  const lines = f.text.split("\n"), pageAt = {}, startPage = {};
+  let i0 = 0; if (f.kind === "script") while (i0 < lines.length && lines[i0].trim()) i0++;   // Kopfzeilen überspringen
+  let chars = 0, words = 0, page = 1;
+  lines.forEach((l, i) => {
+    if (i < i0) return;
+    const t = bookText(l); if (!t) return;
+    startPage[i + 1] = Math.floor(chars / PAGE_CHARS) + 1;
+    const cost = Math.ceil((t.length + 1) / LINE_CHARS) * LINE_CHARS + (/^#/.test(l) ? 2 * LINE_CHARS : 0);   // angefangene Zeile zählt ganz
+    const before = Math.floor(chars / PAGE_CHARS); chars += cost; words += t.split(/\s+/).length;
+    if (Math.floor(chars / PAGE_CHARS) > before || i === i0) pageAt[i + 1] = before + 1;
+  });
+  f._piText = f.text; f._pi = { pageAt, startPage, pages: Math.max(1, Math.ceil(chars / PAGE_CHARS)), words, empty: !words };
+  return f._pi;
+}
+
+// Für jede Überschrift (#, ##) eines Manuskripts: fehlt im Abschnitt eine Orts- oder Zeitmarke?
+function headMissing(f) {
+  if (f._hmText === f.text) return f._hm;
+  const lines = f.text.split("\n"), heads = [], out = {};
+  lines.forEach((l, i) => { const h = l.match(/^(#{1,2})\s+/); if (h) heads.push({ i, level: h[1].length }); });
+  heads.forEach((h, k) => {
+    let end = lines.length;
+    for (let j = k + 1; j < heads.length; j++) if (heads[j].level <= h.level) { end = heads[j].i; break; }
+    const sec = lines.slice(h.i, end).join("\n").replace(/`[^`]*`/g, "");
+    if (onlyNotes(lines.slice(h.i + 1, end))) { out[h.i + 1] = { place: false, time: false }; return; }
+    out[h.i + 1] = { place: !/\{@[^}]+\}/.test(sec), time: !/\{[^{}@]*=[^{}]*\}/.test(sec) };
+  });
+  f._hmText = f.text; f._hm = out; return out;
+}
 function sourceView(f, opts = {}) {
   const off = opts.offset || 0, realKey = opts.key || f.key;
   const edit = canEditText(f);
@@ -791,14 +896,20 @@ function sourceView(f, opts = {}) {
     else if (/^\s*%%/.test(raw)) {   // Notiz/TODO: erscheint nie im Buch
       const t = raw.replace(/^\s*%%\s?/, ""), todo = /^TODO\b:?/i.test(t);
       cls = todo ? "note todo" : "note";
-      body = `<span class="nicon">${todo ? "☐" : "📝"}</span>${inlineMd(todo ? t.replace(/^TODO\b:?\s*/i, "") : t, { ...ctx, prose: false })}`;
+      body = `<span class="nicon">${todo ? "❗" : "📝"}</span>${inlineMd(todo ? t.replace(/^TODO\b:?\s*/i, "") : t, { ...ctx, prose: false })}`;
     }
     else {
       const h = raw.match(/^(#{1,4})\s+(.*)$/);
-      if (h) { cls = "h" + h[1].length; body = inlineMd(h[2], ctx); }
+      if (h) {
+        cls = "h" + h[1].length; body = inlineMd(h[2], ctx);
+        const miss = prose && h[1].length <= 2 ? headMissing(f)[i + 1] : null;   // Szene ohne Ort/Zeit: dezente Warnung
+        if (miss && (miss.place || miss.time)) body += ` <span class="hwarn" title="Meist nur vergessen: ${miss.place ? "Ortsmarke {@Ort}" : ""}${miss.place && miss.time ? " und " : ""}${miss.time ? "Zeitmarke {Name = Zeit | Figur}" : ""} in diesem Abschnitt">⚠ ${[miss.place ? "Ort undefiniert" : "", miss.time ? "Zeit undefiniert" : ""].filter(Boolean).join(" · ")}</span>`;
+      }
       else body = inlineMd(raw, ctx) || "&nbsp;";
     }
     const n = i + 1 + off;
+    const pg = prose && !off ? pageInfo(f).startPage[n] : null, prevPg = pg && pageInfo(f).startPage;
+    const pmark = pg && (n === 1 || pageInfo(f).pageAt[n]) ? `<span class="pgmark" title="Etwa Buchseite ${pg} (Schätzung)">S. ${pg}</span>` : "";
     if (addCls[n]) {
       body = pairOld[n] != null ? wordDiff(pairOld[n], raw) : `<span class="da">${esc(raw) || "&nbsp;"}</span>`;
     }
@@ -809,12 +920,14 @@ function sourceView(f, opts = {}) {
     const hkAttr = addCls[n] ? ` data-hk="${addCls[n] - 1}"` : "";
     if (ctlAt[n] != null && !shownHunk.has(ctlAt[n])) { shownHunk.add(ctlAt[n]); out.push(`<div class="hbar" data-hk="${ctlAt[n]}">${hunkCtl(relPath(f), ctlAt[n])}</div>`); }
     const hc = "";
-    if (inSel && !sel) { out.push(`<div class="ln sel${rowCls}" id="${realKey}-L${n}"${hkAttr}${attrs}><span class="no">${n}</span><span class="tx ${cls}">${body}</span>${hc}</div>`); return; }
-    out.push(`<div class="ln${sel ? " sel" : ""}${rowCls}" id="${realKey}-L${n}"${hkAttr}${attrs}><span class="no">${n}</span><span class="tx ${cls}">${body}</span>${sel ? `<span class="acts">${selHi() > selLo() ? `<button class="mrg" data-merge="1" title="${selHi() - selLo() + 1} Zeilen zu einem Absatz zusammenführen">≡</button>` : ""}<button class="add" data-add="1" title="Neue Zeile danach">+</button><button class="del" data-del="1" title="Zeile löschen">−</button></span>` : ""}${hc}</div>`);
+    if (inSel && !sel) { out.push(`<div class="ln sel${rowCls}" id="${realKey}-L${n}"${hkAttr}${attrs}><span class="no">${pmark || ""}${n}</span><span class="tx ${cls}">${body}</span>${hc}</div>`); return; }
+    out.push(`<div class="ln${sel ? " sel" : ""}${rowCls}" id="${realKey}-L${n}"${hkAttr}${attrs}><span class="no">${pmark || ""}${n}</span><span class="tx ${cls}">${body}</span>${sel ? `<span class="acts">${selHi() > selLo() ? `<button class="mrg" data-merge="1" title="${selHi() - selLo() + 1} Zeilen zu einem Absatz zusammenführen">≡</button>` : ""}<button class="add" data-add="1" title="Neue Zeile danach">+</button><button class="del" data-del="1" title="Zeile löschen">−</button></span>` : ""}${hc}</div>`);
   });
   const own = model.owners[realKey];
+  const pinfo = prose && !opts.offset ? pageInfo(f) : null;
+  const pageLine = pinfo && !pinfo.empty ? `<div class="owner">≈ ${pinfo.pages} Buchseite${pinfo.pages === 1 ? "" : "n"} · ${pinfo.words.toLocaleString("de")} Wörter <span title="Schätzung: Taschenbuch, ≈ ${PAGE_CHARS} Zeichen bzw. ≈ 280 Wörter pro Seite; nur Text, der ins Buch kommt">(Schätzung)</span></div>` : "";
   const hint = edit && !opts.offset ? `<div class="owner">Klick wählt aus, Shift-Klick einen Bereich (≡ führt ihn zu einem Absatz zusammen, + fügt danach ein, − löscht) · Doppelklick bearbeitet · Enter oder Wegklicken speichert (mit Commit) · Esc bricht ab</div>` : "";
-  return `${own ? `<div class="owner">Besitzer: ${esc(own)}</div>` : ""}${hint}<div class="src ${prose ? "prose" : ""}">${out.join("")}</div>`;
+  return `${own ? `<div class="owner">Besitzer: ${esc(own)}</div>` : ""}${pageLine}${hint}<div class="src ${prose ? "prose" : ""}">${out.join("")}</div>`;
 }
 
 // ---------------------------------------------------------------- Tabs
@@ -825,7 +938,7 @@ function tabList() {
   // Zeile 1: Florians Manuskripte und die Ansichten
   const t = [];
   for (const f of files) if (!isCharFile(f) && /Florian/.test(ownerOf(f))) t.push({ id: "d:" + f.key, label: (f.kind === "script" ? "📖 " : "") + f.label, missing: f.text == null });
-  t.push({ id: "timeline", label: "⏱️ Timeline" }, { id: "map", label: "🗺️ Karte" }, { id: "sources", label: "📚 Quellen" }, { id: "checks", label: "🔍 Prüfung", badge: model.warnings.length + openTodos().length }, { id: "git", label: "🕓 Verlauf" }, { id: "help", label: "❓ Hilfe" });
+  t.push({ id: "timeline", label: "⏱️ Timeline" }, { id: "map", label: "🗺️ Karte" }, { id: "sources", label: "📚 Quellen" }, { id: "checks", label: "🔍 Prüfung", badge: model.warnings.length }, { id: "todos", label: "❗ TODOs", count: openTodos().length }, { id: "git", label: "🕓 Verlauf" }, { id: "term", label: "💻 Terminal" }, { id: "help", label: "❓ Hilfe" });
   // Zeile 2: Ensemble und Figuren
   t.push({ br: true });
   const ens = files.find(f => f.role === "ensemble"); if (ens) t.push({ id: "d:" + ens.key, label: "🎭 Ensemble" });
@@ -846,7 +959,7 @@ function scenesOf(f) {
     const m = l.match(/^(#{1,3})\s+(.*)$/);
     if (m) { lvl = m[1].length; out.push({ line: i + 1, level: lvl, title: m[2].replace(/\{[^{}]*\}/g, "").trim() }); return; }
     const n = l.match(/^\s*%%\s?(.*)$/);
-    if (n) { const todo = /^TODO\b:?/i.test(n[1]); out.push({ line: i + 1, level: lvl + 1, title: (todo ? "☐ " : "📝 ") + n[1].replace(/^TODO\b:?\s*/i, "").slice(0, 60), note: true }); }
+    if (n) { const todo = /^TODO\b:?/i.test(n[1]); out.push({ line: i + 1, level: lvl + 1, title: (todo ? "❗ " : "📝 ") + n[1].replace(/^TODO\b:?\s*/i, "").slice(0, 60), note: true }); }
   });
   return out;
 }
@@ -856,7 +969,8 @@ function sceneSelect(i) {
   const sc = scenesOf(f);
   const hint = "Szenen anlegen: eine eigene Zeile, die mit # beginnt.\n# Teil I: Krieg  (Teil)\n## Das Umspannwerk  (Szene)\n### …  (darunter)\n\nNotizen (erscheinen nie im Buch):\n%% Notiz\n%% TODO: offene Aufgabe\n… im Satz %%kurze Notiz%% …\n\nAlles erscheint hier zum Springen.";
   if (!sc.length) return `<select class="scenes" disabled title="${esc(hint)}"><option>Noch keine Szenen oder Notizen (Hinweis: Maus darüber)</option></select>`;
-  return `<select class="scenes" data-scenes="${i}" title="${esc("Zu einer Szene springen.\n\n" + hint)}"><option value="">Szene …</option>${sc.map(x => `<option value="${x.line}">${"\u2003".repeat(x.level - 1)}${esc(x.title)}</option>`).join("")}</select>`;
+  const pi = pageInfo(f), pageOf = ln => { let p = 1; for (const [k, v] of Object.entries(pi.startPage)) { if (+k > ln) break; p = v; } return p; };
+  return `<select class="scenes" data-scenes="${i}" title="${esc("Zu einer Szene springen.\n\n" + hint)}"><option value="">Szene …</option>${sc.map(x => `<option value="${x.line}">${"\u2003".repeat(x.level - 1)}${esc(x.title)}${x.note ? "" : ` · S. ${pageOf(x.line)}`}</option>`).join("")}</select>`;
 }
 function scrollPaneToLine(i, key, line) {
   const body = document.querySelector(`[data-pbody="${i}"]`); const el = body && body.querySelector(`[id="${key}-L${line}"]`);
@@ -893,6 +1007,29 @@ function viewTitle(v) {
   return t ? t.label : b;
 }
 function rerender() { ui.forceRender = true; render(); }
+// Offene Änderungen (Hunks) je Tab: Datei des Tabs ermitteln und zählen
+function tabFile(id) {
+  if (id.startsWith("d:")) { const f = files.find(x => x.key === id.slice(2)); return f && relPath(f); }
+  if (id.startsWith("c:")) { const c = model.chars.get(id.slice(2)); const f = c && c.sheet && files.find(x => x.key === c.sheet.file); return f && relPath(f); }
+  if (id === "sources") return "notes/sources.md";
+  if (id === "decisions") return "notes/decisions.md";
+  return null;
+}
+function hunkBadge(id) {
+  const rel = tabFile(id), n = rel && ui.diffs && ui.diffs[rel] ? ui.diffs[rel].length : 0;
+  return n ? `<span class="hbadge" title="${n} offene Änderung${n === 1 ? "" : "en"} zu prüfen">${n}</span>` : "";
+}
+// Hängt eine Ansicht von den zuletzt geänderten Dateien ab? (Dokument: nur seine Datei; Karte: Orte und Manuskripte)
+function dependsOnChange(v) {
+  const b = viewBase(v), ch = ui.changed;
+  if (b.startsWith("d:")) return ch.has(b.slice(2));
+  if (b === "map") return ch.has("locations") || [...ch].some(k => files.find(f => f.key === k)?.kind === "script");
+  if (b === "sources") return ch.has("sources") || [...ch].some(k => files.find(f => f.key === k)?.kind === "script");
+  if (b === "decisions") return ch.has("decisions");
+  if (b === "help") return false;
+  if (b === "todos") return true;
+  return true;   // Timeline, Figuren, Prüfung, Verlauf: hängen an allem
+}
 function render() {
   if (!model) return;   // noch nicht geladen
   const tabs = tabList();
@@ -906,7 +1043,7 @@ function render() {
   const shown = i => ui.full == null || ui.full === i;
   const cls = id => { const a = id === t0 && shown(0), b = id === t1 && shown(1); return (a && b ? "p01" : a ? "p0" : b ? "p1" : "") + (id === tabOfView(ui.panes[ui.active], tabs) ? " act" : ""); };
   $("#tabs").innerHTML = tabs.map(t => t.br ? `<span class="br"></span>` :
-    `<button draggable="true" data-tab="${esc(t.id)}" class="${cls(t.id)}">${esc(t.label)}${t.missing ? ' <span class="muted">(fehlt)</span>' : ""}${t.badge ? `<span class="badge">${t.badge}</span>` : ""}</button>`).join("");
+    `<button draggable="true" data-tab="${esc(t.id)}" class="${cls(t.id)}">${esc(t.label)}${t.missing ? ' <span class="muted">(fehlt)</span>' : ""}${t.badge ? `<span class="badge">${t.badge}</span>` : ""}${t.count ? `<span class="cbadge">${t.count}</span>` : ""}${hunkBadge(t.id)}</button>`).join("");
   document.documentElement.style.setProperty("--hdr", $("header").offsetHeight + "px");
 
   // Nur neu zeichnen, was sich geändert hat: Gerüst einmal, Spalten nur bei anderer
@@ -918,7 +1055,7 @@ function render() {
   if (!panesEl || panesEl.dataset.key !== skeletonKey) {
     main.innerHTML = `<div class="panes${full != null ? " full" : ""}" data-key="${skeletonKey}" style="--split:${ui.split}">
       ${[0, 1].map(i => `<section class="pane${full != null && full !== i ? " hidden" : ""}" data-pane="${i}">
-        <div class="phead"></div><div class="pbody" data-pbody="${i}"></div></section>${i === 0 ? `<div class="gutter${full != null ? " hidden" : ""}" title="Ziehen ändert die Breite"></div>` : ""}`).join("")}
+        <div class="ptabs"></div><div class="phead"></div><div class="pbody" data-pbody="${i}"></div></section>${i === 0 ? `<div class="gutter${full != null ? " hidden" : ""}" title="Ziehen ändert die Breite"></div>` : ""}`).join("")}
     </div>`;
     panesEl = main.querySelector(".panes");
     ui.rendered = [null, null];
@@ -927,12 +1064,17 @@ function render() {
   [0, 1].forEach(i => {
     const pane = panesEl.querySelector(`[data-pane="${i}"]`);
     pane.classList.toggle("active", i === ui.active);
+    const col = ui.cols && ui.cols[i];
+    if (col) pane.querySelector(".ptabs").innerHTML = col.tabs.map((t, k) => `<span class="ptab${k === col.act ? " on" : ""}" data-ptab="${i}:${k}" title="${esc(viewTitle(k === col.act ? ui.panes[i] : t.v))}">${esc(viewTitle(k === col.act ? ui.panes[i] : t.v))}<span class="pclose" data-pclose="${i}:${k}" title="Tab schliessen">×</span></span>`).join("") + `<span class="ptab padd" data-pnew="${i}" title="Neuer Tab">+</span>`;
     pane.querySelector(".phead").innerHTML = `<button class="pbtn" data-hist="${i}:-1" title="Zurück" ${histCan(i, -1) ? "" : "disabled"}>◀</button><button class="pbtn" data-hist="${i}:1" title="Vor" ${histCan(i, 1) ? "" : "disabled"}>▶</button><span class="ptitle">${esc(viewTitle(ui.panes[i]))}</span>${sceneSelect(i)}
         <button class="pbtn" data-full="${i}" title="${full === i ? "Zurück auf Spaltenbreite" : "Volle Breite"}">${full === i ? "⤡" : "⤢"}</button>`;
     if (full != null && full !== i) return;
-    const v = ui.panes[i], key = v + "#" + ui.dataVersion;
+    const v = ui.panes[i], key = v === "term" ? "term" : v + "#" + ui.dataVersion;   // Terminal behält seine Verbindung
     if (ui.rendered[i] === key && !ui.forceRender) return;   // unverändert
+    if (v === "term" && ui.rendered[i] === key) return;       // Terminal nie neu laden (Fokus, Verbindung)
+    if (ui.rendered[i] && !ui.forceRender && ui.rendered[i].split("#")[0] === v && ui.changed && !dependsOnChange(v)) { ui.rendered[i] = key; return; }   // Daten geändert, aber nicht für diese Ansicht
     const body = pane.querySelector(".pbody"), b = viewBase(v);
+    body.style.padding = "";
     const sameView = pane.dataset.view === v, y = body.scrollTop;
     pane.dataset.view = v;
     body.innerHTML = "";
@@ -941,15 +1083,23 @@ function render() {
     else if (b === "sources") renderSources(body);
     else if (b === "decisions") renderDecisions(body);
     else if (b === "checks") renderChecks(body);
+    else if (b === "todos") renderTodos(body);
     else if (b === "git") renderGit(body);
     else if (b === "help") renderHelp(body);
     else if (b === "map") renderMap(body, i);
+    else if (b === "term") { if (ui.panes[1 - i] === "term" && i === 1 && full == null) body.innerHTML = `<div class="empty">Das Terminal ist in der anderen Spalte offen (es gibt nur eine Sitzung).</div>`; else renderTerminal(body); }
     else if (b.startsWith("c:")) renderChar(body, b.slice(2), (v.split("/")[1] || "sheet"), i);
     if (ui.restore[i] != null) { body.scrollTop = ui.restore[i]; ui.restore[i] = null; }
     else if (sameView) body.scrollTop = y;
     ui.rendered[i] = key;
   });
   ui.forceRender = false;
+  // Sprung zwischen offenen Änderungen (Hunks) je Spalte
+  [0, 1].forEach(i => {
+    const pane = panesEl.querySelector(`[data-pane="${i}"]`), body = pane.querySelector(".pbody"), n = body.querySelectorAll(".hbar").length;
+    const head = pane.querySelector(".phead"); head.querySelector(".hnav")?.remove();
+    if (n) head.querySelector(".ptitle").insertAdjacentHTML("afterend", `<span class="hnav" title="Offene Änderungen"><button class="pbtn" data-hnav="${i}:-1" title="Vorherige Änderung">▲</button><span class="hcount">${n} offen</span><button class="pbtn" data-hnav="${i}:1" title="Nächste Änderung">▼</button></span>`);
+  });
   reportContext();
   if (ui.jump) {
     const body = main.querySelector(`[data-pbody="${ui.jump.pane}"]`);
@@ -959,9 +1109,11 @@ function render() {
 }
 // Navigation läuft über die Adresse (#ansichtLinks|ansichtRechts[|!0]), damit Zurück/Vor funktionieren.
 function hashOf() { return ui.panes.map(encodeURIComponent).join("|") + (ui.full != null ? "|!" + ui.full : ""); }
+function syncCols() { if (ui.cols) ui.cols.forEach((c, i) => { c.tabs[c.act].v = ui.panes[i]; c.tabs[c.act].hist = ui.hist[i]; }); }
+function saveCols() { syncCols(); if (ui.cols) store.set("cols", ui.cols.map(c => ({ act: c.act, tabs: c.tabs.map(t => ({ v: t.v })) }))); }
 function nav() {
   const h = hashOf();
-  store.set("panes", ui.panes); store.set("active", ui.active);
+  store.set("panes", ui.panes); store.set("active", ui.active); saveCols();
   if (location.hash.slice(1) === h) applyHash(); else location.hash = h;
 }
 function applyHash() {
@@ -974,7 +1126,14 @@ function applyHash() {
     const vs = parts.filter(p => !p.startsWith("!")).map(decodeURIComponent);
     const before = [...ui.panes];
     if (vs.length === 1) ui.panes[ui.active] = vs[0]; else if (vs.length >= 2) ui.panes = [vs[0], vs[1]];
-    if (ui.hist) ui.panes.forEach((v, i) => { const h = ui.hist[i]; if (v !== before[i] && h.list[h.i].v !== v) histPush(i, v); });
+    // Browser-Zurück/Vor: in der Spaltenhistorie mitgehen und die Scrollposition wiederherstellen
+    if (ui.hist) ui.panes.forEach((v, i) => {
+      if (v === before[i]) return;
+      const h = ui.hist[i]; saveScroll(i);
+      if (h.i > 0 && h.list[h.i - 1].v === v) { h.i--; ui.restore[i] = h.list[h.i].y; }
+      else if (h.i + 1 < h.list.length && h.list[h.i + 1].v === v) { h.i++; ui.restore[i] = h.list[h.i].y; }
+      else if (h.list[h.i].v !== v) histPush(i, v);
+    });
   }
   ui.panes.forEach((v, i) => { const m = v.match(/^d:([^:]+):(\d+)$/); if (m && ui.pendingJump === i) ui.jump = { pane: i, id: `${m[1]}-L${m[2]}` }; });
   ui.pendingJump = null;
@@ -1010,10 +1169,40 @@ function openTimelineAt(name, pane) {
   if (it.status === "verworfen") ui.showStatus.verworfen = true;
   for (const c of it.chars || []) ui.hiddenLanes.delete(c);
   if (it.epoch) ui.hiddenEpochs.delete(name);
-  if (ui.panes[pane] === "timeline") { ui.active = pane; rerender(); } else openView("timeline", pane);
+  if (ui.panes[pane] === "timeline" && !ui.newTabNext) { ui.active = pane; rerender(); } else openView("timeline", pane);
   clearTimeout(ui.tlFocusTimer); ui.tlFocusTimer = setTimeout(() => { ui.tlFocus = null; redrawTimeline(); }, 4000);
 }
-function openView(v, pane) { histPush(pane, v); ui.panes[pane] = v; ui.active = pane; if (ui.full != null && ui.full !== pane) ui.full = null; nav(); }
+// Tabs je Spalte: ui.cols[i] = { act, tabs: [{ v, hist }] }; der aktive Tab ist ui.panes[i] / ui.hist[i].
+function colsInit() {
+  const saved = store.get("cols", null), mk = v => ({ v, hist: { list: [{ v, y: 0 }], i: 0 } });
+  ui.cols = [0, 1].map(i => {
+    const sc = saved && saved[i] && saved[i].tabs && saved[i].tabs.length ? saved[i] : null;
+    const tabs = sc ? sc.tabs.map(t => mk(t.v)) : [mk(ui.panes[i])];
+    const act = sc ? Math.min(sc.act || 0, tabs.length - 1) : 0;
+    tabs[act] = { v: ui.panes[i], hist: ui.hist[i] };   // die Adresse bestimmt den sichtbaren Tab
+    return { act, tabs };
+  });
+}
+function loadTab(p) { const t = ui.cols[p].tabs[ui.cols[p].act]; if (!t.hist) t.hist = { list: [{ v: t.v, y: 0 }], i: 0 }; ui.panes[p] = t.v; ui.hist[p] = t.hist; ui.restore[p] = t.hist.list[t.hist.i].y; }
+function switchTab(p, k) { saveScroll(p); syncCols(); ui.cols[p].act = k; loadTab(p); ui.active = p; if (ui.full != null && ui.full !== p) ui.full = null; nav(); }
+function newTab(p, v) {
+  saveScroll(p); syncCols();
+  const c = ui.cols[p]; c.tabs.splice(c.act + 1, 0, { v, hist: { list: [{ v, y: 0 }], i: 0 } }); c.act++;
+  loadTab(p); ui.restore[p] = null; ui.active = p; if (ui.full != null && ui.full !== p) ui.full = null; nav();
+}
+function closeTab(p, k) {
+  syncCols(); const c = ui.cols[p]; c.tabs.splice(k, 1);
+  if (!c.tabs.length) c.tabs.push({ v: "timeline", hist: null });
+  if (k < c.act || c.act >= c.tabs.length) c.act = Math.max(0, c.act - (k < c.act ? 1 : 0), Math.min(c.act, c.tabs.length - 1));
+  c.act = Math.min(c.act, c.tabs.length - 1); loadTab(p); nav();
+}
+function findTab(v) { for (let p = 0; p < 2; p++) { const k = ui.cols[p].tabs.findIndex((t, kk) => (kk === ui.cols[p].act ? ui.panes[p] : t.v) === v); if (k >= 0) return [p, k]; } return null; }
+function openView(v, pane, inNewTab) {
+  const nt = inNewTab ?? ui.newTabNext; ui.newTabNext = false;
+  if (v === "term" && ui.cols) { const f = findTab("term"); if (f) return switchTab(f[0], f[1]); }   // es gibt nur ein Terminal
+  if (ui.cols && (nt || (ui.panes[pane] === "term" && v !== "term"))) return newTab(pane, v);   // Terminal nie ersetzen
+  histPush(pane, v); ui.panes[pane] = v; ui.active = pane; if (ui.full != null && ui.full !== pane) ui.full = null; nav();
+}
 function setTab(id) { openView(id, ui.active); }
 // Links öffnen in derselben Spalte; mit Shift in der anderen (ausser bei voller Breite).
 function linkTarget(fromPane, other) {
@@ -1067,14 +1256,16 @@ function renderTimeline(main) {
   const epBox = model.epochs.map(e => `<label><input type="checkbox" data-epoch="${esc(e.name)}" ${ui.hiddenEpochs.has(e.name) ? "" : "checked"}> ${esc(e.name)}</label>`).join("");
   const changes = Object.entries(ui.deltas).filter(([, d]) => Math.abs(d) > 1e-9).map(([n, d]) => {
     const it = model.table.get(n); const r0 = it.res, r1 = effRes(it);
-    return `<li><b>${esc(n)}</b>: <code>${esc(it.expr)}</code> verschoben um ${fmtT(d)} → jetzt T${fmtT(r1.start)}${r1.span ? ".." + fmtT(r1.end) : ""} (vorher T${fmtT(r0.start)})</li>`;
+    return `<li><b>${esc(n)}</b>: <code>${esc(it.expr)}</code> verschoben um ${fmtT(d)} → jetzt ${tlx(r1.start)}${r1.span ? ".." + tlx(r1.end) : ""} (vorher ${tlx(r0.start)})</li>`;
   }).join("");
 
   main.innerHTML = `
     <div class="controls">
       <span class="seg">${["alle", "Tōryō", "Lichen"].map(s => `<button data-story="${s}" class="${ui.story === s ? "on" : ""}">${s}</button>`).join("")}</span>
       <button data-act="fit">Alles zeigen</button>
+      <span class="seg" title="Zoomstufe: so viel Zeit passt in die Breite">${[["20Y", 20], ["10Y", 10], ["Y", 1], ["M", UNIT_Y.M], ["D", UNIT_Y.D], ["h", UNIT_Y.h * 6]].map(([l, v]) => `<button data-zoom="${v}" title="${{ "20Y": "20 Jahre", "10Y": "10 Jahre", Y: "1 Jahr", M: "1 Monat", D: "1 Tag", h: "6 Stunden" }[l]}">${l}</button>`).join("")}</span>
       <label><input type="checkbox" data-act="whatif" ${ui.whatif ? "checked" : ""}> Was-wäre-wenn</label>
+      <label title="Linien vom Anker zu allem, was relativ zu ihm definiert ist (Welt und Epochen). Bei Figuren erscheint die Kette, wenn die Maus über einem Ereignis steht."><input type="checkbox" data-act="deps" ${ui.showDeps ? "checked" : ""}> Abhängigkeiten (Welt)</label>
       ${changes ? `<button data-act="reset">Verschiebungen zurücksetzen</button>` : ""}
       ${changes && ui.canEdit ? `<button data-act="write">In die Notizen schreiben</button>` : ""}
       <span class="muted">Zoomen: Pinch oder Cmd/Strg + Scrollen · Verschieben: Ziehen oder seitlich wischen${ui.whatif ? " · Ereignis ziehen: probeweise verschieben" : ""}</span>
@@ -1098,12 +1289,43 @@ function redrawTimeline() {
 }
 function clampView(v) {
   const [lo, hi] = ui.tlFull || [v.t0, v.t1], full = hi - lo;
-  let span = Math.min(Math.max(v.t1 - v.t0, 0.25), full * 3);
+  let span = Math.min(Math.max(v.t1 - v.t0, UNIT_Y.h), full * 3);   // bis auf eine Stunde hineinzoomen
   let t0 = (v.t0 + v.t1) / 2 - span / 2;
   t0 = Math.min(Math.max(t0, lo - full), hi + full - span);
   return { t0, t1: t0 + span };
 }
 
+// Zeitanzeige: mit Bezugsjahr {T0 = 2026} als Datum, sonst relativ (T+…).
+const MON = ["", "Jan", "Feb", "Mär", "Apr", "Mai", "Jun", "Jul", "Aug", "Sep", "Okt", "Nov", "Dez"];
+// Relativ, menschenlesbar: T+9 J 6 M 3 T 4 h 30 min (Monat = 1/12 Jahr, Tag = 1/365,25 Jahr)
+function relHuman(t) {
+  const sign = t < 0 ? "−" : "+"; let r = Math.abs(t);
+  const y = Math.floor(r + 1e-9); r -= y; let mo = Math.floor(r * 12 + 1e-9); r -= mo / 12;
+  let d = r * YEAR_D, D = Math.floor(d + 1e-6), hh = (d - D) * 24, H = Math.floor(hh + 1e-6), mi = Math.round((hh - H) * 60);
+  if (mi === 60) { H++; mi = 0; }
+  const parts = [y ? `${y} J` : "", mo ? `${mo} M` : "", D ? `${D} T` : "", H ? `${H} h` : "", mi ? `${mi} min` : ""].filter(Boolean);
+  return "T" + sign + (parts.join(" ") || "0");
+}
+function tlx(t, detail) {
+  if (!model || model.t0 == null) return detail ? relHuman(t) : "T" + fmtT(t);
+  const v = model.t0 + t; const y = Math.floor(v + 1e-9);
+  if (!detail) { let m = Math.round((v - y) * 12), yy = y; if (m >= 12) { yy++; m = 0; } return m ? `${MON[m + 1 > 12 ? 12 : m + 1]} ${yy}` : `${yy}`; }
+  const dt = tToDate(t);   // Datum mit Tag und Uhrzeit, auf Minuten gerundet
+  const hasTime = dt.getUTCHours() || dt.getUTCMinutes(), onlyYear = Math.abs(v - Math.round(v)) < 1e-6;
+  if (onlyYear) return `${Math.round(v)}`;
+  return `${dt.getUTCDate()}. ${MON[dt.getUTCMonth() + 1]} ${dt.getUTCFullYear()}${hasTime ? `, ${String(dt.getUTCHours()).padStart(2, "0")}:${String(dt.getUTCMinutes()).padStart(2, "0")}` : ""}`;
+}
+// Umrechnung relative Zeit <-> Kalenderdatum (gleiche Regel wie tlx: Monate kalendarisch, Rest in Tagen)
+// Linear (Jahr = 365,25 Tage ab 1. Januar des Bezugsjahrs): monoton und für Gitter wie Anzeige gleich
+const T0MS = () => Date.UTC(Math.floor(model.t0), 0, 1) + (model.t0 - Math.floor(model.t0)) * YEAR_D * 86400000;
+function tToDate(t) { return new Date(Math.round((T0MS() + t * YEAR_D * 86400000) / 60000) * 60000); }
+function dateToT(d) { return (d.getTime() - T0MS()) / (YEAR_D * 86400000); }
+function axisLabel(t, span) {
+  if (span >= 1.5) return tlx(t);
+  if (model && model.t0 != null) { const s = tlx(t, true); return span < 3 * UNIT_Y.D ? s.replace(/^\d+\. \w+ \d+, ?/, "") || s : s.replace(/, \d\d:\d\d$/, ""); }
+  return relHuman(t);
+}
+function tlBoth(t) { return model && model.t0 != null ? `${tlx(t, true)} <span class="muted">(${relHuman(t)})</span>` : relHuman(t); }
 function paneOf(el) { const p = el && el.closest && el.closest("[data-pane]"); return p ? +p.dataset.pane : 0; }
 function rerenderTimelines() { for (const w of document.querySelectorAll(".tl-wrap")) if (w._container) renderTimeline(w._container); }
 function drawTimeline(wrap, L, evs, eps, full) {
@@ -1131,10 +1353,12 @@ function drawTimeline(wrap, L, evs, eps, full) {
 
   // Achse
   const span = t1 - t0;
-  const raw = span / 10, mag = Math.pow(10, Math.floor(Math.log10(raw)));
-  const step = [1, 2, 5, 10].map(m => m * mag).find(s => s >= raw) || raw;
+  // Gitter in Kalendereinheiten, je nach Zoom (Jahrzehnte … Minuten), etwa 6 bis 12 Linien
+  const U = UNIT_Y, STEPS = [100, 50, 20, 10, 5, 2, 1, U.M * 6, U.M * 3, U.M, U.D * 7, U.D, U.h * 6, U.h * 3, U.h, U.m * 30, U.m * 15, U.m * 5, U.m];
+  const step = [...STEPS].reverse().find(st => span / st <= 12) || 200;
   let svg = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" font-size="12" font-family="-apple-system,sans-serif">`;
-  svg += `<defs><clipPath id="clip"><rect x="${left}" y="0" width="${W - left - right}" height="${H}"/></clipPath></defs>`;
+  svg += `<defs><clipPath id="clip"><rect x="${left}" y="0" width="${W - left - right}" height="${H}"/></clipPath>
+    <marker id="deparrow" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8 z" fill="${C("--accent")}" fill-opacity="0.6"/></marker></defs>`;
   // Spurhintergründe
   L.forEach((l, i) => { const yy = laneY.get(l) - 6; const hh = laneRows.get(l) * rowH + 12;
     if (i % 2 === 0) svg += `<rect x="0" y="${yy}" width="${W}" height="${hh}" fill="${C("--lane-alt")}"/>`; });
@@ -1148,10 +1372,20 @@ function drawTimeline(wrap, L, evs, eps, full) {
     svg += `<text data-ev="${esc(e.name)}" x="${xa + 4}" y="${18 + i * 14}" fill="${col}" font-weight="600" style="cursor:pointer">${esc(e.name)}${e.res.approx ? " ~" : ""}</text>`;
   });
   // Gitter
-  for (let t = Math.ceil(t0 / step) * step; t <= t1; t += step) {
+  // Mit Bezugsjahr und Schritten bis zu einem Monat: Gitter am Kalender ausrichten (Monatsanfang, Mitternacht, volle Stunde)
+  const ticks = [];
+  if (model.t0 != null && step <= UNIT_Y.M + 1e-12) {
+    const msStep = step >= UNIT_Y.M - 1e-12 ? null : Math.round(step * YEAR_D * 86400000);
+    let d = tToDate(t0); d = msStep ? new Date(Math.floor(d.getTime() / msStep) * msStep) : new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), 1));
+    for (let k = 0; k < 200; k++) {
+      const tt = dateToT(d); if (tt > t1) break; if (tt >= t0) ticks.push(tt);
+      d = msStep ? new Date(d.getTime() + msStep) : new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 1));
+    }
+  } else for (let t = Math.ceil(t0 / step) * step; t <= t1 && ticks.length < 200; t += step) ticks.push(t);
+  for (const t of ticks) {
     const x = X(t);
     svg += `<line x1="${x}" y1="${top - 8}" x2="${x}" y2="${H}" stroke="${C("--line")}" ${Math.abs(t) < 1e-9 ? `stroke="${C("--accent")}" stroke-width="1.5"` : ""}/>`;
-    svg += `<text x="${x + 2}" y="${H - 4}" fill="${C("--muted")}" font-size="11">T${fmtT(t)}</text>`;
+    svg += `<text x="${x + 2}" y="${H - 4}" fill="${C("--muted")}" font-size="11">${axisLabel(t, span)}</text>`;
   }
   // Lebenslinien
   for (const l of L) {
@@ -1159,6 +1393,32 @@ function drawTimeline(wrap, L, evs, eps, full) {
     const yy = laneY.get(l) + 5; const a = c.birth ?? t0 - span, b = c.death ?? t1 + span;
     svg += `<line x1="${X(a)}" y1="${yy}" x2="${X(b)}" y2="${yy}" stroke="${C("--muted")}" stroke-opacity="0.35" stroke-width="6" stroke-linecap="round"/>`;
     svg += `<line data-life="${esc(l)}" x1="${X(a)}" y1="${yy}" x2="${X(b)}" y2="${yy}" stroke="transparent" stroke-width="16" style="cursor:crosshair"/>`;   // Trefferfläche für das Alter
+  }
+  // Abhängigkeiten: Linie von jedem Anker zu dem, was relativ zu ihm definiert ist
+  // Welt und Epochen: immer (wenn eingeschaltet). Figuren: nur die Kette des Ereignisses unter der Maus.
+  const chain = new Set();
+  if (ui.depHover) {
+    const walk = n => { if (chain.has(n)) return; chain.add(n); const it = model.table.get(n); for (const d of (it && it.res && it.res.deps) || []) walk(d.replace(/\.(anfang|ende)$/, "")); };
+    walk(ui.depHover);
+  }
+  if (ui.showDeps || chain.size) {
+    const pos = {};
+    eps.forEach((e, i) => { const r = effRes(e); pos[e.name] = { xs: X(r.start), xe: X(r.end), y: 14 + i * 14 }; });
+    for (const p of placed) { const yy = laneY.get(p.l) + p.row * rowH + 5; if (!pos[p.e.name]) pos[p.e.name] = { xs: X(p.r.start), xe: X(p.r.end), y: yy }; }
+    const kids = [...eps.map(e => ({ it: e, from: pos[e.name], world: true })), ...placed.map(p => ({ it: p.e, from: pos[p.e.name], y: laneY.get(p.l) + p.row * rowH + 5, x: X(p.r.start), world: p.l === "Welt" }))];
+    for (const k of kids) {
+      const inChain = chain.has(k.it.name);
+      if (!(inChain || (ui.showDeps && k.world))) continue;
+      const deps = (k.it.res && k.it.res.deps) || [];
+      for (const d of deps) {
+        const m = d.match(/^(.*)\.(anfang|ende)$/), base = m && pos[m[1]] ? m[1] : d, side = m && pos[m[1]] && m[2] === "ende" ? "xe" : "xs";
+        const par = pos[base]; if (!par) continue;
+        const x1 = par[side], y1 = par.y, x2 = k.x ?? k.from.xs, y2 = k.y ?? k.from.y;
+        if (Math.abs(x1 - x2) < 1 && Math.abs(y1 - y2) < 1) continue;
+        const dy = (y2 - y1) / 2;
+        svg += `<path class="dep" d="M${x1},${y1} C${x1},${y1 + dy} ${x2},${y2 - dy} ${x2},${y2}" fill="none" stroke="${C("--accent")}" stroke-opacity="${inChain ? 0.9 : 0.35}" stroke-width="${inChain ? 2 : 1.2}" marker-end="url(#deparrow)"><title>${esc(k.it.name)} ← ${esc(d)}</title></path>`;
+      }
+    }
   }
   // Ereignisse
   for (const p of placed) {
@@ -1196,7 +1456,7 @@ function drawTimeline(wrap, L, evs, eps, full) {
 function evTip(name) {
   const it = model.table.get(name); if (!it) return "";
   const r = effRes(it); if (!r || r.err) return `<b>${esc(name)}</b><br><span class="warn">${esc(it.res?.err || "")}</span>`;
-  const chain = [`T${fmtT(r.start)}${r.span ? " .. T" + fmtT(r.end) : ""}${r.approx ? " (ungefähr)" : ""}`, `<code>${esc(it.expr)}</code>`];
+  const chain = [`${tlBoth(r.start)}${r.span ? " .. " + tlBoth(r.end) : ""}${r.approx ? " (ungefähr)" : ""}`, `<code>${esc(it.expr)}</code>`];
   let cur = it, guard = 0;
   while (cur && cur.res && cur.res.deps && cur.res.deps.length && guard++ < 12) {
     const d = cur.res.deps[0].replace(/\.(anfang|ende)$/, "");
@@ -1220,7 +1480,7 @@ function renderChar(main, id, sub, pane) {
     const r = e.res; const ok = r && !r.err;
     const age = ok && c.birth != null ? Math.round((r.start - c.birth) * 10) / 10 : null;
     const ep = ok ? epochsAt(r.start).map(x => x.name).join(", ") : "";
-    return `<tr class="${e.status === "verworfen" ? "dec-old" : ""}"><td style="white-space:nowrap">${ok ? `T${fmtT(r.start)}${r.span ? ".." + fmtT(r.end) : ""}${r.approx ? " ~" : ""}` : `<span class="warn">?</span>`}</td>
+    return `<tr class="${e.status === "verworfen" ? "dec-old" : ""}"><td style="white-space:nowrap">${ok ? `${tlx(r.start)}${r.span ? ".." + tlx(r.end) : ""}${r.approx ? " ~" : ""}` : `<span class="warn">?</span>`}</td>
       <td>${age != null ? age : ""}</td><td>${esc(ep)}</td><td><span class="lnk ev" data-ev="${esc(e.name)}">${esc(e.name)}</span>${e.flag ? " " + esc(e.flag) : ""}</td>
       <td>${linkify(esc(e.desc), { story: e.story })}</td><td class="muted">${esc(e.status)}</td><td>${atLink(e.at)}</td></tr>`;
   }).join("");
@@ -1242,7 +1502,7 @@ function renderChar(main, id, sub, pane) {
   };
   if (!views[sub]) sub = "sheet";
   main.innerHTML = `<div class="sticky"><div class="chead"><h2 style="margin:0">${c.icon || ""} ${esc(id)}</h2>
-      <span class="muted" style="font-size:13px">${c.aliases.map(esc).join(", ")}${c.stories.length ? " · " + c.stories.map(esc).join(", ") : ""}${c.birth != null ? ` · * T${fmtT(c.birth)}` : ""}${c.death != null ? ` · † T${fmtT(c.death)}` : ""}</span></div>
+      <span class="muted" style="font-size:13px">${c.aliases.map(esc).join(", ")}${c.stories.length ? " · " + c.stories.map(esc).join(", ") : ""}${c.birth != null ? ` · * ${tlx(c.birth)}` : ""}${c.death != null ? ` · † ${tlx(c.death)}` : ""}</span></div>
     <div class="controls seg" style="margin-bottom:0">${Object.entries(views).map(([k, x]) => `<button data-csub="${pane}:${k}" class="${k === sub ? "on" : ""}">${esc(x.label)}</button>`).join("")}</div></div>
     <div class="panel">${views[sub].html}</div>`;
 }
@@ -1273,13 +1533,22 @@ function renderDecisions(main) {
   const ds = [...model.decisions];
   const topics = [...new Set(ds.flatMap(d => d.topics))];
   const own = model.owners.decisions;
-  const item = d => `<li class="${d.replacedBy ? "dec-old" : ""}"><b>${esc(d.name)}</b> <span class="muted">· ${esc(d.date)} · ${d.topics.map(esc).join(", ")}</span>
-    ${d.replaces ? `<span class="muted"> · ersetzt ${esc(d.replaces)}</span>` : ""}${d.replacedBy ? `<span class="muted"> · ersetzt durch ${esc(d.replacedBy)}</span>` : ""}
+  // Offene Änderungen in decisions.md: Zeile -> Hunk; entfernte Einträge gesondert
+  const REL = "notes/decisions.md", hunks = (ui.diffs && ui.diffs[REL]) || [], hunkOf = {}, shown = new Set();
+  hunks.forEach((h, k) => { for (let q = 0; q < h.new.length; q++) hunkOf[h.newStart + q] = k; });
+  const item = d => {
+    const k = hunkOf[d.at.line], bar = k != null && !shown.has(k) ? (shown.add(k), `<div class="hbar" data-hk="${k}">${hunkCtl(REL, k)}</div>`) : "";
+    return `${bar}<li class="${d.replacedBy ? "dec-old" : ""}${k != null ? " decnew" : ""}"${k != null ? ` data-hk="${k}"` : ""}><b>${esc(d.name)}</b> <span class="muted">· ${esc(d.date)} · ${d.topics.map(esc).join(", ")}</span>
+    ${d.replaces ? `<span class="muted"> · ersetzt ${esc(d.replaces)}</span>` : ""}${d.replacedBy ? `<span class="muted"> · ersetzt durch ${esc(d.replacedBy)}</span>` : ""}${k != null ? ` <span class="hwarn" style="color:#3f9b4f;background:color-mix(in srgb,#3f9b4f 14%,transparent)">neu, zu prüfen</span>` : ""}
     <br>${inlineMd(d.desc, { fnCounter: { n: 0 } })} <span class="muted">${atLink(d.at)}</span></li>`;
+  };
+  const list = ds.filter(d => !ui.dtopic || d.topics.includes(ui.dtopic)).reverse().map(item).join("");
+  const rest = hunks.map((h, k) => shown.has(k) ? "" : `<div class="hbar" data-hk="${k}">${hunkCtl(REL, k)}</div><div class="diff">${h.old.map(l => `<span class="m">−${esc(l)}</span>`).join("\n")}${h.new.map(l => `<span class="p">+${esc(l)}</span>`).join("\n")}</div>`).join("");
   main.innerHTML = `<div class="panel"><h2>Entscheidungen (${ds.length})</h2>
-    <p class="muted" style="font-size:13px">${own ? `Besitzer: ${esc(own)}. ` : ""}Claudes Protokoll von Florians Entscheidungen: auf Missverständnisse prüfen. Quelle: notes/decisions.md.</p>
+    <p class="muted" style="font-size:13px">${own ? `Besitzer: ${esc(own)}. ` : ""}Claudes Protokoll von Florians Entscheidungen: auf Missverständnisse prüfen. Quelle: notes/decisions.md.${hunks.length ? ` <b style="color:#3f9b4f">${hunks.length} offene Änderung${hunks.length === 1 ? "" : "en"}</b>: grün markiert, mit ▲ ▼ oben anspringen.` : ""}</p>
     <div class="controls seg"><button data-dtopic="" class="${!ui.dtopic ? "on" : ""}">alle</button>${topics.map(t => `<button data-dtopic="${esc(t)}" class="${ui.dtopic === t ? "on" : ""}">${esc(t)}</button>`).join("")}</div>
-    <ul class="plain">${ds.filter(d => !ui.dtopic || d.topics.includes(ui.dtopic)).reverse().map(item).join("")}</ul></div>`;
+    ${rest ? `<h3>Weitere offene Änderungen (gelöscht oder ausserhalb von Einträgen)</h3>${rest}` : ""}
+    <ul class="plain">${list}</ul></div>`;
 }
 
 // ---------------------------------------------------------------- Verlauf (Git)
@@ -1358,8 +1627,13 @@ function renderMap(main, pane) {
     L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", { maxZoom: 18, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(map);
     const markers = {};
     for (const pl of model.places.values()) {
-      const m = L.marker([pl.lat, pl.lon]).addTo(map);
-      m.bindPopup(`<b>${esc(pl.name)}</b>${pl.aliases.length > 1 ? ` <span style="opacity:.6">(${pl.aliases.slice(1).map(esc).join(", ")})</span>` : ""}<br>${esc(pl.text.slice(0, 280))}${pl.text.length > 280 ? "…" : ""}<br><span class="lnk" data-goto="${pl.at.file}:${pl.at.line}">Notizen</span>`);
+      const used = (pl.refs || []).some(r => files.find(f => f.key === r.file)?.kind === "script")
+        || files.some(f => f.kind === "script" && f.text && pl.aliases.some(a => a.length >= 3 && new RegExp(`(?<![\\p{L}])${a.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\p{L}])`, "u").test(f.text)));
+      const m = L.circleMarker([pl.lat, pl.lon], used
+        ? { radius: 9, color: "#fff", weight: 2, fillColor: "#d7843a", fillOpacity: 1 }
+        : { radius: 6, color: "#555", weight: 1.5, fillColor: "#9aa5b1", fillOpacity: 0.55, dashArray: "2 2" }).addTo(map);
+      m.bindTooltip(pl.name + (used ? " · im Text" : " · nur recherchiert"), { direction: "top", offset: [0, -8] });
+      m.bindPopup(`<b>${esc(pl.name)}</b>${pl.aliases.length > 1 ? ` <span style="opacity:.6">(${pl.aliases.slice(1).map(esc).join(", ")})</span>` : ""}<br>${esc(pl.text.slice(0, 280))}${pl.text.length > 280 ? "…" : ""}<br><span class="lnk" data-goto="${pl.at.file}:${pl.at.line}">Notizen</span>${(pl.refs || []).length ? `<br><span style="opacity:.7">Im Text:</span> ${pl.refs.slice(0, 8).map(r => `<span class="lnk" data-goto="${r.file}:${r.line}">${esc(files.find(f => f.key === r.file)?.label || r.file)}:${r.line}</span>`).join(", ")}` : ""}`);
       markers[pl.name] = m;
     }
     const v = ui.mapViews[pane];
@@ -1368,13 +1642,56 @@ function renderMap(main, pane) {
     } else if (v) map.setView(v.center, v.zoom);
     else map.fitBounds([[36, -12], [61, 30]]);   // Anfangsausschnitt: Europa
     map.on("moveend", () => { ui.mapViews[pane] = { center: map.getCenter(), zoom: map.getZoom() }; });
+    L.control.scale({ position: "bottomright", metric: true, imperial: true, maxWidth: 160 }).addTo(map);   // Massstab km und Meilen
+    // Distanzmesser: Klick setzt den Startpunkt, Shift-Klick fügt Punkte an (Gesamtstrecke). Esc löscht.
+    const ruler = { pts: [], layer: L.layerGroup().addTo(map) };
+    const fmtDist = m => { const km = m / 1000; return `${km < 10 ? km.toFixed(2) : km.toFixed(1)} km · ${(km / 1.609344).toFixed(km < 10 ? 2 : 1)} mi · ${(km / 1.852).toFixed(km < 10 ? 2 : 1)} sm`; };
+    const drawRuler = () => {
+      ruler.layer.clearLayers();
+      ruler.pts.forEach(p => L.circleMarker(p, { radius: 4, color: "#c9443a", weight: 2, fillColor: "#fff", fillOpacity: 1 }).addTo(ruler.layer));
+      if (ruler.pts.length > 1) {
+        const line = L.polyline(ruler.pts, { color: "#c9443a", weight: 2.5, dashArray: "6 4" }).addTo(ruler.layer);
+        let tot = 0; for (let k = 1; k < ruler.pts.length; k++) tot += map.distance(ruler.pts[k - 1], ruler.pts[k]);
+        line.bindTooltip(fmtDist(tot) + (ruler.pts.length > 2 ? ` (${ruler.pts.length - 1} Abschnitte)` : ""), { permanent: true, direction: "center", className: "rulertip" }).openTooltip(ruler.pts[ruler.pts.length - 1]);
+      }
+    };
+    map.on("click", e => {
+      if (e.originalEvent.shiftKey && ruler.pts.length) ruler.pts.push(e.latlng);
+      else ruler.pts = [e.latlng];
+      drawRuler();
+    });
+    main._clearRuler = () => { ruler.pts = []; drawRuler(); };
+    const legend = L.control({ position: "bottomleft" });
+    legend.onAdd = () => { const d = L.DomUtil.create("div", "maplegend"); d.innerHTML = `<span class="dot used"></span> im Manuskript verwendet<br><span class="dot res"></span> nur recherchiert<br><span style="opacity:.75">Messen: Klick, dann Shift-Klick · Esc löscht</span>`; return d; };
+    legend.addTo(map);
   }).catch(() => { box.outerHTML = `<div class="empty">Karte konnte nicht geladen werden (keine Verbindung zu cdnjs.cloudflare.com?).</div>`; });
 }
 function openMapAt(name, pane) {
   ui.mapFocus = { name, pane };
-  if (ui.panes[pane] === "map") { ui.active = pane; rerender(); } else openView("map", pane);
+  if (ui.panes[pane] === "map" && !ui.newTabNext) { ui.active = pane; rerender(); } else openView("map", pane);
 }
-function resizeMaps() { document.querySelectorAll(".pbody").forEach(b => { if (b._map) { const box = b.querySelector(".mapbox"); if (box) box.style.height = Math.max(300, b.clientHeight - 16) + "px"; b._map.invalidateSize(); } }); }
+function resizeTerms() { document.querySelectorAll(".termframe").forEach(f => { f.style.height = Math.max(300, f.parentElement.clientHeight - 2) + "px"; }); }
+function resizeMaps() { resizeTerms(); document.querySelectorAll(".pbody").forEach(b => { if (b._map) { const box = b.querySelector(".mapbox"); if (box) box.style.height = Math.max(300, b.clientHeight - 16) + "px"; b._map.invalidateSize(); } }); }
+
+// ---------------------------------------------------------------- Terminal (ttyd + tmux, nur lokal)
+const TTYD_URL = "/term/";   // über serve.py durchgereicht: gleiche Herkunft, Kürzel greifen auch im Terminal
+function renderTerminal(main) {
+  if (!ui.canEdit) { main.innerHTML = `<div class="empty">Das Terminal gibt es nur mit dem lokalen Server (<code>make dashboard</code>).</div>`; return; }
+  main.style.padding = "0";
+  main.innerHTML = `<iframe class="termframe" src="${TTYD_URL}" title="Terminal (tmux-Sitzung toryo)"></iframe>`;
+  const fr = main.querySelector("iframe"); fr.style.height = Math.max(300, main.clientHeight - 2) + "px";
+  // Spalten- und Tab-Kürzel auch dann, wenn das Terminal den Fokus hat (Wortsprünge ⌥←/→ bleiben beim Terminal)
+  fr.addEventListener("load", () => {
+    try {
+      fr.contentWindow.addEventListener("keydown", ev => {
+        if (!ev.altKey || ev.metaKey || ev.ctrlKey || !["Digit1", "Digit2", "Comma", "Period"].includes(ev.code)) return;
+        ev.preventDefault(); ev.stopPropagation();
+        fr.blur(); window.focus();
+        hotkey(ev.code, paneOf(fr));
+      }, true);
+    } catch (e) { console.warn("[mosaik] Terminal-Kürzel nicht verfügbar", e); }
+  });
+}
 
 // ---------------------------------------------------------------- Hilfe
 function renderHelp(main) {
@@ -1388,12 +1705,13 @@ function renderHelp(main) {
     ${row("# Teil I: Krieg", "Teil (Überschrift)")}
     ${row("## Das Umspannwerk", "Szene. Teile und Szenen erscheinen in der Sprung-Auswahl der Spalte.")}
     ${row("%% Notiz", "Notiz, ganze Zeile (gelb)")}
-    ${row("%% TODO: Übergang schreiben", "Offene Aufgabe (orange). Liste aller TODOs oben im Tab Prüfung; <code>make</code> warnt, solange welche offen sind.")}
+    ${row("%% TODO: Übergang schreiben", "Offene Aufgabe (orange), dein Merkzettel. Alle TODOs stehen im Tab ❗ TODOs (keine Warnung); <code>make</code> erwähnt beim Bauen, wie viele offen sind.")}
     ${row("… lief %%Farbe prüfen%% über …", "Kurze Notiz mitten im Satz")}
     ${row("die Biologin[Merian]", "Freie Umschreibung einer Figur verlinken, auch <code>sie[Merian]</code>, <code>er[Hogarth]</code>. Nur bekannte Aliase.")}
     ${row("[kessler]", "Allein auf einer Zeile: Figur des folgenden Absatzes")}
     ${row("[https://…]", "Fußnote. Die Ziffer im Dashboard springt zur Quelle im Tab Quellen; die Beschreibung steht in <code>notes/sources.md</code>.")}
     ${row("{Explosion = Krieg.anfang+0.5 | Cairns}", "Zeitmarke: dieser Moment auf der Timeline, in der Spur der Figur. An einer Szenenüberschrift oder mitten im Text, auch mehrere pro Szene.")}
+    ${row("{@Valentia}", "Ortsmarke: diese Stelle spielt an einem Ort aus <code>notes/locations.md</code> (Name oder Alias, keine Koordinaten). Klick öffnet die Karte; im Popup des Orts stehen die Fundstellen. Unbekannte Orte meldet die Prüfung.")}
     ${row("{Setup Gewehr} … {Payoff Gewehr}", "Setup und Payoff. Die Prüfung meldet Setups ohne Payoff, Payoffs ohne Setup und Payoffs vor ihrem Setup.")}
   </table>
 
@@ -1401,9 +1719,11 @@ function renderHelp(main) {
   <p>T+0 ist der Moment, in dem der Leser liest. Es gibt keine Jahreszahlen.</p>
   <table>
     ${row("T+8, T-14", "absolut")}
+    ${row("{T0 = 2026}", "Bezugsjahr (einmal, z. B. in <code>notes/world.md</code>): Ist es gesetzt, zeigen Timeline, Tooltips und Zeitmarken echte Jahreszahlen statt T+…; ohne bleibt alles relativ.")}
     ${row("~T+65", "ungefähr (vererbt sich auf alles, was daran hängt)")}
     ${row("T+8..T+10", "Zeitraum")}
-    ${row("Krieg+2, Krieg.ende-0.5", "relativ zu einem anderen Ereignis oder einer Epoche (ohne Zusatz: Anfang)")}
+    ${row("Krieg+2, Krieg.ende-0.5", "relativ zu einem anderen Ereignis oder einer Epoche (ohne Zusatz: Anfang); eine Zahl allein sind Jahre")}
+    ${row("Anker+2Y3M, Anker+10D, Anker-6h, Anker+30m, Anker+45s", "Einheiten: Y Jahr, M Monat, D Tag (gross), h Stunde, m Minute, s Sekunde (klein); kombinierbar, z. B. +1D12h")}
     ${row("{Lien.geburt = T-13 | Lien | *}", "Geburt (<code>*</code>) oder Tod (<code>†</code>) einer Figur")}
     ${row("{Epoche Krieg = T+9..T+12 | rot}", "Epoche: farbige Zone auf der Timeline, zugleich Anker")}
   </table>
@@ -1415,13 +1735,16 @@ function renderHelp(main) {
     ${row("### Titel\n{Quelle | https://… | verifiziert 27.11.2026}", "Eintrag in <code>notes/sources.md</code>, darunter die Beschreibung")}
     ${row("{Entscheidung name | Datum | Thema}", "Eintrag im Entscheidungsprotokoll <code>notes/decisions.md</code>")}
     ${row("## Valentia Island {Ort: 51.912, -10.322 | Valentia}", "Ort in <code>notes/locations.md</code>: Breite, Länge | Aliase. Erscheint auf der Karte; Name und Aliase sind überall im Text verlinkt (türkis) und öffnen die Karte an diesem Ort.")}
+    ${row("Karte: Klick, Shift-Klick", "Distanz messen: Klick setzt den Startpunkt, jeder Shift-Klick fügt einen Punkt an; angezeigt wird die Gesamtstrecke in km, Meilen und Seemeilen. Esc löscht.")}
     ${row("{Besitzer: Claude}", "Kopf jeder Notizdatei: wem sie gehört")}
   </table>
 
   <h3>Spalten und Navigation</h3>
   <ul>
-    <li>Zwei Spalten. Tab <b>in eine Spalte ziehen</b> oder anklicken (öffnet in der aktiven Spalte, hell umrandet). Trenner in der Mitte verschiebbar, ⤢ gibt einer Spalte die volle Breite.</li>
-    <li>Links öffnen in <b>derselben</b> Spalte, mit <b>Shift-Klick</b> in der anderen. ◀ ▶ in jeder Spalte: eigene Historie mit Scrollposition.</li>
+    <li>Zwei Spalten wie zwei Browser, jede mit eigener <b>Tab-Leiste</b> (× schliesst, + neuer Tab). Trenner verschiebbar, ⤢ gibt einer Spalte die volle Breite.</li>
+    <li>Die obere Leiste sind <b>Lesezeichen</b>: Klick öffnet im aktiven Tab der aktiven Spalte (hell umrandet), Ziehen auf eine Tab-Leiste öffnet einen neuen Tab, Ziehen in den Inhalt ersetzt.</li>
+    <li>Links: Klick im <b>selben Tab</b>, <b>Shift-Klick</b> in einem neuen Tab der anderen Spalte, <b>Cmd-Klick</b> in einem neuen Tab derselben Spalte. ◀ ▶: Historie des Tabs mit Scrollposition.</li>
+    <li>Das <b>Terminal</b> gibt es nur einmal; Links ersetzen es nie, das Lesezeichen springt zu seinem Tab.</li>
     <li>Ereignis- und Epochennamen im Text öffnen die Timeline an dieser Stelle; in der Timeline führt ein Klick auf ein Ereignis zur Fundstelle.</li>
     <li>Timeline: Zoomen mit Pinch oder Cmd + Scrollen, verschieben durch Ziehen. „Was-wäre-wenn“ an, Ereignisse ziehen, dann „In die Notizen schreiben“.</li>
   </ul>
@@ -1434,8 +1757,25 @@ function renderHelp(main) {
     <li><b>Unkommittierte Änderungen</b>, z. B. von Claude, erscheinen als Diff (rot entfernt, grün neu). Pro Block <b>✓ übernehmen</b> (Commit) oder <b>✗ verwerfen</b>.</li>
   </ul>
 
+  <h3>Tastatur</h3>
+  <table>
+    ${row("↑ / ↓", "Absatz wählen (in Textspalten). Ist noch keiner gewählt, wird der erste sichtbare gewählt.")}
+    ${row("⇧↑ / ⇧↓", "Bereich erweitern")}
+    ${row("⌥↑ / ⌥↓", "zur vorherigen / nächsten Überschrift (Kapitel, Szene)")}
+    ${row("Enter", "gewählten Absatz bearbeiten (Enter speichert, Esc bricht ab)")}
+    ${row("⌥1 / ⌥2", "linke / rechte Spalte aktiv")}
+    ${row("⌥← / ⌥→", "zurück / vor im aktiven Tab")}
+    ${row("⌥, / ⌥.", "vorheriger / nächster Tab der aktiven Spalte")}
+    ${row("⌥T / ⌥W", "neuer Tab / Tab schliessen")}
+    ${row("⌥J / ⌥K", "nächste / vorherige offene Änderung")}
+    ${row("⌥F", "volle Breite an / aus")}
+    ${row("?", "diese Hilfe")}
+  </table>
+  <p class="muted">Nicht beim Tippen in einem Feld; im Terminal-Tab gehen alle Tasten ans Terminal.</p>
+
   <h3>Mit Claude</h3>
   <ul>
+    <li>Tab <b>💻 Terminal</b>: ein echtes Terminal in einer Spalte (tmux-Sitzung <code>toryo</code>, startet mit <code>make dashboard</code>). Dort z. B. <code>claude</code> starten. Dieselbe Sitzung öffnet <code>make terminal</code> im normalen Terminal; Neuladen der Seite beendet nichts.</li>
     <li>Das Dashboard meldet laufend, was du offen, sichtbar und markiert hast. Sag im Chat einfach „formulier das um“: Claude liest den Kontext, ändert die Datei direkt, und du entscheidest hier mit ✓ oder ✗.</li>
     <li>Es darf nur ein Dashboard gleichzeitig offen sein (ein Kontext).</li>
   </ul>
@@ -1452,11 +1792,16 @@ function openTodos() {
   });
   return out;
 }
+function renderTodos(main) {
+  const todos = openTodos(), byFile = {};
+  for (const t of todos) (byFile[t.file] = byFile[t.file] || []).push(t);
+  main.innerHTML = `<div class="panel"><h2>TODOs (${todos.length})</h2>
+    <p class="muted" style="font-size:13px">Deine Merkzettel im Text: Zeilen <code>%% TODO: …</code> (oder <code>%%TODO …%%</code> im Satz). Erledigt ist ein TODO, wenn du die Zeile löschst.</p>
+    ${todos.length ? Object.entries(byFile).map(([k, list]) => `<h3>${esc(files.find(f => f.key === k)?.label || k)} · ${list.length}</h3><ul class="plain">${list.map(t => `<li>❗ ${esc(t.text)} <span class="muted">${atLink(t)}</span></li>`).join("")}</ul>`).join("") : `<div class="muted">Keine offenen TODOs.</div>`}</div>`;
+}
 function renderChecks(main) {
-  const w = model.warnings, todos = openTodos();
-  main.innerHTML = `<div class="panel"><h2>Offene TODOs (${todos.length})</h2>
-    ${todos.length ? `<ul class="plain">${todos.map(t => `<li>☐ ${esc(t.text)} <span class="muted">${atLink(t)}</span></li>`).join("")}</ul>` : `<div class="muted">Keine. Anlegen mit einer Zeile <code>%% TODO: …</code></div>`}
-    <h2 style="margin-top:18px">Prüfung (${w.length})</h2>
+  const w = model.warnings;
+  main.innerHTML = `<div class="panel"><h2>Prüfung (${w.length})</h2>
     ${w.length ? `<table><tr><th>Art</th><th>Befund</th><th>Ort</th></tr>${w.map(x => `<tr><td class="warn" style="white-space:nowrap">${esc(x.kind)}</td><td>${esc(x.text)}</td><td>${atLink(x.at)}${x.also ? " · " + atLink(x.also) : ""}</td></tr>`).join("")}</table>` : `<div class="muted">Keine Befunde.</div>`}
     <h3>Dateien</h3><table>${files.map(f => `<tr><td>${esc(f.label)}</td><td class="muted">${esc(f.path)}</td><td>${f.text == null ? `<span class="warn">fehlt</span>` : f.text.split("\n").length + " Zeilen"}</td><td>${esc(model.owners[f.key] || (f.kind === "script" ? "Florian (Manuskript)" : "kein Besitzer-Kopf"))}</td></tr>`).join("")}</table></div>`;
 }
@@ -1576,6 +1921,70 @@ document.addEventListener("click", async ev => {
   }
 });
 document.addEventListener("keydown", ev => { if (ev.key === "Escape" && ui.sel && !ui.editing) { ui.sel = null; rerender(); } });
+
+// ---------------------------------------------------------------- Tastatur
+// Nicht beim Tippen in Feldern; im Terminal-Tab gehen Tasten ohnehin ans Terminal.
+function typing(ev) { const t = ev.target; return ui.editing || (t && (t.tagName === "TEXTAREA" || t.tagName === "INPUT" || t.tagName === "SELECT" || t.isContentEditable)); }
+function editLines(p) {   // bearbeitbare Zeilen der Spalte mit Inhalt (Leerzeilen zwischen Absätzen überspringen)
+  const body = document.querySelector(`[data-pbody="${p}"]`); if (!body) return [];
+  return [...body.querySelectorAll(".ln[data-edit]")].filter(e => e.querySelector(".tx")?.textContent.replace(/\u00a0/g, "").trim());
+}
+function selectLine(el, extend) {
+  const k = { file: el.dataset.file, line: +el.dataset.line };
+  if (extend && ui.sel && ui.sel.file === k.file) ui.sel.end = k.line; else ui.sel = k;
+  paintSelection(el.closest(".pbody")); el.scrollIntoView({ block: "nearest" });
+}
+function moveSel(p, dir, extend, chapter) {
+  const ls = editLines(p); if (!ls.length) return false;
+  const body = ls[0].closest(".pbody"), cur = ui.sel ? (ui.sel.end ?? ui.sel.line) : null;
+  let idx = ls.findIndex(e => +e.dataset.line === cur && e.dataset.file === ui.sel?.file);
+  if (idx < 0) {   // noch nichts gewählt: erste sichtbare Zeile
+    const top = body.getBoundingClientRect().top; idx = Math.max(0, ls.findIndex(e => e.getBoundingClientRect().bottom > top)); selectLine(ls[idx], false); return true;
+  }
+  if (chapter) {   // zur nächsten / vorherigen Überschrift
+    const isHead = e => /^h[1-4]/.test((e.querySelector(".tx")?.className || "").replace(/^tx\s*/, "").trim());
+    let j = idx + dir; while (j >= 0 && j < ls.length && !isHead(ls[j])) j += dir;
+    idx = Math.max(0, Math.min(ls.length - 1, j));
+  } else idx = Math.max(0, Math.min(ls.length - 1, idx + dir));
+  selectLine(ls[idx], extend); return true;
+}
+document.addEventListener("keydown", ev => {
+  if (typing(ev) || !model) return;
+  const p = ui.active, code = ev.code;
+  // Absatz-Navigation in Textspalten
+  if ((ev.key === "ArrowDown" || ev.key === "ArrowUp") && !ev.metaKey && !ev.ctrlKey) {
+    if (moveSel(p, ev.key === "ArrowDown" ? 1 : -1, ev.shiftKey, ev.altKey)) { ev.preventDefault(); return; }
+  }
+  if (ev.key === "Enter" && ui.sel && !ev.altKey && !ev.metaKey) {
+    const ln = document.querySelector(`[data-pbody="${p}"] .ln[data-edit][data-file="${CSS.escape(ui.sel.file)}"][data-line="${ui.sel.end ?? ui.sel.line}"]`);
+    if (ln) { ev.preventDefault(); ui.sel = { file: ln.dataset.file, line: +ln.dataset.line }; startEdit(ln); return; }
+  }
+  if (ev.key === "?" && !ev.altKey && !ev.metaKey) { ev.preventDefault(); return setTab("help"); }
+  if (!ev.altKey || ev.metaKey || ev.ctrlKey) return;
+  if (hotkey(code, p)) ev.preventDefault();
+});
+// Fokus aus einem Terminal (iframe) in einer anderen Spalte holen, damit Tasten nicht dort landen
+function releaseFrameFocus(p) {
+  const a = document.activeElement;
+  if (a && a.tagName === "IFRAME" && paneOf(a) !== p) { a.blur(); window.focus(); }
+}
+// Option-Kürzel (über ev.code, weil Option auf dem Mac Sonderzeichen erzeugt)
+function hotkey(code, p) {
+  const act = {
+    Digit1: () => { releaseFrameFocus(0); ui.active = 0; render(); }, Digit2: () => { releaseFrameFocus(1); ui.active = 1; render(); },
+    ArrowLeft: () => histGo(p, -1), ArrowRight: () => histGo(p, 1),
+    Comma: () => { const c = ui.cols[p]; if (c.tabs.length > 1) switchTab(p, (c.act - 1 + c.tabs.length) % c.tabs.length); },
+    Period: () => { const c = ui.cols[p]; if (c.tabs.length > 1) switchTab(p, (c.act + 1) % c.tabs.length); },
+    KeyT: () => newTab(p, ui.panes[p] === "term" ? "timeline" : ui.panes[p]),
+    KeyW: () => closeTab(p, ui.cols[p].act),
+    KeyJ: () => document.querySelector(`[data-hnav="${p}:1"]`)?.click(),
+    KeyK: () => document.querySelector(`[data-hnav="${p}:-1"]`)?.click(),
+    KeyF: () => { ui.full = ui.full === p ? null : p; nav(); },
+  }[code];
+  if (act) { act(); return true; }
+  return false;
+}
+document.addEventListener("keydown", ev => { if (ev.key === "Escape") document.querySelectorAll(".pbody").forEach(b => b._clearRuler && b._clearRuler()); });
 function paintSelection(scope) {
   reportContext();
   document.querySelectorAll(".ln.sel").forEach(e => { e.classList.remove("sel"); e.querySelector(".acts")?.remove(); });
@@ -1689,6 +2098,7 @@ async function pollCommands() {
   } catch {}
 }
 function execCommand(c) {
+  ui.newTabNext = false;
   const pane = c.pane != null ? +c.pane : ui.active;
   if (c.action === "open") {
     if (c.line && c.view.startsWith("d:")) { ui.pendingJump = pane; return openView(`${c.view}:${c.line}`, pane); }
@@ -1704,10 +2114,15 @@ function execCommand(c) {
 // ---------------------------------------------------------------- Ereignisse
 document.addEventListener("click", ev => {
   const paneEl = ev.target.closest("[data-pane]"); const fromPane = paneEl ? +paneEl.dataset.pane : null;
-  if (fromPane != null && fromPane !== ui.active && !ev.target.closest("[data-full]")) { ui.active = fromPane; store.set("active", fromPane); document.querySelectorAll(".pane").forEach(p => p.classList.toggle("active", +p.dataset.pane === fromPane)); }
-  const t = ev.target.closest("[data-tab],[data-char],[data-ev],[data-place],[data-src],[data-goto],[data-pick],[data-story],[data-act],[data-dtopic],[data-csub],[data-full],[data-hist]");
+  if (fromPane != null && fromPane !== ui.active && !ev.target.closest("[data-full]")) { releaseFrameFocus(fromPane); ui.active = fromPane; store.set("active", fromPane); document.querySelectorAll(".pane").forEach(p => p.classList.toggle("active", +p.dataset.pane === fromPane)); }
+  ui.newTabNext = !!(ev.shiftKey || ev.metaKey);   // Links: Shift = neuer Tab in der anderen Spalte, Cmd = neuer Tab hier
+  queueMicrotask(() => { ui.newTabNext = false; });   // gilt nur für diesen Klick
+  const pc = ev.target.closest("[data-pclose]"); if (pc) { const [p, k] = pc.dataset.pclose.split(":").map(Number); ui.newTabNext = false; return closeTab(p, k); }
+  const pt = ev.target.closest("[data-ptab]"); if (pt) { const [p, k] = pt.dataset.ptab.split(":").map(Number); ui.newTabNext = false; return switchTab(p, k); }
+  const pn = ev.target.closest("[data-pnew]"); if (pn) { const p = +pn.dataset.pnew; ui.newTabNext = false; return newTab(p, ui.panes[p] === "term" ? "timeline" : ui.panes[p]); }
+  const t = ev.target.closest("[data-zoom],[data-hnav],[data-tab],[data-char],[data-ev],[data-place],[data-src],[data-goto],[data-pick],[data-story],[data-act],[data-dtopic],[data-csub],[data-full],[data-hist]");
   if (!t) return;
-  if (t.dataset.tab) return setTab(t.dataset.tab);
+  if (t.dataset.tab) { ui.newTabNext = !!ev.metaKey; return setTab(t.dataset.tab); }   // Lesezeichen: aktiver Tab der aktiven Spalte
   if (t.dataset.char) return openView("c:" + t.dataset.char, linkTarget(fromPane, ev.shiftKey));
   if (t.dataset.ev && !(ui.whatif && t.closest(".tl-wrap"))) {
     const it = model.table.get(t.dataset.ev); if (!it) return;
@@ -1718,15 +2133,34 @@ document.addEventListener("click", ev => {
   if (t.dataset.src) {
     const target = linkTarget(fromPane, ev.shiftKey);
     ui.jumpNext = { pane: target, id: "src-" + hash(t.dataset.src) };
-    if (ui.panes[target] === "sources") { ui.active = target; ui.jump = ui.jumpNext; ui.jumpNext = null; return rerender(); }
+    if (ui.panes[target] === "sources" && !ui.newTabNext) { ui.active = target; ui.jump = ui.jumpNext; ui.jumpNext = null; return rerender(); }
     return openView("sources", target);
   }
   if (t.dataset.goto) { const [file, line] = t.dataset.goto.split(":"); return goto({ file, line: +line }, fromPane, ev.shiftKey); }
   if (t.dataset.story) { ui.story = t.dataset.story; store.set("story", ui.story); ui.views = [null, null]; return rerender(); }
+  if (t.dataset.csub || t.dataset.hist || t.dataset.full !== undefined) ui.newTabNext = false;
   if (t.dataset.csub) { const [i, k] = t.dataset.csub.split(":"); const base = viewBase(ui.panes[+i]); return openView(base + "/" + k, +i); }
+  if (t.dataset.hnav) {
+    const [i, d] = t.dataset.hnav.split(":").map(Number), body = document.querySelector(`[data-pbody="${i}"]`);
+    const bars = [...body.querySelectorAll(".hbar")], pos = b => b.offsetTop - body.offsetTop;
+    ui.hIdx = ui.hIdx || [-1, -1];
+    const n = bars.length; ui.hIdx[i] = ((ui.hIdx[i] < 0 && d < 0 ? 0 : ui.hIdx[i]) + d + n) % n;   // reihum, auch am Seitenende
+    const target = bars[ui.hIdx[i]];
+    if (target) {
+      body.scrollTop = pos(target) - 8;
+      const rows = body.querySelectorAll(`.ln[data-hk="${target.dataset.hk}"]`);
+      rows.forEach(r => r.classList.add("hkhl")); setTimeout(() => rows.forEach(r => r.classList.remove("hkhl")), 1500);
+    }
+    return;
+  }
   if (t.dataset.hist) { const [i, d] = t.dataset.hist.split(":").map(Number); return histGo(i, d); }
   if (t.dataset.full !== undefined) { const i = +t.dataset.full; ui.full = ui.full === i ? null : i; ui.active = i; return nav(); }
   if (t.dataset.dtopic !== undefined) { ui.dtopic = t.dataset.dtopic || null; return rerender(); }
+  if (t.dataset.zoom) {
+    const pi = fromPane ?? ui.active, v = ui.views[pi]; if (!v) return;
+    const span = +t.dataset.zoom, mid = ui.tlFocus && model.table.get(ui.tlFocus)?.res ? effRes(model.table.get(ui.tlFocus)).start : (v.t0 + v.t1) / 2;
+    ui.views[pi] = clampView({ t0: mid - span / 2, t1: mid + span / 2 }); return rerender();
+  }
   if (t.dataset.act === "fit") { ui.views[fromPane ?? ui.active] = null; return rerender(); }
   if (t.dataset.act === "reset") { ui.deltas = {}; return rebuild(); }
   if (t.dataset.act === "write") { return writeDeltas(); }
@@ -1739,6 +2173,7 @@ document.addEventListener("change", ev => {
   if (t.dataset.lane) { t.checked ? ui.hiddenLanes.delete(t.dataset.lane) : ui.hiddenLanes.add(t.dataset.lane); store.set("hiddenLanes", [...ui.hiddenLanes]); return rerender(); }
   if (t.dataset.epoch) { t.checked ? ui.hiddenEpochs.delete(t.dataset.epoch) : ui.hiddenEpochs.add(t.dataset.epoch); store.set("hiddenEpochs", [...ui.hiddenEpochs]); return rerender(); }
   if (t.dataset.act === "whatif") { ui.whatif = t.checked; return rerender(); }
+  if (t.dataset.act === "deps") { ui.showDeps = t.checked; store.set("showDeps", t.checked); return rerender(); }
 });
 // Tabs in eine Spalte ziehen
 document.addEventListener("dragstart", ev => { const t = ev.target.closest("[data-tab]"); if (t) { ev.dataTransfer.setData("text/mosaik-view", t.dataset.tab); ev.dataTransfer.effectAllowed = "copy"; } });
@@ -1750,7 +2185,9 @@ document.addEventListener("dragleave", ev => { const p = ev.target.closest(".pan
 document.addEventListener("drop", ev => {
   const p = ev.target.closest(".pane"); const v = ev.dataTransfer.getData("text/mosaik-view");
   document.querySelectorAll(".pane.drop").forEach(x => x.classList.remove("drop"));
-  if (!p || !v) return; ev.preventDefault(); openView(v, +p.dataset.pane);
+  if (!p || !v) return; ev.preventDefault();
+  if (ev.target.closest(".ptabs")) return openView(v, +p.dataset.pane, true);   // auf die Tab-Leiste: neuer Tab
+  openView(v, +p.dataset.pane, false);
 });
 // Spaltentrenner ziehen
 let gutterDrag = null;
@@ -1780,7 +2217,7 @@ document.addEventListener("mousemove", ev => {
     const t = g.t0 + (x - g.left) / (g.W - g.left - g.right) * (g.t1 - g.t0);
     const into = t - r.start, len = r.end - r.start;
     const others = epochsAt(t).filter(e => e !== epRect).map(e => e.name);
-    tip.innerHTML = `<b>${esc(epRect.name)}</b> <span class="muted">(Epoche T${fmtT(r.start)}..T${fmtT(r.end)}${r.approx ? ", ungefähr" : ""})</span><br>T${fmtT(Math.round(t * 10) / 10)} · <b>${Math.round(into * 10) / 10} von ${Math.round(len * 10) / 10} Jahren</b>${len > 0 ? ` (${Math.round(into / len * 100)} %)` : ""}${others.length ? `<br><span class="muted">auch: ${others.map(esc).join(", ")}</span>` : ""}`;
+    tip.innerHTML = `<b>${esc(epRect.name)}</b> <span class="muted">(Epoche ${tlx(r.start)}..${tlx(r.end)}${r.approx ? ", ungefähr" : ""})</span><br>${tlBoth(t)} · <b>${Math.round(into * 10) / 10} von ${Math.round(len * 10) / 10} Jahren</b>${len > 0 ? ` (${Math.round(into / len * 100)} %)` : ""}${others.length ? `<br><span class="muted">auch: ${others.map(esc).join(", ")}</span>` : ""}`;
     tip.dataset.for = ""; tip.style.display = "block";
     tip.style.left = Math.min(ev.clientX + 14, innerWidth - tip.offsetWidth - 8) + "px"; tip.style.top = Math.min(ev.clientY + 14, innerHeight - tip.offsetHeight - 8) + "px";
     return;
@@ -1792,13 +2229,15 @@ document.addEventListener("mousemove", ev => {
     const t = g.t0 + (x - g.left) / (g.W - g.left - g.right) * (g.t1 - g.t0);
     if (c) {
       const age = c.birth != null ? t - c.birth : null, ep = epochsAt(t).map(e => e.name);
-      tip.innerHTML = `<b>${esc(c.icon || "")} ${esc(c.id)}</b><br>T${fmtT(Math.round(t * 10) / 10)}${age != null ? ` · <b>${Math.floor(age)} Jahre</b>` : ""}${c.death != null && t > c.death ? " · tot" : ""}${ep.length ? `<br><span class="muted">${ep.map(esc).join(", ")}</span>` : ""}`;
+      tip.innerHTML = `<b>${esc(c.icon || "")} ${esc(c.id)}</b><br>${tlBoth(t)}${age != null ? ` · <b>${Math.floor(age)} Jahre</b>` : ""}${c.death != null && t > c.death ? " · tot" : ""}${ep.length ? `<br><span class="muted">${ep.map(esc).join(", ")}</span>` : ""}`;
       tip.dataset.for = ""; tip.style.display = "block";
       tip.style.left = Math.min(ev.clientX + 14, innerWidth - tip.offsetWidth - 8) + "px"; tip.style.top = Math.min(ev.clientY + 14, innerHeight - tip.offsetHeight - 8) + "px";
       return;
     }
   }
   const t = ev.target.closest("[data-ev]");
+  const hv = t && t.closest(".tl-wrap") && t.tagName === "g" ? t.dataset.ev : null;
+  if (hv !== (ui.depHover || null)) { ui.depHover = hv; redrawTimeline(); }
   if (!t || !t.closest(".tl-wrap,.lnk")) { tip.style.display = "none"; return; }
   if (tip.dataset.for !== t.dataset.ev) { tip.innerHTML = evTip(t.dataset.ev); tip.dataset.for = t.dataset.ev; }
   tip.style.display = "block";
@@ -1880,7 +2319,7 @@ async function checkSelf() {
   try { const r = await fetch("/api/ping", { cache: "no-store" }); ui.canEdit = r.ok && (await r.json()).edit === true; } catch { ui.canEdit = false; }
   if (ui.canEdit) $("#undo").style.display = "";
   applyHash();
-  histInit();
+  histInit(); colsInit();
   addEventListener("hashchange", applyHash);
   try { for (const k of ["mosaik.scriptFile", "mosaik.notesFile"]) localStorage.removeItem(k); } catch {}   // Reste alter Versionen
   let lsKeys = []; try { lsKeys = Object.keys(localStorage).filter(k => k.startsWith("mosaik.")); } catch {}

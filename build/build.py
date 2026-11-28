@@ -27,7 +27,8 @@ Konventionen im .txt (kein zusaetzliches Markup noetig):
     unberuehrt bleiben.
   - Zeile, die mit %% beginnt = Notiz (%% TODO: ... = offene Aufgabe), und
     %%...%% mitten im Satz = kurze Notiz: werden beim Build entfernt; offene
-    TODOs erzeugen eine Warnung.
+    TODOs erzeugen einen Hinweis.
+  - {@Ort} = Ortsmarke (Referenz auf notes/locations.md), wird entfernt.
   - {Setup Name} / {Payoff Name} = Setup und Payoff fuer die Pruefung im
     Dashboard, werden beim Build entfernt.
   - {Name = Zeit | Figur} irgendwo im Text = Zeitmarke fuer die Timeline des
@@ -463,13 +464,14 @@ def main() -> int:
     raw = src.read_text(encoding="utf-8")
     todos = re.findall(r"(?mi)^[ \t]*%%\s?TODO\b.*$|%%\s*TODO\b[^%\n]*%%", raw)
     if todos:
-        print(f"build: Warnung: {len(todos)} offene TODOs in {src}", file=sys.stderr)
+        print(f"build: Hinweis: {len(todos)} offene TODOs in {src} (werden nicht gedruckt)", file=sys.stderr)
     raw = re.sub(r"(?m)^[ \t]*%%.*(\n|$)", "", raw)          # Notizzeilen entfernen
     raw = re.sub(r"[ \t]?%%[^%\n]+%%", "", raw)               # Notizen im Satz entfernen
     raw = TAG_LINE_RE.sub("", raw)   # Navigations-Tags entfernen
     raw = strip_inline_tags(raw, figure_aliases(here.parent))   # wort[Figur]-Tags entfernen
     raw = re.sub(r"[ \t]?\{[^{}\n]*=[^{}\n]*\}", "", raw)    # Zeitmarken entfernen
     raw = re.sub(r"[ \t]?\{(?:Setup|Payoff)\s+[^{}\n]+\}", "", raw)   # Setup/Payoff entfernen
+    raw = re.sub(r"[ \t]?\{@[^{}\n]+\}", "", raw)   # Ortsmarken entfernen
 
     lines = raw.split("\n")
     head, body_start = parse_head(lines)
