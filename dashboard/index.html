@@ -1853,6 +1853,7 @@ function startEdit(ln) {
   const f = fileByRel(ln.dataset.file); if (!f || f.text == null) return;
   const line = +ln.dataset.line, old = f.text.split("\n")[line - 1];
   ui.editing = true;
+  ui.sel = { file: ln.dataset.file, line };   // der bearbeitete Absatz bleibt danach gewählt (Pfeiltasten gehen von hier weiter)
   const tx = ln.querySelector(".tx");
   const ta = document.createElement("textarea"); ta.value = old; tx.replaceWith(ta);
   const fit = () => { ta.style.height = "auto"; ta.style.height = ta.scrollHeight + "px"; };
