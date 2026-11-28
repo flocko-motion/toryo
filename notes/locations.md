@@ -64,7 +64,7 @@ Norwegen. Schwerwasseranlage, 1943 von der Operation Gunnerside sabotiert. (prop
 
 Blanchardstown, Dublin, Ausfahrt 6 der M50, wo sie die N3 kreuzt. Der Royal Canal läuft zusammen mit der Bahnlinie mitten durch den Kreisel (in der Satellitenansicht gut zu sehen). (Florian, 27.11.2026) Ausgangspunkt für den fiktiven Stichkanal.
 
-## Stichkanal (fiktiv) {Ort: 53.392, -6.450 | Stichkanal}
+## Baldonnel Data Campus (fiktiv) {Ort: 53.308, -6.457 | Baldonnel Data Campus, Rechenzentrum Baldonnel, RZ Baldonnel}
 
 Fiktives Rechenzentrum der Szene „Angriff aufs RZ“ (`lichen.txt`), auf dem freien Feld zwischen Aylmer Road (L6003), Baldonnel Road und dem Militärflugplatz Casement Aerodrome (Baldonnel). Reale Nachbarn gleich nordöstlich: CyrusOne und Google an der Baldonnel Road (Grange Castle); südlich Greenogue Business Park; alles im Ring um den Flugplatz. Hauptstrom aus dem Netz (Umspannwerk auf dem Gelände), Notstrom aus einem Kleinreaktor im Container; Kühlwasser über den Stichkanal vom Griffeen. Entscheidung Flo, 28.11.2026. Koordinaten ungefähr.
 - **Die Hubschrauber starten direkt vom benachbarten Flugplatz (Flo, 28.11.2026):** plausibel, ein guter Angriff. (Claude, aus dem Gedächtnis) Casement Aerodrome ist der Stützpunkt des Irish Air Corps; das irische Kommando sitzt also vor der Tür, britischer Puma und Apache sind dort zu Gast. (proposed) Vom Abheben bis über dem Zaun vergeht kaum eine Minute: kaum Vorwarnzeit für die Abwehr.
