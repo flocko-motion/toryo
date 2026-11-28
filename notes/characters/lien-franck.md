@@ -8,6 +8,7 @@ Figurenblatt, gemeinsam von Florian und Claude bearbeitet; die Herkunft einzelne
 - TL1: Praktikantin in einem Ministerium. (proposed) Möglicherweise *stagiaire* bei der Europäischen Kommission (Blue-Book-Praktikum).
 - (Flo, current idea) Sie hilft aktiv, die analogen Kanäle aufzubauen. Krieg und Nachkrieg, alle packen mit an: erst Résistance, dann Trümmerfrau.
   - Liest die Zeitungen, verfolgt die Entscheidungsfindung.
+  - (Flo, 28.11.2026) Als Praktikantin in der Machtzentrale hört sie eigentlich alles mit: auf dem Flur, beim Kaffeebringen, mit im Raum, beim Recherchieren. Ihre Ebene in der Erzählung ist die der Entscheider (siehe `plot-lichen.md`, Szene Dublin, vier Ebenen).
   - **Sammelt Zeitungsausschnitte.** Das überdauert bis in die 80er-Zeitlinie: Als alte Frau hat sie ein Archiv von Ausschnitten.
   - Anrede: Manche nennen sie beim Vornamen (zeigt ihren niedrigen Rang), andere beim Nachnamen. (proposed: Abteilungsleiter „Lien“, Gleichrangige „Mevrouw Franck“)
 - TL2: alt, eine angesehene Politikerin, mit Titel angesprochen. („Frau Ministerin“ wurde diskutiert; zum belgischen/Brüsseler Setting wurde „Commissioner“ / „Kommissarin“ vorgeschlagen.)
