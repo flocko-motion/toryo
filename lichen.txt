@@ -36,8 +36,6 @@ Lautlos begann der chemische Countdown, welcher in knapp 10 Minuten, so genau ko
 Er hatte in der Vorbereitung die Satellitenbilder des Geländes so lange angestarrt, dass sie sich tief in seine Netzhaut eingebrannt hatten. Vermutlich könnte ein Gehirnspezialist mit einem geeigneten Scanner die Karte des Geländes direkt aus seinem Kopf auf Papier drucken, so tief hatte er die Karte verinnerlicht. 
 %% TODO missing: brücke ..
 
-Umspannwerk explodiert... {Umspannwerk explodiert = Operation_Dublin+5m | Cairns}
-
 %% (Notiz: Irland hat wegen RZs Atomreaktorverbot gelockert?)
 
 {Flucht über den Kanal = Operation_Dublin+25m | Cairns} ... Cairns flieht wie geplant von Gelände... eventuell kleine schiesserei mit einer Drohne... beobachtet etwas chaos, drohnen wirken konfus. Reaktor ist nicht hörbar, Dampf tritt aus Rohren an der Oberseite aus, begehrt gegen den peitschenden Regen auf.... Cairns findet den Kanal {@Stichkanal}, indem er der Wasserversorgung des Reaktors folgt, durchschneidet den Zaun mit einem kleinen Bolzenschneider ...folgt dem Kanal, bemerkt den niedrigen Wasserstand und die Flussrichtung weg vom Reaktor... Er hat das Gelände verlassen. findet 30m spater den Ponton quer im Tor. Ein wasserfall schiesst von beiden Seiten auf die Aylmer Road, ein paar Autos drängen langsam durch die Kaskaden. Cut, den rest der Flucht brauchen wir nicht schildern. 
