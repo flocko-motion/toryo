@@ -1769,6 +1769,7 @@ function renderHelp(main) {
     ${row("⌥← / ⌥→", "zurück / vor im aktiven Tab")}
     ${row("⌥, / ⌥.", "vorheriger / nächster Tab der aktiven Spalte")}
     ${row("⌥T / ⌥W", "neuer Tab / Tab schliessen")}
+    ${row("⌥⌫", "gewählten Absatz bzw. Bereich löschen (mit ↶ zurücknehmbar)")}
     ${row("⌥J / ⌥K", "nächste / vorherige offene Änderung")}
     ${row("⌥F", "volle Breite an / aus")}
     ${row("⌥⏎", "Vollbild (Browser) an / aus; Esc beendet es auch")}
@@ -1976,6 +1977,17 @@ document.addEventListener("fullscreenchange", () => {
   const b = document.getElementById("fs"); if (b) b.textContent = document.fullscreenElement ? "⛶ Vollbild beenden" : "⛶ Vollbild";
   setTimeout(() => { rerenderTimelines(); resizeMaps(); }, 200);
 });
+// Gewählten Bereich löschen (⌥⌫); ein Commit, mit ↶ zurücknehmbar
+async function deleteSelection() {
+  if (!ui.sel) return;
+  const f = fileByRel(ui.sel.file); if (!f || f.text == null) return;
+  const lo = selLo(), hi = selHi(), file = ui.sel.file;
+  // nachfolgende Leerzeile mitnehmen, damit keine doppelten Leerzeilen bleiben
+  const arr = f.text.split("\n"); let hiX = hi; if (arr[hiX] !== undefined && !arr[hiX].trim() && (arr[lo - 2] === undefined || !arr[lo - 2].trim())) hiX++;
+  ui.sel = null;
+  await postEdit({ kind: "text", file, line: lo, old: arr.slice(lo - 1, hiX).join("\n"), new: null });
+  refreshNow();
+}
 // Fokus aus einem Terminal (iframe) in einer anderen Spalte holen, damit Tasten nicht dort landen
 function releaseFrameFocus(p) {
   const a = document.activeElement;
@@ -1994,6 +2006,7 @@ function hotkey(code, p) {
     KeyK: () => document.querySelector(`[data-hnav="${p}:-1"]`)?.click(),
     KeyF: () => { ui.full = ui.full === p ? null : p; nav(); },
     Enter: () => toggleFullscreen(),
+    Backspace: () => deleteSelection(),
   }[code];
   if (act) { act(); return true; }
   return false;
