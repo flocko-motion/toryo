@@ -1815,6 +1815,11 @@ function renderHelp(main) {
     ${row("⌥J / ⌥K", "nächste / vorherige offene Änderung")}
     ${row("⌥R / ⌥F", "Review / Fix für den markierten Bereich an Claude im Terminal schicken. Die Ansicht bleibt; gibt es noch keinen Terminal-Tab, öffnet er sich im Hintergrund in der anderen Spalte.")}
     ${row("⌥⏎", "Vollbild (Browser) an / aus; Esc beendet es auch")}
+    ${row("j / k, J / K", "vi: Absatz runter / hoch, mit Grossbuchstabe Bereich erweitern")}
+    ${row("{ / }", "vi: vorherige / nächste Überschrift")}
+    ${row("g / G", "vi: erster / letzter Absatz")}
+    ${row("i, o", "vi: Absatz bearbeiten, neuen Absatz darunter einfügen")}
+    ${row("dd, u", "vi: Auswahl löschen, letzte Änderung zurücknehmen (mit Rückfrage)")}
     ${row("?", "diese Hilfe")}
   </table>
   <p class="muted">Nicht beim Tippen in einem Feld; im Terminal-Tab gehen alle Tasten ans Terminal.</p>
@@ -2010,6 +2015,21 @@ document.addEventListener("keydown", ev => {
     if (ln) { ev.preventDefault(); ui.sel = { file: ln.dataset.file, line: +ln.dataset.line }; startEdit(ln); return; }
   }
   if (ev.key === "?" && !ev.altKey && !ev.metaKey) { ev.preventDefault(); return setTab("help"); }
+  // vi-Tasten in Textspalten: j/k, J/K erweitern, { } Überschrift, g/G Anfang/Ende, i/Enter bearbeiten, o neuer Absatz, dd löschen, u rückgängig
+  if (!ev.altKey && !ev.metaKey && !ev.ctrlKey && editLines(p).length) {
+    const k = ev.key, ls = editLines(p);
+    const vi = {
+      j: () => moveSel(p, 1, false), k: () => moveSel(p, -1, false),
+      J: () => moveSel(p, 1, true), K: () => moveSel(p, -1, true),
+      "}": () => moveSel(p, 1, false, true), "{": () => moveSel(p, -1, false, true),
+      g: () => selectLine(ls[0], false), G: () => selectLine(ls[ls.length - 1], false),
+      i: () => { const ln = ui.sel && document.querySelector(`[data-pbody="${p}"] .ln[data-edit][data-file="${CSS.escape(ui.sel.file)}"][data-line="${ui.sel.end ?? ui.sel.line}"]`); if (ln) startEdit(ln); },
+      o: () => { const ln = ui.sel && document.querySelector(`[data-pbody="${p}"] .ln[data-edit][data-file="${CSS.escape(ui.sel.file)}"][data-line="${selHi()}"]`); if (ln) startInsert(ln); },
+      d: () => { if (ui.lastD && Date.now() - ui.lastD < 600) { ui.lastD = 0; deleteSelection(); } else ui.lastD = Date.now(); },
+      u: () => undoLast(),
+    }[k];
+    if (vi) { ev.preventDefault(); vi(); return; }
+  }
   if (!ev.altKey || ev.metaKey || ev.ctrlKey) return;
   if (hotkey(code, p)) ev.preventDefault();
 });
@@ -2029,7 +2049,9 @@ async function deleteSelection() {
   const lo = selLo(), hi = selHi(), file = ui.sel.file;
   // nachfolgende Leerzeile mitnehmen, damit keine doppelten Leerzeilen bleiben
   const arr = f.text.split("\n"); let hiX = hi; if (arr[hiX] !== undefined && !arr[hiX].trim() && (arr[lo - 2] === undefined || !arr[lo - 2].trim())) hiX++;
-  ui.sel = null;
+  // danach den Absatz direkt darüber wählen (sonst den, der nachrückt), damit die Pfeiltasten dort weitergehen
+  let up = lo - 1; while (up >= 1 && !arr[up - 1].trim()) up--;
+  ui.sel = up >= 1 ? { file, line: up } : { file, line: lo };
   await postEdit({ kind: "text", file, line: lo, old: arr.slice(lo - 1, hiX).join("\n"), new: null });
   refreshNow();
 }
