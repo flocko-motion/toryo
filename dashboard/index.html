@@ -78,6 +78,7 @@ a, .lnk { color: var(--accent); text-decoration: none; cursor: pointer; }
 a:hover, .lnk:hover { text-decoration: underline; }
 .lnk.ev { border-bottom: 1px dotted var(--accent); }
 .lnk.place { border-bottom: 1px dashed #3fa39b; color: #3fa39b; }
+.termbar { display: flex; align-items: center; gap: 6px; padding: 4px 8px; border-bottom: 1px solid var(--line); font-size: 12px; } .termsel { flex: 1; color: var(--muted); }
 .termframe { width: 100%; border: 0; display: block; background: #000; }
 .mapbox { width: 100%; border-radius: 6px; overflow: hidden; position: relative; z-index: 0; isolation: isolate; }   /* Leaflet-Ebenen einkapseln */
 .rulertip { background: #c9443a; color: #fff; border: none; font: 600 12px -apple-system, sans-serif; }
@@ -1095,6 +1096,7 @@ function render() {
     ui.rendered[i] = key;
   });
   ui.forceRender = false;
+  updateTermBar();
   // Sprung zwischen offenen Änderungen (Hunks) je Spalte
   [0, 1].forEach(i => {
     const pane = panesEl.querySelector(`[data-pane="${i}"]`), body = pane.querySelector(".pbody"), n = body.querySelectorAll(".hbar").length;
@@ -1671,7 +1673,26 @@ function openMapAt(name, pane) {
   ui.mapFocus = { name, pane };
   if (ui.panes[pane] === "map" && !ui.newTabNext) { ui.active = pane; rerender(); } else openView("map", pane);
 }
-function resizeTerms() { document.querySelectorAll(".termframe").forEach(f => { f.style.height = Math.max(300, f.parentElement.clientHeight - 2) + "px"; }); }
+function resizeTerms() { document.querySelectorAll(".termframe").forEach(f => { f.style.height = Math.max(300, f.parentElement.clientHeight - 2 - (f.parentElement.querySelector(".termbar")?.offsetHeight || 0)) + "px"; }); }
+// Knöpfe im Terminal: feste Aufträge an Claude, immer bezogen auf den markierten Bereich
+function selDesc() { if (!ui.sel) return null; const lo = selLo(), hi = selHi(); return { file: ui.sel.file, lo, hi, txt: `${ui.sel.file} Z. ${lo}${hi > lo ? "–" + hi : ""}` }; }
+function updateTermBar() {
+  const d = selDesc();
+  document.querySelectorAll(".termsel").forEach(e => { e.textContent = d ? `Markiert: ${d.txt}` : "Nichts markiert (Absatz anklicken)"; });
+  document.querySelectorAll("[data-tcmd]").forEach(b => { b.disabled = !d; });
+}
+const TCMD = {
+  review: d => `Review (Lektorat) von ${d.txt}, im Dashboard markiert: Inhalt, Stil, Logik, Figurenstimmen, Fakten. Gib im Chat eine knappe Einschätzung; konkrete Anmerkungen schreibst du zusätzlich als %%-Notizen direkt an die betreffenden Stellen in der Datei. Nichts stagen.`,
+  fix: d => `Fix in ${d.txt}, im Dashboard markiert: kleine sprachliche Fehler (Tippfehler, Grammatik, Zeichensetzung) und kleine faktische Fehler finden und direkt in der Datei korrigieren, Inhalt und Stil sonst unverändert lassen. Nichts stagen, Florian prüft im Dashboard. Im Chat nur kurz auflisten, was du geändert hast.`,
+};
+async function sendTerminal(kind) {
+  const d = selDesc(); if (!d) return toast("Erst einen Absatz oder Bereich markieren.", true);
+  try {
+    const r = await fetch("/api/terminal", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: TCMD[kind](d) }) });
+    const j = await r.json(); if (!r.ok) return toast(j.error, true);
+    toast(`${kind === "review" ? "Review" : "Fix"} an Claude geschickt: ${d.txt}`);
+  } catch (e) { toast("Server nicht erreichbar: " + e, true); }
+}
 function resizeMaps() { resizeTerms(); document.querySelectorAll(".pbody").forEach(b => { if (b._map) { const box = b.querySelector(".mapbox"); if (box) box.style.height = Math.max(300, b.clientHeight - 16) + "px"; b._map.invalidateSize(); } }); }
 
 // ---------------------------------------------------------------- Terminal (ttyd + tmux, nur lokal)
@@ -1679,8 +1700,9 @@ const TTYD_URL = "/term/";   // über serve.py durchgereicht: gleiche Herkunft, 
 function renderTerminal(main) {
   if (!ui.canEdit) { main.innerHTML = `<div class="empty">Das Terminal gibt es nur mit dem lokalen Server (<code>make dashboard</code>).</div>`; return; }
   main.style.padding = "0";
-  main.innerHTML = `<iframe class="termframe" src="${TTYD_URL}" title="Terminal (tmux-Sitzung toryo)"></iframe>`;
-  const fr = main.querySelector("iframe"); fr.style.height = Math.max(300, main.clientHeight - 2) + "px";
+  main.innerHTML = `<div class="termbar"><span class="termsel"></span><button class="pbtn" data-tcmd="review" title="Lektorat des markierten Bereichs: Inhalt, Stil, Logik, Figuren, Fakten">Review</button><button class="pbtn" data-tcmd="fix" title="Kleine sprachliche und faktische Fehler im markierten Bereich direkt korrigieren (du prüfst im Diff)">Fix</button></div><iframe class="termframe" src="${TTYD_URL}" title="Terminal (tmux-Sitzung toryo)"></iframe>`;
+  const fr = main.querySelector("iframe"); fr.style.height = Math.max(300, main.clientHeight - 2 - main.querySelector(".termbar").offsetHeight) + "px";
+  updateTermBar();
   // Spalten- und Tab-Kürzel auch dann, wenn das Terminal den Fokus hat (Wortsprünge ⌥←/→ bleiben beim Terminal)
   fr.addEventListener("load", () => {
     try {
@@ -1779,6 +1801,7 @@ function renderHelp(main) {
 
   <h3>Mit Claude</h3>
   <ul>
+    <li>Im Terminal-Tab schicken <b>Review</b> und <b>Fix</b> feste Aufträge an Claude, immer für den gerade markierten Bereich: Review = Lektorat (Einschätzung im Chat, Anmerkungen als %%-Notizen an den Stellen), Fix = kleine sprachliche und faktische Fehler direkt korrigieren (du prüfst im Diff).</li>
     <li>Tab <b>💻 Terminal</b>: ein echtes Terminal in einer Spalte (tmux-Sitzung <code>toryo</code>, startet mit <code>make dashboard</code>). Dort z. B. <code>claude</code> starten. Dieselbe Sitzung öffnet <code>make terminal</code> im normalen Terminal; Neuladen der Seite beendet nichts.</li>
     <li>Das Dashboard meldet laufend, was du offen, sichtbar und markiert hast. Sag im Chat einfach „formulier das um“: Claude liest den Kontext, ändert die Datei direkt, und du entscheidest hier mit ✓ oder ✗.</li>
     <li>Es darf nur ein Dashboard gleichzeitig offen sein (ein Kontext).</li>
@@ -1883,6 +1906,7 @@ function startInsert(ln) {
 document.addEventListener("click", async ev => {
   if (ev.target.closest("#undo")) return undoLast();
   if (ev.target.closest("#fs")) return toggleFullscreen();
+  const tc = ev.target.closest("[data-tcmd]"); if (tc) return sendTerminal(tc.dataset.tcmd);
   const hb = ev.target.closest("[data-hunk]");
   if (hb) {
     const [rel, k, action] = hb.dataset.hunk.split("|"); const h = (ui.diffs[rel] || [])[+k]; if (!h) return;
@@ -2013,7 +2037,7 @@ function hotkey(code, p) {
 }
 document.addEventListener("keydown", ev => { if (ev.key === "Escape") document.querySelectorAll(".pbody").forEach(b => b._clearRuler && b._clearRuler()); });
 function paintSelection(scope) {
-  reportContext();
+  reportContext(); setTimeout(updateTermBar, 0);
   document.querySelectorAll(".ln.sel").forEach(e => { e.classList.remove("sel"); e.draggable = false; e.querySelector(".acts")?.remove(); });
   if (!ui.sel || !scope) return;
   const lo = selLo(), hi = selHi(), n = hi - lo + 1;

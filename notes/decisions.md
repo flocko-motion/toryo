@@ -116,3 +116,5 @@ Format: `{Entscheidung name | TT.MM.JJJJ | Thema, Thema}` am Anfang eines Bullet
 - {Entscheidung platzhalter-kapitel | 28.11.2026 | Prüfung} Ein Kapitel, das nur Notizen enthält (%%-Zeilen), ist ein Platzhalter und löst keine Warnung wegen fehlendem Ort oder fehlender Zeit aus.
 - {Entscheidung todos-tab | 28.11.2026 | Dashboard | ersetzt: notizen-prozent} TODOs sind Merkzettel, keine Prüfbefunde: Sie zählen nicht zur Prüfung, sondern stehen in einem eigenen Tab „❗ TODOs“.
 - {Entscheidung absaetze-ziehen | 28.11.2026 | Dashboard} Markierte Absätze (einer oder mehrere) lassen sich per Drag an eine andere Stelle verschieben, um die Reihenfolge zu ändern.
+- {Entscheidung cairns-loyalitaet | 28.11.2026 | Cairns, Figur} Cairns' Loyalität läuft entlang der Hierarchie, Kameraden zuerst: Dass er beim Puma-Absturz den unbekannten vierten Mann nicht mitdenkt, ist gewollt.
+- {Entscheidung review-fix | 28.11.2026 | Dashboard, Zusammenarbeit} Im Terminal-Tab gibt es Knöpfe mit festen Aufträgen an Claude, immer für den markierten Bereich: Review (Lektorat zu Inhalt, Stil und mehr) und Fix (kleine sprachliche und faktische Fehler direkt ändern, Florian kann ablehnen).

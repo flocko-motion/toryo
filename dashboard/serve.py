@@ -33,6 +33,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 LOCK = threading.Lock()
 TTYD_PORT = int(os.environ.get("TTYD_PORT", "7681"))   # zum Testen umstellbar
+TMUX_SESSION = os.environ.get("TMUX_SESSION", "toryo")
 
 
 def editable(rel, kind):
@@ -415,6 +416,23 @@ class Handler(SimpleHTTPRequestHandler):
         return json.loads(self.rfile.read(int(self.headers.get("Content-Length", 0))) or b"{}")
 
     def do_POST(self):
+        # Schutz gegen fremde Seiten im selben Browser: POST nur von der eigenen Herkunft
+        origin = self.headers.get("Origin")
+        if origin and origin != f"http://{self.headers.get('Host', '')}":
+            return self.send_json(403, {"error": "fremde Herkunft"})
+        if self.path == "/api/terminal":
+            # Text in die tmux-Sitzung des Terminals tippen und abschicken (Knöpfe Review/Fix)
+            try:
+                text = self.read_json()["text"]
+                assert isinstance(text, str) and text.strip() and "\n" not in text and len(text) < 4000
+            except Exception as e:
+                return self.send_json(400, {"error": f"Anfrage unlesbar: {e}"})
+            try:
+                subprocess.run(["tmux", "send-keys", "-t", TMUX_SESSION, "-l", "--", text], check=True, capture_output=True)
+                subprocess.run(["tmux", "send-keys", "-t", TMUX_SESSION, "Enter"], check=True, capture_output=True)
+            except subprocess.CalledProcessError as e:
+                return self.send_json(409, {"error": "tmux-Sitzung nicht erreichbar: " + e.stderr.decode(errors="replace")[:200]})
+            return self.send_json(200, {"ok": True})
         if self.path == "/api/takeover":
             try:
                 LOCKHOLDER.update(id=self.read_json()["inst"], seen=time.time())
