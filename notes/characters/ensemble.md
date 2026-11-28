@@ -40,6 +40,7 @@ zerbricht.)
 - Der Sachbearbeiter ist männlich, damit TL2 so ausbalanciert ist wie TL1.
 - Lien Franck ist der einzige Mensch in beiden Zeitlinien, das Scharnier der Struktur.
 - (proposed) Cairns trägt, Schwendener liest: dieselbe Arbeitsteilung wie Menschen (Hände) und Lichen im Finale.
+- (Flo, 28.11.2026) Nicht jeder Name ein Flechtenkundler oder Evolutionsbiologe; das wäre übertrieben. Sprechende Namen sparsam, Nebenfiguren (z. B. das Team im Puma) mit schlichten Namen.
 - Sprechende Namen wie in Tōryō (Merian, Gadamer, Prigogine). Die Besetzung deckt Europa ab: Belgien (EU), Grossbritannien (ausserhalb der EU; Cairns als Nordire), Schweiz (neutral).
 - (Flo) Neue Sektion, neue Besetzung; die alte Besetzung wird Kulisse. Hogarth (Verbindungsmann in Brüssel) und Gadamer (Übersetzer) kehren in kleinen Rollen zurück.
 
