@@ -48,4 +48,4 @@ Jetzt verstand er. Das Kühlwasser des Reaktors. Die Kühlwasserzufuhr des Reakt
 Er war kein Atomphysiker, doch er verstand genug, um sich hochmotiviert auf den Weg zu machen, mehr Distanz zwischen sich und die Anlage zu bringen. Er musste weg hier. Am besten schnell. 
 %% (Notiz: Irland hat wegen RZs Atomreaktorverbot gelockert?)
 
-(Rubymar 2024, drei Sekabel durchtrennt mit Anker)
+%% (Rubymar 2024, drei Sekabel durchtrennt mit Anker)
