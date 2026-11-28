@@ -80,3 +80,11 @@ Bucht vor Dublin. Laut Infrastrukturkarte fächern hier zahlreiche Seekabel nach
 ## Lambay Island {Ort: 53.490, -6.015 | Lambay}
 
 Insel vor der Nordküste des County Dublin, gegenüber Portrane. In der Nähe landen Seekabel nach Grossbritannien: Havhingsten in Loughshinny, Rockabill (euNetworks, seit 2019) in Portrane nach Southport, weitere bei Portmarnock/Malahide geplant (recherchiert 28.11.2026, gov.ie, Afloat, Data Center Dynamics). Weiter draussen beginnt der Schlammgürtel der westlichen Irischen See (Western Irish Sea Mud Belt), Kernbohrungen dort in etwa 30 bis 41 m Wassertiefe; Fanggründe des Kaisergranats (Dublin Bay prawns). (proposed) Ort des Ankerzugs der Rani Purnama: einige Seemeilen östlich von Lambay, quer über die Kabel aus Portrane und Loughshinny.
+
+## Casement Aerodrome {Ort: 53.302, -6.451 | Casement Aerodrome, Baldonnel, Baldonnel Aerodrome, EIME}
+
+Militärflugplatz südwestlich von Dublin, umgangssprachlich Baldonnel (ICAO: EIME), benannt nach Roger Casement. Hauptquartier des Irish Air Corps; dort auch die Garda Air Support Unit (Polizeihubschrauber). Zwei Asphaltbahnen: 10/28 (1.829 m) und 04/22 (1.463 m) (recherchiert 28.11.2026, Wikipedia, Dáil-Antwort, migflug). Hangars und Gebäude sind auf OpenStreetMap und Satellitenbildern zu sehen; einen öffentlichen Lageplan mit benannten Bereichen nicht gefunden. In Lichen: Startpunkt von Puma und Apache, etwa einen Kilometer vom fiktiven Baldonnel Data Campus; eigene Sicherheitszone mit Drohnenabwehr, Feuerschutz für den zurückkehrenden Apache (`plot-lichen.md`).
+
+## Zelthalle des Apache (fiktiv) {Ort: 53.297, -6.443 | Zelthalle, Apache-Hangar}
+
+Fiktiv, auf Casement Aerodrome. Der britische Apache ist Gast beim Irish Air Corps und steht in einer schnell aufgestellten Zelthalle (Stahlbögen mit Plane) auf der Seite des Flugplatzes, die vom Baldonnel Data Campus abgewandt ist, das Tor weg vom Zaun: Dort wird er entkernt, wo die Sensoren des Rechenzentrums nicht hinsehen. Improvisiert wie alles in der frühen Kriegsphase: daneben Kisten mit herausgerissenen Bildschirmen. Startpunkt des Angriffs (Flo, 28.11.2026). Lage auf dem Gelände frei gewählt, Koordinaten ungefähr.
