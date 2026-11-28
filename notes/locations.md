@@ -42,7 +42,7 @@ Sperrzone mit radiotrophen Pilzen; Vorbild für die radiotrophe Tiefenform des L
 
 ## Grange Castle Business Park {Ort: 53.318, -6.432 | Grange Castle, Clondalkin}
 
-Gewerbepark in Clondalkin am Westrand von Dublin, Cluster grosser Rechenzentren (Google, Microsoft u. a.). Der Grand Canal verläuft an der Nordseite; entlang des Kanals führt eine Trasse mit Telekom- und Stromleitungen in den Park. (proposed) Möglicher erster Schauplatz des europäischen Kriegs: Umspannwerk, Kühlwasser aus dem Kanal, Eindringen durch die Leitungstrasse. Siehe `world.md`, Kriegsbeginn.
+Gewerbepark in Clondalkin am Westrand von Dublin, Cluster grosser Rechenzentren (Google, Microsoft u. a.). Der Grand Canal verläuft an der Nordseite; entlang des Kanals führt eine Trasse mit Telekom- und Stromleitungen in den Park. ~~(proposed) Möglicher erster Schauplatz des europäischen Kriegs~~ (28.11.2026: Schauplatz ist der fiktive Baldonnel Data Campus gleich südwestlich davon, siehe unten; Grange Castle ist sein realer Nachbar). Siehe `world.md`, Kriegsbeginn.
 
 ## Killala {Ort: 54.213, -9.217}
 
