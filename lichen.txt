@@ -13,6 +13,8 @@ Bei langsamerer Fahrt ist so ein Schleppanker dagegen eher ein Pflug, als eine w
 Er zog an einem Hebel, um dem Maschinenraum zu signalisieren, auf langsame Fahrt zu gehen und drehte sich dann zu seinem Bootsmann. Er nickte ihm zu, ohne ihn aus dem Blick zu lassen, was dieser mit einem angedeuteten Salut quittierte. 
 Kapitän Treub blickte wieder geradeaus, lies sich leicht nach hinten in seinen gepolsterten Kunstlederhocker sacken und widmete sich wieder seinem Tee. Der Bootsmann verlies die Brücke, zog sich beim gehen noch die steife Neon Orangene Wetterjacke mit dem hochgeschnittenen Kragen an, welche an einem Haken neben der Tür hing. Er prüfte kurz den Karabiner an seinerm Sicherheitsgurt und trat hinaus in den peitschenden Regen, welcher fast waagrecht flog. 
 Wenige Minuten später löste sich der Anker der "Rani Purnama" und raste an einer langen schwarzen Kette in die Tiefe. Das Meer war nur dreissig, vierzig Meter tief hier, einige Seemeilen östlich von Lambay Island, der Boden schlammig und weich. 
+%% (Rubymar 2024, drei Sekabel durchtrennt mit Anker)
+
 
 
 # Baldonnel Data Campus {@Rechenzentrum Baldonnel} {Anflug Puma = Operation_Dublin | Cairns}
@@ -47,5 +49,3 @@ Cairn sah ein verbogenes Schleusentor am einen Ende der kollabierten Überführu
 Jetzt verstand er. Das Kühlwasser des Reaktors. Die Kühlwasserzufuhr des Reaktors, dessen Notstromaggregat er soeben mit TNT eingewickelt hatte, fiel gerade als Wasserfall auf die L6003. Der Reaktor hatte jetzt also weder Kühlwasser noch einen Aggregat und das Umspannwerk ging auch gerade in Funken auf. Wie um seinen Punkt zu unterstreichen ging pünktlich die von ihm platzierte Ladung hoch und sorgte für ein selbst auf die Entfernung noch sichtbares Feuerwerk. 
 Er war kein Atomphysiker, doch er verstand genug, um sich hochmotiviert auf den Weg zu machen, mehr Distanz zwischen sich und die Anlage zu bringen. Er musste weg hier. Am besten schnell. 
 %% (Notiz: Irland hat wegen RZs Atomreaktorverbot gelockert?)
-
-%% (Rubymar 2024, drei Sekabel durchtrennt mit Anker)
