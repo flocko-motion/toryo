@@ -66,7 +66,12 @@ Blanchardstown, Dublin, Ausfahrt 6 der M50, wo sie die N3 kreuzt. Der Royal Cana
 
 ## Stichkanal (fiktiv) {Ort: 53.392, -6.450 | Stichkanal}
 
-Gibt es nicht, Florian legt ihn selbst (27.11.2026): Abzweigung vom Royal Canal westlich des M50-Aquädukts Richtung Clonsilla und weiter. Zwischen Blanchardstown und Clonsilla liegt der Kanal in einem tiefen Einschnitt, eine Abzweigung wäre dort schwer zu bauen; weiter draussen im Flachland ist sie plausibler. Koordinaten Platzhalter westlich von Clonsilla, Lage offen. (proposed) Führt Kühlwasser zu einem Rechenzentrum; die Einheit macht ihn dicht (`world.md`, Kriegsbeginn).
+Fiktives Rechenzentrum der Szene „Angriff aufs RZ“ (`lichen.txt`), auf dem freien Feld zwischen Aylmer Road (L6003), Baldonnel Road und dem Militärflugplatz Casement Aerodrome (Baldonnel). Reale Nachbarn gleich nordöstlich: CyrusOne und Google an der Baldonnel Road (Grange Castle); südlich Greenogue Business Park; alles im Ring um den Flugplatz. Hauptstrom aus dem Netz (Umspannwerk auf dem Gelände), Notstrom aus einem Kleinreaktor im Container; Kühlwasser über den Stichkanal vom Griffeen. Entscheidung Flo, 28.11.2026. Koordinaten ungefähr.
+- **Die Hubschrauber starten direkt vom benachbarten Flugplatz (Flo, 28.11.2026):** plausibel, ein guter Angriff. (Claude, aus dem Gedächtnis) Casement Aerodrome ist der Stützpunkt des Irish Air Corps; das irische Kommando sitzt also vor der Tür, britischer Puma und Apache sind dort zu Gast. (proposed) Vom Abheben bis über dem Zaun vergeht kaum eine Minute: kaum Vorwarnzeit für die Abwehr.
+
+## Stichkanal (fiktiv) {Ort: 53.312, -6.464 | Stichkanal}
+
+Gibt es nicht, Florian legt ihn selbst. **Stand 28.11.2026 (Flo):** zweigt vom Griffeen ab, der laut Karte tatsächlich zu den realen Rechenzentren fliesst, kommt von Nordwesten, quert die **Aylmer Road (L6003)** auf einem fiktiven Aquädukt und führt ins freie Feld zum Baldonnel Data Campus. Dort stürzt bei der Sprengung das Wasser auf die Aylmer Road (`lichen.txt`). (Claude, aus dem Gedächtnis) Der Griffeen ist ein kleiner Fluss, kein Kanal; er fliesst nach Norden durch Grange Castle und Lucan zur Liffey. Für die Wassermenge eines Reaktors hätte der Betreiber ihn aufgestaut; das kann im Text unerwähnt bleiben. Koordinaten ungefähr. (Verlauf: Royal Canal bei Clonsilla, Barnhill Road, Confey Road, Grand Canal mit Peamount Road; alle verworfen.)
 
 ## Dublin Bay {Ort: 53.340, -6.080 | Dublin Bay, Bucht von Dublin}
 
