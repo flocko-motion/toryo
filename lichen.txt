@@ -44,7 +44,8 @@ Das Gelände wurde nun leicht abschüssig und er wusste, dass er sich der Strass
 Ein Wasserfall? Was zum Teufel macht hier ein Wasserfall? Er kam näher und sah schließlich, dass die Kanalüberführung einfach fehlte. Wassermassen stürzten ungebremst auf die tieferliegende Strasse, welche bereits so stark geflutet war, dass an ein Durchfahren nicht mehr zu denken war.
 Am Rande des gefluteten Strassenabschnitts stand ein LKW welcher mit seinem Fernlicht die Szene ausleuchtete. Mehre PKW standen hinter ihm eingereiht und hupten. 
 Cairn sah ein verbogenes Schleusentor am einen Ende der kollabierten Überführung und verbogene Reste einer Klappschute, das ist ein Arbeitsbote mit Bodenklappe, unten am Strassenrand. Er verstand, dass die Kanalüberführung wohl gesprengt wurde.  Er tippte auf einen Sprengsatz von einigen hundert Kilo, gut platziert sollte das reichen, selbst bei so einer massiv wirkenden Betonbrücke.
-
+Jetzt verstand er. Das Kühlwasser des Reaktors. Die Kühlwasserzufuhr des Reaktors, dessen Notstromaggregat er soeben mit TNT eingewickelt hatte, fiel gerade als Wasserfall auf die L6003. Der Reaktor hatte jetzt also weder Kühlwasser noch einen Aggregat und das Umspannwerk ging auch gerade in Funken auf. Wie um seinen Punkt zu unterstreichen ging pünktlich die von ihm platzierte Ladung hoch und sorgte für ein selbst auf die Entfernung noch sichtbares Feuerwerk. 
+Er war kein Atomphysiker, doch er verstand genug, um sich hochmotiviert auf den Weg zu machen, mehr Distanz zwischen sich und die Anlage zu bringen. Er musste weg hier. Am besten schnell. 
 %% (Notiz: Irland hat wegen RZs Atomreaktorverbot gelockert?)
 
 {Flucht über den Kanal = Operation_Dublin+25m | Cairns} ... Cairns flieht wie geplant von Gelände... eventuell kleine schiesserei mit einer Drohne... 
