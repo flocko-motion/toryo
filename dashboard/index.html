@@ -179,7 +179,7 @@ li.decnew { background: color-mix(in srgb, #3f9b4f 10%, transparent); box-shadow
 </head>
 <body>
 <header>
-  <div class="bar"><h1>Mosaik · Tōryō + Lichen</h1><button id="undo" class="pbtn" style="display:none" title="Letzte Änderung aus dem Dashboard zurücknehmen">↶ Rückgängig</button><span class="status" id="status"></span></div>
+  <div class="bar"><h1>Mosaik · Tōryō + Lichen</h1><button id="undo" class="pbtn" style="display:none" title="Letzte Änderung aus dem Dashboard zurücknehmen">↶ Rückgängig</button><button id="fs" class="pbtn" title="Vollbild (⌥⏎)">⛶ Vollbild</button><span class="status" id="status"></span></div>
   <nav id="tabs"></nav>
 </header>
 <main id="main"><div class="empty">Lade Dateien …</div></main>
@@ -1769,6 +1769,7 @@ function renderHelp(main) {
     ${row("⌥T / ⌥W", "neuer Tab / Tab schliessen")}
     ${row("⌥J / ⌥K", "nächste / vorherige offene Änderung")}
     ${row("⌥F", "volle Breite an / aus")}
+    ${row("⌥⏎", "Vollbild (Browser) an / aus; Esc beendet es auch")}
     ${row("?", "diese Hilfe")}
   </table>
   <p class="muted">Nicht beim Tippen in einem Feld; im Terminal-Tab gehen alle Tasten ans Terminal.</p>
@@ -1878,6 +1879,7 @@ function startInsert(ln) {
 }
 document.addEventListener("click", async ev => {
   if (ev.target.closest("#undo")) return undoLast();
+  if (ev.target.closest("#fs")) return toggleFullscreen();
   const hb = ev.target.closest("[data-hunk]");
   if (hb) {
     const [rel, k, action] = hb.dataset.hunk.split("|"); const h = (ui.diffs[rel] || [])[+k]; if (!h) return;
@@ -1963,6 +1965,15 @@ document.addEventListener("keydown", ev => {
   if (!ev.altKey || ev.metaKey || ev.ctrlKey) return;
   if (hotkey(code, p)) ev.preventDefault();
 });
+// Echtes Vollbild (Browser-Vollbild der ganzen Seite); Esc beendet es ebenfalls
+function toggleFullscreen() {
+  if (document.fullscreenElement) document.exitFullscreen?.();
+  else document.documentElement.requestFullscreen?.().catch(e => toast("Vollbild nicht möglich: " + e.message, true));
+}
+document.addEventListener("fullscreenchange", () => {
+  const b = document.getElementById("fs"); if (b) b.textContent = document.fullscreenElement ? "⛶ Vollbild beenden" : "⛶ Vollbild";
+  setTimeout(() => { rerenderTimelines(); resizeMaps(); }, 200);
+});
 // Fokus aus einem Terminal (iframe) in einer anderen Spalte holen, damit Tasten nicht dort landen
 function releaseFrameFocus(p) {
   const a = document.activeElement;
@@ -1980,6 +1991,7 @@ function hotkey(code, p) {
     KeyJ: () => document.querySelector(`[data-hnav="${p}:1"]`)?.click(),
     KeyK: () => document.querySelector(`[data-hnav="${p}:-1"]`)?.click(),
     KeyF: () => { ui.full = ui.full === p ? null : p; nav(); },
+    Enter: () => toggleFullscreen(),
   }[code];
   if (act) { act(); return true; }
   return false;
