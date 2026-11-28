@@ -1682,7 +1682,7 @@ function updateTermBar() {
   document.querySelectorAll("[data-tcmd]").forEach(b => { b.disabled = !d; });
 }
 const TCMD = {
-  review: d => `Review (Lektorat) von ${d.txt}, im Dashboard markiert: Inhalt, Stil, Logik, Figurenstimmen, Fakten. Gib im Chat eine knappe Einschätzung; konkrete Anmerkungen schreibst du zusätzlich als %%-Notizen direkt an die betreffenden Stellen in der Datei. Nichts stagen.`,
+  review: d => `Kurzes Feedback zu ${d.txt} (im Dashboard markiert): Inhalt, Stil, was trägt, was hakt. Nur im Chat, ein paar Sätze, nichts in die Datei schreiben.`,
   fix: d => `Fix in ${d.txt}, im Dashboard markiert: kleine sprachliche Fehler (Tippfehler, Grammatik, Zeichensetzung) und kleine faktische Fehler finden und direkt in der Datei korrigieren, Inhalt und Stil sonst unverändert lassen. Nichts stagen, Florian prüft im Dashboard. Im Chat nur kurz auflisten, was du geändert hast.`,
 };
 async function sendTerminal(kind) {
@@ -1700,7 +1700,7 @@ const TTYD_URL = "/term/";   // über serve.py durchgereicht: gleiche Herkunft, 
 function renderTerminal(main) {
   if (!ui.canEdit) { main.innerHTML = `<div class="empty">Das Terminal gibt es nur mit dem lokalen Server (<code>make dashboard</code>).</div>`; return; }
   main.style.padding = "0";
-  main.innerHTML = `<div class="termbar"><span class="termsel"></span><button class="pbtn" data-tcmd="review" title="Lektorat des markierten Bereichs: Inhalt, Stil, Logik, Figuren, Fakten">Review</button><button class="pbtn" data-tcmd="fix" title="Kleine sprachliche und faktische Fehler im markierten Bereich direkt korrigieren (du prüfst im Diff)">Fix</button></div><iframe class="termframe" src="${TTYD_URL}" title="Terminal (tmux-Sitzung toryo)"></iframe>`;
+  main.innerHTML = `<div class="termbar"><span class="termsel"></span><button class="pbtn" data-tcmd="review" title="Kurzes Feedback zum markierten Bereich im Chat (Einstieg ins Gespräch)">Review</button><button class="pbtn" data-tcmd="fix" title="Kleine sprachliche und faktische Fehler im markierten Bereich direkt korrigieren (du prüfst im Diff)">Fix</button></div><iframe class="termframe" src="${TTYD_URL}" title="Terminal (tmux-Sitzung toryo)"></iframe>`;
   const fr = main.querySelector("iframe"); fr.style.height = Math.max(300, main.clientHeight - 2 - main.querySelector(".termbar").offsetHeight) + "px";
   updateTermBar();
   // Spalten- und Tab-Kürzel auch dann, wenn das Terminal den Fokus hat (Wortsprünge ⌥←/→ bleiben beim Terminal)
@@ -1801,7 +1801,7 @@ function renderHelp(main) {
 
   <h3>Mit Claude</h3>
   <ul>
-    <li>Im Terminal-Tab schicken <b>Review</b> und <b>Fix</b> feste Aufträge an Claude, immer für den gerade markierten Bereich: Review = Lektorat (Einschätzung im Chat, Anmerkungen als %%-Notizen an den Stellen), Fix = kleine sprachliche und faktische Fehler direkt korrigieren (du prüfst im Diff).</li>
+    <li>Im Terminal-Tab schicken <b>Review</b> und <b>Fix</b> feste Aufträge an Claude, immer für den gerade markierten Bereich: Review = kurzes Feedback im Chat, als Einstieg ins Gespräch, Fix = kleine sprachliche und faktische Fehler direkt korrigieren (du prüfst im Diff).</li>
     <li>Tab <b>💻 Terminal</b>: ein echtes Terminal in einer Spalte (tmux-Sitzung <code>toryo</code>, startet mit <code>make dashboard</code>). Dort z. B. <code>claude</code> starten. Dieselbe Sitzung öffnet <code>make terminal</code> im normalen Terminal; Neuladen der Seite beendet nichts.</li>
     <li>Das Dashboard meldet laufend, was du offen, sichtbar und markiert hast. Sag im Chat einfach „formulier das um“: Claude liest den Kontext, ändert die Datei direkt, und du entscheidest hier mit ✓ oder ✗.</li>
     <li>Es darf nur ein Dashboard gleichzeitig offen sein (ein Kontext).</li>
