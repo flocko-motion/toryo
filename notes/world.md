@@ -14,6 +14,8 @@ Claudes Notizbuch zur gemeinsamen Welt des Mosaiks (Tōryō, Lichen): Geschichte
 
 Weltereignisse und Epochen für die Timeline (Spur „Welt“). Die Reihenfolge folgt der Bibel; **die Dauern und Abstände sind Claudes Platzhalter (open)**, damit die Timeline etwas zeigt. Verankert ist nur Tōryō (~T+8, `plot-toryo.md`) und TL2 (~T+65, `plot-lichen.md`).
 
+- {T0 = 2029} Bezugsjahr (Florian, 28.11.2026): T+0 = 2029. Die Timeline zeigt damit echte Jahreszahlen.
+
 - {SI-Entstehung = ~Krieg.anfang-0.5 | Welt} (open) Die SI entsteht. Sie muss am Ende von Tōryō noch nicht existieren (Flo, 27.11.2026). Da der Krieg ein bis zwei Jahre nach Tōryō beginnt, entsteht sie in diesem Fenster; ein halbes Jahr vor Kriegsbeginn ist Platzhalter.
 - {Epoche Zuspitzung = Toryo..Krieg.anfang | grau} (open) Zwischen Tōryō und dem Krieg vergeht Zeit, die Lage spitzt sich erst zu; der Krieg beginnt nicht am Tag nach Tōryō (Flo, 27.11.2026).
 - {Epoche Krieg = ~Toryo+1.5..~Toryo+4.5 | rot} Der Krieg gegen die SI (§2). Beginnt ein bis zwei Jahre nach Tōryō (Flo, 27.11.2026); +1,5 als Mitte. Dauer von drei Jahren ist Platzhalter (open). Lichen beginnt im Krieg; der Sturm auf das Rechenzentrum ist eines der ersten Kapitel (Flo).
