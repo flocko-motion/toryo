@@ -27,7 +27,7 @@ Cairn blickte fassungslos auf den grossen Container vor ihm, darauf ein grosses 
 
 ... brücke ..
 
-Umspannwerk explodiert... {Umspannwerk explodiert = Operation_Dublin+0.00001 | Cairns}
+Umspannwerk explodiert... {Umspannwerk explodiert = Operation_Dublin+5m | Cairns}
 
 
 ... Cairns flieht wie geplant von Gelände... eventuell kleine schiesserei mit einer Drohne... beobachtet etwas chaos, drohnen wirken konfus. Reaktor ist nicht hörbar, Dampf tritt aus Rohren an der Oberseite aus, begehrt gegen den peitschenden Regen auf.... Cairns findet den Kanal {@Stichkanal}, indem er der Wasserversorgung des Reaktors folgt, durchschneidet den Zaun mit einem kleinen Bolzenschneider ...folgt dem Kanal, bemerkt den niedrigen Wasserstand und die Flussrichtung weg vom Reaktor... Er hat das Gelände verlassen. findet 30m spater den Ponton quer im Tor. Ein wasserfall schiesst von beiden Seiten auf die Aylmer Road, ein paar Autos drängen langsam durch die Kaskaden. Cut, den rest der Flucht brauchen wir nicht schildern. 
