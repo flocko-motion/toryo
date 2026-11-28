@@ -1685,13 +1685,33 @@ const TCMD = {
   review: d => `Kurzes Feedback zu ${d.txt} (im Dashboard markiert): Inhalt, Stil, was trägt, was hakt. Nur im Chat, ein paar Sätze, nichts in die Datei schreiben.`,
   fix: d => `Fix in ${d.txt}, im Dashboard markiert: kleine sprachliche Fehler (Tippfehler, Grammatik, Zeichensetzung) und kleine faktische Fehler finden und direkt in der Datei korrigieren, Inhalt und Stil sonst unverändert lassen. Nichts stagen, Florian prüft im Dashboard. Im Chat nur kurz auflisten, was du geändert hast.`,
 };
-async function sendTerminal(kind) {
+async function sendTerminal(kind, tries = 1) {
   const d = selDesc(); if (!d) return toast("Erst einen Absatz oder Bereich markieren.", true);
-  try {
-    const r = await fetch("/api/terminal", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: TCMD[kind](d) }) });
-    const j = await r.json(); if (!r.ok) return toast(j.error, true);
-    toast(`${kind === "review" ? "Review" : "Fix"} an Claude geschickt: ${d.txt}`);
-  } catch (e) { toast("Server nicht erreichbar: " + e, true); }
+  for (let k = 0; k < tries; k++) {
+    try {
+      const r = await fetch("/api/terminal", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: TCMD[kind](d) }) });
+      const j = await r.json();
+      if (r.ok) return toast(`${kind === "review" ? "Review" : "Fix"} an Claude geschickt: ${d.txt}`);
+      if (k === tries - 1) return toast(j.error, true);
+    } catch (e) { if (k === tries - 1) return toast("Server nicht erreichbar: " + e, true); }
+    await new Promise(r => setTimeout(r, 700));   // Sitzung startet gerade (Terminal-Tab frisch geöffnet)
+  }
+}
+// ⌥R / ⌥F: Auftrag ans Terminal, ohne die Ansicht zu wechseln. Gibt es noch keinen Terminal-Tab,
+// wird er in der anderen Spalte im Hintergrund geöffnet; aktiv bleibt der Text.
+async function runTermCmd(kind) {
+  if (!selDesc()) return toast("Erst einen Absatz oder Bereich markieren.", true);
+  let tries = 1;
+  if (!findTab("term")) {
+    const keep = ui.active, other = 1 - keep;
+    syncCols(); const c = ui.cols[other];
+    c.tabs.splice(c.act + 1, 0, { v: "term", hist: { list: [{ v: "term", y: 0 }], i: 0 } });
+    if (ui.panes[other] !== "term") { saveScroll(other); c.act++; loadTab(other); ui.restore[other] = null; }
+    ui.active = keep; if (ui.full != null) ui.full = null; nav();
+    setTimeout(() => releaseFrameFocus(keep), 1500);   // das frisch geladene Terminal soll den Fokus nicht behalten
+    tries = 10;
+  }
+  sendTerminal(kind, tries);
 }
 function resizeMaps() { resizeTerms(); document.querySelectorAll(".pbody").forEach(b => { if (b._map) { const box = b.querySelector(".mapbox"); if (box) box.style.height = Math.max(300, b.clientHeight - 16) + "px"; b._map.invalidateSize(); } }); }
 
@@ -1793,7 +1813,7 @@ function renderHelp(main) {
     ${row("⌥T / ⌥W", "neuer Tab / Tab schliessen")}
     ${row("⌥⌫", "gewählten Absatz bzw. Bereich löschen (mit ↶ zurücknehmbar)")}
     ${row("⌥J / ⌥K", "nächste / vorherige offene Änderung")}
-    ${row("⌥F", "volle Breite an / aus")}
+    ${row("⌥R / ⌥F", "Review / Fix für den markierten Bereich an Claude im Terminal schicken. Die Ansicht bleibt; gibt es noch keinen Terminal-Tab, öffnet er sich im Hintergrund in der anderen Spalte.")}
     ${row("⌥⏎", "Vollbild (Browser) an / aus; Esc beendet es auch")}
     ${row("?", "diese Hilfe")}
   </table>
@@ -2029,7 +2049,8 @@ function hotkey(code, p) {
     KeyW: () => closeTab(p, ui.cols[p].act),
     KeyJ: () => document.querySelector(`[data-hnav="${p}:1"]`)?.click(),
     KeyK: () => document.querySelector(`[data-hnav="${p}:-1"]`)?.click(),
-    KeyF: () => { ui.full = ui.full === p ? null : p; nav(); },
+    KeyR: () => runTermCmd("review"),
+    KeyF: () => runTermCmd("fix"),
     Enter: () => toggleFullscreen(),
     Backspace: () => deleteSelection(),
   }[code];
