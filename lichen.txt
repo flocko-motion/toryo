@@ -30,7 +30,6 @@ Er spürte, wie ihn sein Landungsseil in fast reibungslos seinem Ziel entgegenf�
 In einer tiefen Pfütze neben einem grossen Container kam er zum erliegen. 
 Er verdrängte den kurz aufflammenden Gedanken daran, was wohl mit dem Puma geschehen war. Mit Atkins, Barker, den beiden Piloten. Konzentration. Er musste den Notstromaggregat stilllegen.
 Als Cain auf den Container vor sich blickte, fror ihm für einen moment der (was) ein. "EURATOM SMR-7" prangte in grossen blauen Lettern auf dem Schiffscontainer. "SMR" das stand für "Small Modular Reactor". 
-%% (Notiz: Irland hat wegen RZs Atomreaktorverbot gelockert?)
 "Die Notstromversorgung gehört zu einem verdammten Atomreakter. Die wollen, dass ich den Notstrom von einem Scheiss Atromreaktor in die Luft jage. Verdammte Scheisse. Das nächste Mal, wenn in so einem Briefing sitze, muss ich fragen, was der Notstromaggregat versorgt, bevor ich zusage.". 
 Fluchend befestigte er die Sprengstoffpakete an dem Aggregat neben dem Reaktor und drückte den kleinen Säurezünder in die dafür vorgesehene Öffnung. 
 
@@ -38,6 +37,7 @@ Fluchend befestigte er die Sprengstoffpakete an dem Aggregat neben dem Reaktor u
 
 Umspannwerk explodiert... {Umspannwerk explodiert = Operation_Dublin+5m | Cairns}
 
+%% (Notiz: Irland hat wegen RZs Atomreaktorverbot gelockert?)
 
 {Flucht über den Kanal = Operation_Dublin+25m | Cairns} ... Cairns flieht wie geplant von Gelände... eventuell kleine schiesserei mit einer Drohne... beobachtet etwas chaos, drohnen wirken konfus. Reaktor ist nicht hörbar, Dampf tritt aus Rohren an der Oberseite aus, begehrt gegen den peitschenden Regen auf.... Cairns findet den Kanal {@Stichkanal}, indem er der Wasserversorgung des Reaktors folgt, durchschneidet den Zaun mit einem kleinen Bolzenschneider ...folgt dem Kanal, bemerkt den niedrigen Wasserstand und die Flussrichtung weg vom Reaktor... Er hat das Gelände verlassen. findet 30m spater den Ponton quer im Tor. Ein wasserfall schiesst von beiden Seiten auf die Aylmer Road, ein paar Autos drängen langsam durch die Kaskaden. Cut, den rest der Flucht brauchen wir nicht schildern. 
 
