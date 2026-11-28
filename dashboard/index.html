@@ -120,7 +120,8 @@ tr.hl td { background: color-mix(in srgb, var(--accent) 18%, transparent); }
 .src .h3 { font-size: 16px; font-weight: 650; } .src .h4 { font-weight: 600; }
 .src del { color: var(--strike); }
 .src .ln[data-edit] { cursor: pointer; position: relative; }
-.src .ln.sel { padding-right: 86px; }   /* Platz für ≡ + −, damit sie keinen Text verdecken */
+.src .ln.sel { padding-right: 86px; cursor: grab; }
+.src .ln.dropbefore { box-shadow: inset 0 3px 0 var(--accent); } .src .ln.dropafter { box-shadow: inset 0 -3px 0 var(--accent); }   /* Platz für ≡ + −, damit sie keinen Text verdecken */
 .src .ln.sel { outline: 1px solid var(--accent); background: color-mix(in srgb, var(--accent) 8%, transparent); }
 .src .acts { position: absolute; right: 4px; top: 2px; display: flex; gap: 4px; }
 .src .del, .src .add { border: none; border-radius: 4px; cursor: pointer; font-size: 15px; font-weight: 700; line-height: 18px; width: 22px; height: 20px; padding: 0; color: #fff; }
@@ -920,8 +921,8 @@ function sourceView(f, opts = {}) {
     const hkAttr = addCls[n] ? ` data-hk="${addCls[n] - 1}"` : "";
     if (ctlAt[n] != null && !shownHunk.has(ctlAt[n])) { shownHunk.add(ctlAt[n]); out.push(`<div class="hbar" data-hk="${ctlAt[n]}">${hunkCtl(relPath(f), ctlAt[n])}</div>`); }
     const hc = "";
-    if (inSel && !sel) { out.push(`<div class="ln sel${rowCls}" id="${realKey}-L${n}"${hkAttr}${attrs}><span class="no">${pmark || ""}${n}</span><span class="tx ${cls}">${body}</span>${hc}</div>`); return; }
-    out.push(`<div class="ln${sel ? " sel" : ""}${rowCls}" id="${realKey}-L${n}"${hkAttr}${attrs}><span class="no">${pmark || ""}${n}</span><span class="tx ${cls}">${body}</span>${sel ? `<span class="acts">${selHi() > selLo() ? `<button class="mrg" data-merge="1" title="${selHi() - selLo() + 1} Zeilen zu einem Absatz zusammenführen">≡</button>` : ""}<button class="add" data-add="1" title="Neue Zeile danach">+</button><button class="del" data-del="1" title="Zeile löschen">−</button></span>` : ""}${hc}</div>`);
+    if (inSel && !sel) { out.push(`<div class="ln sel${rowCls}" draggable="true" id="${realKey}-L${n}"${hkAttr}${attrs}><span class="no">${pmark || ""}${n}</span><span class="tx ${cls}">${body}</span>${hc}</div>`); return; }
+    out.push(`<div class="ln${sel ? " sel" : ""}${rowCls}"${sel ? ' draggable="true"' : ""} id="${realKey}-L${n}"${hkAttr}${attrs}><span class="no">${pmark || ""}${n}</span><span class="tx ${cls}">${body}</span>${sel ? `<span class="acts">${selHi() > selLo() ? `<button class="mrg" data-merge="1" title="${selHi() - selLo() + 1} Zeilen zu einem Absatz zusammenführen">≡</button>` : ""}<button class="add" data-add="1" title="Neue Zeile danach">+</button><button class="del" data-del="1" title="Zeile löschen">−</button></span>` : ""}${hc}</div>`);
   });
   const own = model.owners[realKey];
   const pinfo = prose && !opts.offset ? pageInfo(f) : null;
@@ -1763,6 +1764,7 @@ function renderHelp(main) {
     ${row("⇧↑ / ⇧↓", "Bereich erweitern")}
     ${row("⌥↑ / ⌥↓", "zur vorherigen / nächsten Überschrift (Kapitel, Szene)")}
     ${row("Enter", "gewählten Absatz bearbeiten (Enter speichert, Esc bricht ab)")}
+    ${row("Ziehen", "gewählte Absätze mit der Maus an eine andere Stelle ziehen: verschiebt sie (ein Commit, mit ↶ zurücknehmbar)")}
     ${row("⌥1 / ⌥2", "linke / rechte Spalte aktiv")}
     ${row("⌥← / ⌥→", "zurück / vor im aktiven Tab")}
     ${row("⌥, / ⌥.", "vorheriger / nächster Tab der aktiven Spalte")}
@@ -1999,12 +2001,12 @@ function hotkey(code, p) {
 document.addEventListener("keydown", ev => { if (ev.key === "Escape") document.querySelectorAll(".pbody").forEach(b => b._clearRuler && b._clearRuler()); });
 function paintSelection(scope) {
   reportContext();
-  document.querySelectorAll(".ln.sel").forEach(e => { e.classList.remove("sel"); e.querySelector(".acts")?.remove(); });
+  document.querySelectorAll(".ln.sel").forEach(e => { e.classList.remove("sel"); e.draggable = false; e.querySelector(".acts")?.remove(); });
   if (!ui.sel || !scope) return;
   const lo = selLo(), hi = selHi(), n = hi - lo + 1;
   for (const e of scope.querySelectorAll(`.ln[data-file="${CSS.escape(ui.sel.file)}"]`)) {
     const l = +e.dataset.line; if (l < lo || l > hi) continue;
-    e.classList.add("sel");
+    e.classList.add("sel"); e.draggable = true;
     if (l === hi) e.insertAdjacentHTML("beforeend", `<span class="acts">${n > 1 ? `<button class="mrg" data-merge="1" title="${n} Zeilen zu einem Absatz zusammenführen">≡</button>` : ""}<button class="add" data-add="1" title="Neue Zeile danach">+</button><button class="del" data-del="1" title="${n > 1 ? n + " Zeilen" : "Zeile"} löschen">−</button></span>`);
   }
 }
@@ -2188,6 +2190,49 @@ document.addEventListener("change", ev => {
   if (t.dataset.act === "deps") { ui.showDeps = t.checked; store.set("showDeps", t.checked); return rerender(); }
 });
 // Tabs in eine Spalte ziehen
+// Absätze verschieben: ausgewählte Zeilen ziehen, zwischen zwei Absätzen ablegen
+let lineDrag = null;
+document.addEventListener("dragstart", ev => {
+  const ln = ev.target.closest && ev.target.closest(".ln.sel[data-edit]");
+  if (!ln || !ui.sel || ui.editing) return;
+  lineDrag = { file: ui.sel.file, lo: selLo(), hi: selHi() };
+  ev.dataTransfer.setData("text/mosaik-lines", JSON.stringify(lineDrag)); ev.dataTransfer.effectAllowed = "move";
+}, true);
+function dropSpot(ev) {
+  const ln = ev.target.closest && ev.target.closest(".ln[data-edit]"); if (!ln || !lineDrag || ln.dataset.file !== lineDrag.file) return null;
+  const r = ln.getBoundingClientRect(), after = ev.clientY > r.top + r.height / 2;
+  return { ln, before: after ? +ln.dataset.line + 1 : +ln.dataset.line, after };
+}
+document.addEventListener("dragover", ev => {
+  if (!lineDrag) return;
+  const sp = dropSpot(ev); document.querySelectorAll(".dropbefore,.dropafter").forEach(e => e.classList.remove("dropbefore", "dropafter"));
+  if (!sp || (sp.before > lineDrag.lo && sp.before <= lineDrag.hi + 1)) return;   // nicht in sich selbst
+  ev.preventDefault(); ev.dataTransfer.dropEffect = "move"; sp.ln.classList.add(sp.after ? "dropafter" : "dropbefore");
+});
+document.addEventListener("dragend", () => { lineDrag = null; document.querySelectorAll(".dropbefore,.dropafter").forEach(e => e.classList.remove("dropbefore", "dropafter")); });
+document.addEventListener("drop", async ev => {
+  if (!lineDrag) return;
+  const sp = dropSpot(ev), d = lineDrag; lineDrag = null;
+  document.querySelectorAll(".dropbefore,.dropafter").forEach(e => e.classList.remove("dropbefore", "dropafter"));
+  if (!sp || (sp.before > d.lo && sp.before <= d.hi + 1)) return;
+  ev.preventDefault(); ev.stopPropagation();
+  const f = fileByRel(d.file), arr = f.text.split("\n");
+  if (sp.after && arr[sp.before - 1] !== undefined && !arr[sp.before - 1].trim()) sp.before++;   // hinter einem Absatz: nach dessen Leerzeile einfügen
+  // Absatz samt folgender Leerzeile mitnehmen, damit die Abstände stimmen
+  let hiSep = d.hi; if (arr[hiSep] !== undefined && !arr[hiSep].trim()) hiSep++;
+  const take = arr.slice(d.lo - 1, hiSep), rest = [...arr.slice(0, d.lo - 1), ...arr.slice(hiSep)];
+  let at = sp.before - 1; if (at > d.lo - 1) at -= take.length;
+  let ins = take;
+  if (at >= rest.length && rest.length && rest[rest.length - 1].trim()) ins = ["", ...take.filter((l, i) => i < take.length || l.trim())];   // ans Ende: Leerzeile davor
+  const out = [...rest.slice(0, at), ...ins, ...rest.slice(at)];
+  // kleinster zusammenhängender Bereich, der sich ändert
+  let a = 0; while (a < arr.length && a < out.length && arr[a] === out[a]) a++;
+  let b1 = arr.length - 1, b2 = out.length - 1; while (b1 >= a && b2 >= a && arr[b1] === out[b2]) { b1--; b2--; }
+  if (a > b1 && a > b2) return;
+  ui.sel = null;
+  await postEdit({ kind: "text", file: d.file, line: a + 1, old: arr.slice(a, b1 + 1).join("\n"), new: out.slice(a, b2 + 1).join("\n"), label: `${d.hi - d.lo + 1} Zeile${d.hi > d.lo ? "n" : ""} verschoben` });
+  refreshNow();
+}, true);
 document.addEventListener("dragstart", ev => { const t = ev.target.closest("[data-tab]"); if (t) { ev.dataTransfer.setData("text/mosaik-view", t.dataset.tab); ev.dataTransfer.effectAllowed = "copy"; } });
 document.addEventListener("dragover", ev => {
   const p = ev.target.closest(".pane"); if (!p || !ev.dataTransfer.types.includes("text/mosaik-view")) return;

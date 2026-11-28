@@ -64,6 +64,6 @@ Werkzeug für den Überblick über das Mosaik (Tōryō + Lichen). Änderungen in
 
 **Zoom.** Knöpfe 20Y, 10Y, Y, M, D, h stellen ein, wie viel Zeit in die Breite passt (um die Mitte bzw. das fokussierte Ereignis); hineinzoomen geht bis auf eine Stunde. Das Gitter folgt dem Kalender (Jahre, Monatsanfänge, Wochen, Tage, Stunden, Minuten).
 
-**Tastatur.** ↑/↓ wählt Absätze in Textspalten (⇧ erweitert, ⌥ springt zur nächsten Überschrift), Enter bearbeitet den gewählten Absatz. ⌥1/⌥2 Spalte, ⌥←/⌥→ zurück/vor, ⌥,/⌥. Tab wechseln, ⌥T/⌥W Tab neu/schliessen, ⌥J/⌥K offene Änderungen, ⌥F volle Breite, ⌥⏎ bzw. Knopf „⛶ Vollbild“ echtes Vollbild, ? Hilfe. Nicht beim Tippen in Feldern, nicht im Terminal.
+**Tastatur.** ↑/↓ wählt Absätze in Textspalten (⇧ erweitert, ⌥ springt zur nächsten Überschrift), Enter bearbeitet den gewählten Absatz; gewählte Absätze lassen sich mit der Maus an eine andere Stelle ziehen (ein Commit „… verschoben“). ⌥1/⌥2 Spalte, ⌥←/⌥→ zurück/vor, ⌥,/⌥. Tab wechseln, ⌥T/⌥W Tab neu/schliessen, ⌥J/⌥K offene Änderungen, ⌥F volle Breite, ⌥⏎ bzw. Knopf „⛶ Vollbild“ echtes Vollbild, ? Hilfe. Nicht beim Tippen in Feldern, nicht im Terminal.
 
 **Ansicht.** Mausrad-Zoom, Ziehen verschiebt, „Alles zeigen“, Spuren/Epochen/Status ein-/ausblenden, Filter nach Geschichte, Hover zeigt aufgelöste Anker-Kette. **Was-wäre-wenn:** Schalter an, Ereignis ziehen (Viertelschritte), Abhängige wandern mit; nur im Browser, weg beim Neuladen; Liste zeigt die Verschiebungen als Vorlage für die Änderung in den Quellen.

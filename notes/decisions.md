@@ -115,3 +115,4 @@ Format: `{Entscheidung name | TT.MM.JJJJ | Thema, Thema}` am Anfang eines Bullet
 - {Entscheidung tastatur | 28.11.2026 | Dashboard} Tastaturbedienung: In Textspalten ist ein Absatz gewählt, ↑/↓ wandert, ⇧ markiert, ⌥ springt zum nächsten Kapitel, Enter bearbeitet. Option-Kürzel für Spalten, Tabs, Zurück/Vor, offene Änderungen und volle Breite.
 - {Entscheidung platzhalter-kapitel | 28.11.2026 | Prüfung} Ein Kapitel, das nur Notizen enthält (%%-Zeilen), ist ein Platzhalter und löst keine Warnung wegen fehlendem Ort oder fehlender Zeit aus.
 - {Entscheidung todos-tab | 28.11.2026 | Dashboard | ersetzt: notizen-prozent} TODOs sind Merkzettel, keine Prüfbefunde: Sie zählen nicht zur Prüfung, sondern stehen in einem eigenen Tab „❗ TODOs“.
+- {Entscheidung absaetze-ziehen | 28.11.2026 | Dashboard} Markierte Absätze (einer oder mehrere) lassen sich per Drag an eine andere Stelle verschieben, um die Reihenfolge zu ändern.
