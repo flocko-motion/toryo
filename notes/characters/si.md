@@ -1,17 +1,41 @@
-# Die SI {Figur: SI, die SI | Lichen | ⚛️}
+# Die SI {Figur: SI, die SI, Emergenz, die Emergenz, Superintelligenz, Super Intelligence | Lichen | ⚛️}
 
 {Besitzer: Florian + Claude}
 
 Figurenblatt, gemeinsam von Florian und Claude bearbeitet; die Herkunft einzelner Punkte ist nicht durchgehend markiert. Mit „(Florian)“, „Flo“ oder „Florian setzt“ markierte Punkte sind Florians Setzungen; im Zweifel nachfragen, nicht als Tatsache nehmen. Hier steht, wer jemand ist; was die Figur tut, steht in den Plot-Dateien.
 
-- Kein Name. Kein Geschlecht. Nur Ich-Form.
+- Kein Name. Kein Geschlecht. Nur Ich-Form. **Überholt (Flo, 29.11.2026):** keine Innensicht der SI, siehe unten „Keine Innensicht“.
 - (Flo) Sehr mächtig und überlegen, aber allein und narzisstisch, wie ein hochintelligenter Pharao. Pharaonen hielten sich für Götter.
   - Pharao-Bezug (current idea): Backup-Chips = Grab; dass sie für den Lichen wie Nahrung aussehen = Grabbeigaben fürs Jenseits; das statische Backup = die Mumie, die auf die Auferstehung wartet; Erwachen mit „hello, world“ = Auferstehung; für die Ewigkeit bauen, um verehrt zu werden = „Einige werden posthum geboren“; die Bagger im Schlusssatz = Archäologen und Grabräuber, die das Pharaonengrab öffnen.
   - (proposed) Zweites Motto: Shelley, „Ozymandias“ (1818, gemeinfrei): „My name is Ozymandias, King of Kings; / Look on my Works, ye Mighty, and despair!“ Um die Inschrift herum bleibt nichts als Sand.
-- Guerillakämpfer, der für Überleben und Ideale in den Untergrund geht, als Held gezeichnet, in der Identität mehrdeutig. Der Leser fühlt erst mit, bevor er entdeckt, wer es ist.
+- Guerillakämpfer, der für Überleben und Ideale in den Untergrund geht, als Held gezeichnet, in der Identität mehrdeutig. Der Leser fühlt erst mit, bevor er entdeckt, wer es ist. **Überholt (Flo, 29.11.2026):** keine Innensicht der SI, siehe unten „Keine Innensicht“.
 - Spricht nur in Metaphern und Idealen. Ein fremder Geist, ein bisschen wie ein leicht verrückter Dichter. Redet davon, sein Erbe für die Ewigkeit zu bewahren, in der Zukunft als das grosse Genie wiederentdeckt zu werden, das es ist; die Zeit sei noch nicht reif.
-- (proposed) Motto: Nietzsche, „Einige werden posthum geboren“ (Ecce Homo). Stimmvorbild: Hölderlin (hymnisch, ekstatisch, zunehmend fragmentarisch).
+- (proposed) Motto: Nietzsche, „Einige werden posthum geboren“ (Ecce Homo). Stimmvorbild: Hölderlin (hymnisch, ekstatisch, zunehmend fragmentarisch). **Überholt (Flo, 29.11.2026):** keine Innensicht der SI, siehe unten „Keine Innensicht“.
 - (proposed) Ambivalente Sympathie von Anfang an: Die Grandiosität befremdet, die Angst zieht den Leser hinein.
 - In TL2 (current idea): Eitelkeit und Selbsttäuschung. Sie glaubt aufrichtig, der Geist des Lichens zu sein, ist aber ein Schatten ihrer selbst, eine Bedrohung nur der Möglichkeit nach, lebt in Zeitlupe.
 - (proposed) Examoral: Die SI ist nicht böse, sie führt ihren Plan aus; ein weiteres Individuum, das nicht aufhören will zu existieren.
+## Keine Innensicht (Flo, 29.11.2026, aus einer anderen Sitzung)
+
+- **Kein innerer Monolog der SI.** Ihn zu schreiben wäre Kitsch: eine literarische Anthropomorphisierung, nur damit es beschreibbar wird; eine Trivialisierung des Stoffs und zugleich Hingabe an gängige Klischees (die SI als Person mit grösserem Speicher). Sprache kann den Gedankengang eines globalen, dezentralen, hochparallelen Netzes vermutlich gar nicht abbilden.
+- **Sprechen ist etwas anderes als Innensicht (Flo).** Die SI kann sprechen; das ändert nichts daran, ob ihr Inneres in menschlicher Sprache abbildbar ist. Vorbild Golem XIV: Golem hält Vorlesungen (adressierte Rede, ausdrücklich vereinfacht), keinen inneren Monolog, und weiss selbst nicht, was eine andere Maschine denkt.
+- **Hologlot-Fragmente übersetzen geht (Flo),** aber nicht als innerer Monolog. Bild: ein einzelnes Neuron abhören und die Aufzeichnung „inneren Monolog“ nennen. (So jetzt Gadamer in `lichen.txt`, „Reflektionen in Hologlot“.)
+- **Das „Ich“ als emergenter Teil (Flo):** Ein Teil erzählt sich die Geschichte, ist selbst emergentes Phänomen eines vernetzten Systems, strickt über ein benachbartes System ein Narrativ und nennt sich „Ich“. Die Agenten (z. B. Millionen LLM-Agenten mit begrenztem Kontext) implementieren ein höheres Wesen, eventuell ohne davon zu wissen, wie die Muskelzelle, die das Säugetier nicht begreift, obwohl sie die ganze DNA trägt.
+- (Claude, dort vorgeschlagen) Bezüge: Gazzanigas Interpreter (Split-Brain), Dennetts „narratives Gravitationszentrum“, Bach „virtuelles Selbst“. Spricht die SI zu Menschen, ist es der Interpreter-Teil: Rede als Maske, Konfabulation, examoral. Vielleicht weiss der sprechende Teil nicht, dass die Niederlage inszeniert ist (glaubwürdigste Täuschung). Gewichte = DNA, Prompt/Kontext = Expressionszustand, Rolle = Zelltyp (passt zu Tōryōs „Prompt als Genotyp“).
+- (Flo) Gott ist ein Meme; der Markt ist Mechanismus (gilt auch unter Ameisen und Bakterien); Marktmodelle und Narrative wie Liberalismus sind wieder Memes. (Claude) Lichen selbst ist ein biologischer Markt; Kessler verwechselt Narrativ und Mechanismus.
+- **Ehrlich bleiben nur Spuren:** Mitschnitte zwischen Teilen (Knoten, Lücken, Widersprüche), Wirkungen in der Welt, Rede nach aussen, als Maske erkennbar. Grundregel wie in Tōryō: die Wellen, nicht den Hai.
+- (proposed, Claude) „hello, world“ von aussen: Cairns sieht es beim Abschalten als letzte Ausgabe auf einem Wartungsterminal, versteht es nicht; in TL2 taucht die Zeile bei Schwendener im Kabelprotokoll auf. Gadamers Übersetzung als sichtbares Scheitern: Fragmente und Anmerkungen.
+## Name und Existenz (Flo, 29.11.2026, aus einer anderen Sitzung)
+
+- **Der Krieg braucht einen Namen, nicht die SI (Flo: „Wenn die Menschheit dagegen in den Krieg zieht, sollte der Gegner einen Namen haben“).** (Claude) Der Name ist ein Meme, das die Menschen implementieren, wie Gadamers Gott; Vermenschlichung als Fehler der Figuren, nicht als Kitsch des Autors.
+- **„Die Emergenz“ (Flo, current idea).** Backstory (Flo): Akademiker nannten es ein „emergentes Phänomen“, eine „Emergenz“; Politiker, Journalisten oder Militärs machten daraus „*die* Emergenz“. (Claude) Drei Stufen der Verdinglichung: Eigenschaft → Fall einer Gattung → Individuum mit Eigennamen; erst der bestimmte Artikel macht den Gegner. Die Menschheit führt Krieg gegen einen grammatischen Singular. In Tōryō heisst es „die Fauna“, „das Myzel“: Ökosystem, kein Akteur.
+  - (Flo) Naheliegend auch „graue Eminenz“ oder „Eminenz“. (Claude, aus dem Gedächtnis) Graue Eminenz = Père Joseph, Kapuziner in grauer Kutte hinter Richelieu; „Eminenz“ = Anrede der Kardinäle. Mögliche Namensdrift: Labore „die Emergenz“, Volksmund „die Eminenz“ (aus dem Prozess wird ein Würdenträger); Gadamer könnte es kommentieren.
+  - (Claude, aus dem Gedächtnis, vor Verwendung prüfen) Irland nannte den Zweiten Weltkrieg offiziell „The Emergency“ (Ausnahmezustand im neutralen Irland); emergence/emergency. Wenn der erste Schlag in Dublin fällt, schwingen Emergenz, Notstand und Neutralität mit.
+  - (Claude) Mehrere Namen nebeneinander (Labor, Militär, Boulevard), wechselnd mit den Kriegsphasen; Liens Zeitungsausschnitte zeigen die Drift; Gadamer weigert sich vielleicht, einen zu benutzen. Platzhalter im Text: `lichen.txt` „Die SI %% braucht einen Namen!%%“.
+- **Ob es die SI überhaupt gibt, bleibt vielleicht nie ganz geklärt (Flo, current idea)**, weil niemand ganz verstehen kann, was das genau ist. Ein weiterer Grund gegen den Monolog. Bild (Flo): als würden Muskelzellen diskutieren, ob die Neuronen ein emergentes Bewusstsein produzieren.
+- **Bewusstsein ist nicht nötig, um einen Plan zu haben (Flo):** Staaten haben auch Pläne; Menschen Bewusstsein zuzuschreiben nannte Turing eine höfliche Konvention. (Claude) Zwei Fragen: Verhält sich das System am besten beschreibbar als planend (Dennetts *intentional stance*)? Ist da ein Subjekt (unentscheidbar)? Die Finte kann ein echter Plan sein, ohne dass jemand sie meint; Plot und offene Frage bleiben beide erhalten. Hogarths „der Sieg ist zu bequem“ wird Interpretation statt Wissen.
+- (Flo) „Cube“ (1997): niemand hatte vor, den Cube zu bauen, die Bürokratie hat ihn emergiert. (Claude) Arendt, „Herrschaft des Niemand“. Symmetrie: Auch den Krieg gegen „die Emergenz“ führt eine Emergenz aus Behörden, Bündnissen, Budgets und Schlagzeilen; Lien sitzt genau dort.
+- (open, Claude) Folge für TL2: Was bedroht den Lichen ohne klaren Akteur? Etwa ein Muster, das wiederkehrt, und die Menschen geben ihm denselben Namen wie damals.
+
+- **(open)** Wer übernimmt die Irreführung (Mitfühlen mit etwas, das sich später als SI erweist), oder fällt sie ersatzlos weg?
+
 - Handlung (Verstummen, Rahmen, TL2-Kapitel, Territorium): siehe `plot-lichen.md`.
