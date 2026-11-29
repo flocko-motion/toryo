@@ -1812,6 +1812,7 @@ function renderHelp(main) {
     ${row("⌥, / ⌥.", "vorheriger / nächster Tab der aktiven Spalte")}
     ${row("⌥T / ⌥W", "neuer Tab / Tab schliessen")}
     ${row("⌥⌫", "gewählten Absatz bzw. Bereich löschen (mit ↶ zurücknehmbar)")}
+    ${row("⌥C (auch Cmd+C, vi y)", "gewählten Absatz bzw. Bereich in die Zwischenablage kopieren")}
     ${row("⌥J / ⌥K", "nächste / vorherige offene Änderung")}
     ${row("⌥R / ⌥F", "Review / Fix für den markierten Bereich an Claude im Terminal schicken. Die Ansicht bleibt; gibt es noch keinen Terminal-Tab, öffnet er sich im Hintergrund in der anderen Spalte.")}
     ${row("⌥⏎", "Vollbild (Browser) an / aus; Esc beendet es auch")}
@@ -2014,6 +2015,7 @@ document.addEventListener("keydown", ev => {
     const ln = document.querySelector(`[data-pbody="${p}"] .ln[data-edit][data-file="${CSS.escape(ui.sel.file)}"][data-line="${ui.sel.end ?? ui.sel.line}"]`);
     if (ln) { ev.preventDefault(); ui.sel = { file: ln.dataset.file, line: +ln.dataset.line }; startEdit(ln); return; }
   }
+  if (ev.metaKey && ev.key === "c" && ui.sel && !String(window.getSelection() || "").trim()) { ev.preventDefault(); return copySelection(); }   // Cmd+C kopiert die Absatz-Auswahl, wenn kein Text markiert ist
   if (ev.key === "?" && !ev.altKey && !ev.metaKey) { ev.preventDefault(); return setTab("help"); }
   // vi-Tasten in Textspalten: j/k, J/K erweitern, { } Überschrift, g/G Anfang/Ende, i/Enter bearbeiten, o neuer Absatz, dd löschen, u rückgängig
   if (!ev.altKey && !ev.metaKey && !ev.ctrlKey && editLines(p).length) {
@@ -2027,6 +2029,7 @@ document.addEventListener("keydown", ev => {
       o: () => { const ln = ui.sel && document.querySelector(`[data-pbody="${p}"] .ln[data-edit][data-file="${CSS.escape(ui.sel.file)}"][data-line="${selHi()}"]`); if (ln) startInsert(ln); },
       d: () => { if (ui.lastD && Date.now() - ui.lastD < 600) { ui.lastD = 0; deleteSelection(); } else ui.lastD = Date.now(); },
       u: () => undoLast(),
+      y: () => copySelection(),
     }[k];
     if (vi) { ev.preventDefault(); vi(); return; }
   }
@@ -2042,6 +2045,14 @@ document.addEventListener("fullscreenchange", () => {
   const b = document.getElementById("fs"); if (b) b.textContent = document.fullscreenElement ? "⛶ Vollbild beenden" : "⛶ Vollbild";
   setTimeout(() => { rerenderTimelines(); resizeMaps(); }, 200);
 });
+// Gewählten Bereich in die Zwischenablage (⌥C, vi y, Cmd+C ohne Textmarkierung)
+async function copySelection() {
+  if (!ui.sel) return toast("Erst einen Absatz oder Bereich markieren.", true);
+  const f = fileByRel(ui.sel.file); if (!f || f.text == null) return;
+  const lo = selLo(), hi = selHi(), text = f.text.split("\n").slice(lo - 1, hi).join("\n");
+  try { await navigator.clipboard.writeText(text); toast(`Kopiert: ${hi - lo + 1} Zeile${hi > lo ? "n" : ""}`); }
+  catch (e) { toast("Kopieren nicht möglich: " + e.message, true); }
+}
 // Gewählten Bereich löschen (⌥⌫); ein Commit, mit ↶ zurücknehmbar
 async function deleteSelection() {
   if (!ui.sel) return;
@@ -2075,6 +2086,7 @@ function hotkey(code, p) {
     KeyF: () => runTermCmd("fix"),
     Enter: () => toggleFullscreen(),
     Backspace: () => deleteSelection(),
+    KeyC: () => copySelection(),
   }[code];
   if (act) { act(); return true; }
   return false;
