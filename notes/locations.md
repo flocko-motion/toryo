@@ -12,6 +12,10 @@ Insel vor der Südwestküste Irlands (County Kerry). Landestelle des ersten tran
 
 Sitz der Europäischen Kommission. In Lichen: Lien Franck (Praktikantin in TL1, Kommissarin in TL2); Hogarth als amerikanischer Verbindungsmann im Krieg.
 
+## Berlaymont {Ort: 50.843, 4.383 | Berlaymont, Berlaymont-Gebäude}
+
+Hauptsitz der Europäischen Kommission am Schuman-Platz, Brüssel: Präsidentin, Kommissare, Generalsekretariat. DG CONNECT sitzt nicht hier, sondern in Auderghem (Avenue de Beaulieu 25). In Lichen: Liens Arbeitsplatz im Krieg, eine Krisenzelle des Generalsekretariats (proposed, Claude, 29.11.2026; `characters/lien-franck.md`). Koordinaten ungefähr.
+
 ## Genf {Ort: 46.204, 6.143 | Geneva}
 
 Sitz der internationalen Kontrollstelle für Telekommunikation zwischen Kontinenten (Nachfolgerin der ITU), an die Schwendeners Berichte gehen.
