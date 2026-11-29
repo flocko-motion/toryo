@@ -5,7 +5,8 @@
 Figurenblatt, gemeinsam von Florian und Claude bearbeitet; die Herkunft einzelner Punkte ist nicht durchgehend markiert. Mit „(Florian)“, „Flo“ oder „Florian setzt“ markierte Punkte sind Florians Setzungen; im Zweifel nachfragen, nicht als Tatsache nehmen. Hier steht, wer jemand ist; was die Figur tut, steht in den Plot-Dateien.
 
 - Belgierin, Brüssel. Weiblich. Beide Zeitlinien.
-- TL1: Praktikantin in einem Ministerium. (proposed) Möglicherweise *stagiaire* bei der Europäischen Kommission (Blue-Book-Praktikum).
+- TL1: Praktikantin in einem Ministerium. (proposed) Möglicherweise *stagiaire* bei der Europäischen Kommission (Blue-Book-Praktikum). **Stand 29.11.2026 (Flo, `lichen.txt`):** Blue-Book-Praktikantin bei DG CONNECT (Kommunikationsnetze und Technologie; Sitz Avenue de Beaulieu 25, Auderghem, nicht das Berlaymont). Im Text sitzt sie im Berlaymont (`lichen.txt`, Telefonat mit Gadamer); warum dort und nicht in Auderghem, muss der Text nicht erklären. ~~(proposed, Claude) Krisenzelle des Generalsekretariats~~ (nur Notbehelf, um „Berlaymont“ zu begründen).
+- **Ungenau am Anfang (Flo, 29.11.2026):** Lien schwimmt in TL1 zwischen Behörden, Kategorien und Zuständigkeiten („nicht die Kommission, sondern die Royal Navy“ im Telefonat mit Gadamer). Gewollte Ungenauigkeit, nicht korrigieren.
 - (Flo, current idea) Sie hilft aktiv, die analogen Kanäle aufzubauen. Krieg und Nachkrieg, alle packen mit an: erst Résistance, dann Trümmerfrau.
   - Liest die Zeitungen, verfolgt die Entscheidungsfindung.
   - (Flo, 28.11.2026) Als Praktikantin in der Machtzentrale hört sie eigentlich alles mit: auf dem Flur, beim Kaffeebringen, mit im Raum, beim Recherchieren. Ihre Ebene in der Erzählung ist die der Entscheider (siehe `plot-lichen.md`, Szene Dublin, vier Ebenen).
