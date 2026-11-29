@@ -78,6 +78,7 @@ a, .lnk { color: var(--accent); text-decoration: none; cursor: pointer; }
 a:hover, .lnk:hover { text-decoration: underline; }
 .lnk.ev { border-bottom: 1px dotted var(--accent); }
 .lnk.place { border-bottom: 1px dashed #3fa39b; color: #3fa39b; }
+.lnk.term { border-bottom: 1px dotted #9a6fc0; color: #9a6fc0; }
 .termbar { display: flex; align-items: center; gap: 6px; padding: 4px 8px; border-bottom: 1px solid var(--line); font-size: 12px; } .termsel { flex: 1; color: var(--muted); }
 .termframe { width: 100%; border: 0; display: block; background: #000; }
 .mapbox { width: 100%; border-radius: 6px; overflow: hidden; position: relative; z-index: 0; isolation: isolate; }   /* Leaflet-Ebenen einkapseln */
@@ -199,6 +200,7 @@ const FILES = [
   { path: "../notes/plot-lichen.md",  key: "plotL",     label: "Plot Lichen",    story: "Lichen", kind: "md", role: "plot", icon: "🧵" },
   { path: "../notes/plot-toryo.md",   key: "plotT",     label: "Plot Tōryō",     story: "Tōryō",  kind: "md", role: "plot", icon: "🧵" },
   { path: "../notes/locations.md",    key: "locations", label: "Orte",           story: null,     kind: "md", role: "locations", icon: "📍" },
+  { path: "../notes/glossary.md",     key: "glossary",  label: "Glossar",        story: null,     kind: "md", role: "glossary", icon: "📖" },
   { path: "../notes/sources.md",      key: "sources",   label: "Quellen",        story: null,     kind: "md", role: "sources", icon: "📚" },
   { path: "../notes/decisions.md",    key: "decisions", label: "Entscheidungen", story: null,     kind: "md" },
 ];
@@ -429,6 +431,21 @@ function buildModel(files) {
       places.set(name, { name, lat: +om[1], lon: +om[2], aliases: [name, ...(om[3] || "").split(",").map(x => x.trim()).filter(Boolean)], at: { file: f.key, line: i + 1 }, text });
     });
   }
+  // Glossar: ## Begriff {Begriff: Alias, Alias}; Definition = Abschnitt darunter
+  const terms = new Map();
+  for (const f of files.filter(f => f.kind === "md" && f.text)) {
+    const lines = f.text.split("\n");
+    lines.forEach((ln, i) => {
+      const h = ln.match(/^(#{1,6})\s+(.*)$/); if (!h) return;
+      const gm = h[2].match(/\{Begriff\s*(?::([^}]*))?\}/); if (!gm) return;
+      const name = h[2].replace(/\{[^}]*\}/g, "").trim();
+      let end = lines.length;
+      for (let j = i + 1; j < lines.length; j++) { const hh = lines[j].match(/^(#{1,6})\s/); if (hh && hh[1].length <= h[1].length) { end = j; break; } }
+      const text = lines.slice(i + 1, end).filter(l => !/^\s*%%/.test(l)).join(" ").replace(/\s+/g, " ").trim();
+      if (terms.has(name)) warnings.push({ kind: "Doppelter Begriff", text: name, at: { file: f.key, line: i + 1 } });
+      terms.set(name, { name, aliases: [name, ...(gm[1] || "").split(",").map(x => x.trim()).filter(Boolean)], at: { file: f.key, line: i + 1 }, text });
+    });
+  }
   const placeAlias = new Map();
   for (const pl of places.values()) for (const a of pl.aliases) placeAlias.set(a.toLowerCase(), pl.name);
   for (const r of P.placeRefs) {
@@ -542,7 +559,7 @@ function buildModel(files) {
     if (o) o.replacedBy = d.name; else warnings.push({ kind: "Entscheidung", text: `${d.name} ersetzt unbekannte „${d.replaces}“`, at: d.at });
   }
 
-  return { t0: P.t0 ?? null, places, setups: byName, events: P.events, epochs: P.epochs, table, chars, aliasIdx, sources, decisions: P.decisions, owners: P.owners, warnings };
+  return { t0: P.t0 ?? null, places, terms, setups: byName, events: P.events, epochs: P.epochs, table, chars, aliasIdx, sources, decisions: P.decisions, owners: P.owners, warnings };
 }
 
 // Abschnitt ohne Prosa: nur Leerzeilen, %%-Notizen und Unterüberschriften (Platzhalter)
@@ -705,6 +722,7 @@ function makeLinker() {
   for (const c of model.chars.values()) for (const a of c.aliases) entries.push({ s: a, type: "c", id: c.id, generic: /^\p{Ll}/u.test(a), stories: c.stories });
   for (const it of model.table.values()) if (it.name.length >= 3) entries.push({ s: it.name, type: "e", id: it.name });
   for (const pl of model.places.values()) for (const a of pl.aliases) if (a.length >= 3) entries.push({ s: a, type: "p", id: pl.name });
+  for (const g of model.terms.values()) for (const a of g.aliases) if (a.length >= 3) entries.push({ s: a, type: "g", id: g.name });
   entries.sort((a, b) => b.s.length - a.s.length);
   const bySrc = new Map(); for (const e of entries) if (!bySrc.has(e.s)) bySrc.set(e.s, e);
   if (!bySrc.size) return { re: null, bySrc };
@@ -720,6 +738,7 @@ function linkify(escaped, ctx) {
     if (e.type === "c" && e.generic && ctx.story && e.stories.length && !e.stories.includes(ctx.story)) return m;
     if (e.type === "c") return `<span class="lnk" data-char="${esc(e.id)}">${m}</span>`;
     if (e.type === "p") return `<span class="lnk place" data-place="${esc(e.id)}" title="Auf der Karte zeigen">${m}</span>`;
+    if (e.type === "g") { const g = model.terms.get(e.id); const d = g.text.replace(/\{[^}]*\}/g, ""); return `<span class="lnk term" data-goto="${g.at.file}:${g.at.line}" title="${esc(g.name + ": " + (d.length > 300 ? d.slice(0, 300) + "…" : d || "(noch keine Definition)"))}">${m}</span>`; }
     return `<span class="lnk ev" data-ev="${esc(e.id)}">${m}</span>`;
   });
 }
@@ -936,7 +955,7 @@ function sourceView(f, opts = {}) {
 const BOT = "🤖";
 function ownerOf(f) { return f.kind === "script" ? "Florian" : (model.owners[f.key] || ""); }
 function tabList() {
-  const isCharFile = f => f.role === "char" || f.role === "ensemble" || f.role === "sources" || f.role === "locations"; // sources.md: über den Quellen-Tab
+  const isCharFile = f => f.role === "char" || f.role === "ensemble" || f.role === "sources" || f.role === "locations" || f.role === "glossary"; // sources.md: über den Quellen-Tab
   // Zeile 1: Florians Manuskripte und die Ansichten
   const t = [];
   for (const f of files) if (!isCharFile(f) && /Florian/.test(ownerOf(f))) t.push({ id: "d:" + f.key, label: (f.kind === "script" ? "📖 " : "") + f.label, missing: f.text == null });
@@ -948,6 +967,7 @@ function tabList() {
   // Zeile 3: Claudes Dokumente
   t.push({ br: true });
   const loc = files.find(f => f.role === "locations"); if (loc) t.push({ id: "d:locations", label: "📍 Orte" });
+  if (files.find(f => f.role === "glossary" && f.text != null)) t.push({ id: "d:glossary", label: "📖 Glossar" });
   for (const f of files) if (!isCharFile(f) && f.key !== "decisions" && f.role !== "locations" && !/Florian/.test(ownerOf(f))) t.push({ id: "d:" + f.key, label: `${f.icon ? f.icon + " " : ""}${f.label}` });
   t.push({ id: "decisions", label: "⚖️ Entscheidungen" });
   return t;
@@ -1777,6 +1797,7 @@ function renderHelp(main) {
     ${row("# Merian {Figur: Merian, die Biologin | Tōryō, Lichen | 👩🏼}", "Erste Zeile einer Figurendatei <code>notes/characters/&lt;name&gt;.md</code>: Aliase | Geschichten | Symbol. Klein geschriebene Aliase gelten nur in ihrer Geschichte.")}
     ${row("### Titel\n{Quelle | https://… | verifiziert 27.11.2026}", "Eintrag in <code>notes/sources.md</code>, darunter die Beschreibung")}
     ${row("{Entscheidung name | Datum | Thema}", "Eintrag im Entscheidungsprotokoll <code>notes/decisions.md</code>")}
+    ${row("## Hologlot {Begriff: Babelesisch}", "Begriff in <code>notes/glossary.md</code>: erfundene Wörter der Welt, nach dem Doppelpunkt Aliase. Der Abschnitt darunter ist die Definition. Name und Aliase sind überall im Text verlinkt (violett); Maus darüber zeigt die Definition, Klick springt ins Glossar.")}
     ${row("## Valentia Island {Ort: 51.912, -10.322 | Valentia}", "Ort in <code>notes/locations.md</code>: Breite, Länge | Aliase. Erscheint auf der Karte; Name und Aliase sind überall im Text verlinkt (türkis) und öffnen die Karte an diesem Ort.")}
     ${row("Karte: Klick, Shift-Klick", "Distanz messen: Klick setzt den Startpunkt, jeder Shift-Klick fügt einen Punkt an; angezeigt wird die Gesamtstrecke in km, Meilen und Seemeilen. Esc löscht.")}
     ${row("{Besitzer: Claude}", "Kopf jeder Notizdatei: wem sie gehört")}
