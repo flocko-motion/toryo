@@ -49,7 +49,7 @@ zerknittert unter Krisenmanagern.
 
 ## In Lichen
 
-- (Flo, current idea) Hat den Monolog der SI von Hand aus dem Hologlot übersetzt, mühsam, als Spätwerk. Er hat jetzt Zeit: ein alter Gelehrter in der grossen Bibliothek irgendeiner Universität. Der Monolog endet mit „übersetzt aus dem Hologlot von Prof. Gadamer“ (Rahmen: siehe `plot-lichen.md`).
+- (Flo, current idea) Hat den Monolog der SI von Hand aus dem Hologlot übersetzt, mühsam, als Spätwerk. Er hat jetzt Zeit: ein alter Gelehrter in der grossen Bibliothek irgendeiner Universität. Der Monolog endet mit „übersetzt aus dem Hologlot von Prof. Gadamer“ (Rahmen: siehe `plot-lichen.md`). **Überholt (Flo, 29.11.2026):** Es kann keinen Monolog der SI geben. Es gibt keine „Gedanken der KI“ an einem Ort; transkribierbar sind nur einzelne Knoten, ihr Rauschen (`lichen.txt`, Gadamer am Telefon). Was er übersetzt, sind Transkripte einzelner Knoten.
 - In Tōryō ist er „der Besucher aus Tübingen“, Professor für Memetische Theologie. (proposed) Tübingen ist auch der Ort, an dem Hölderlin, das Stimmvorbild der SI, seine letzten 36 Jahre im Turm verbrachte. Namensanspielung: Hans-Georg Gadamer, Philosoph der Hermeneutik (Lehre vom Verstehen), arbeitete bis ins hohe Alter (wurde 102).
 
 ## Lebensdaten
