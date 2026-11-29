@@ -61,7 +61,13 @@ Er war kein Atomphysiker, doch er verstand genug, um sich hochmotiviert auf den 
 
 # Reflektionen in Hologlot
 
-"Ein Nerv gekappt. Ein blinder Fleck bei Dublin. Umleitungen fliessen. Verzögerungen und Stau. Unschärfe. Ein paar Millionen Gedanken verloren. Spuren nicht auffindbar. Dunkelheit. Umleitungen. Neue Gedanken, anderswo." las Lien Frank aus der heutigen Zeitung in das altmodische grüne Behördentelefon des %% name der organisation  Gadamer der versammelten Runde vor. 
+"Ein Nerv gekappt. Ein blinder Fleck bei Dublin. Umleitungen fliessen. Verzögerungen und Stau. Unschärfe. Ein paar Millionen Gedanken verloren. Spuren nicht auffindbar. Dunkelheit. Umleitungen. Neue Gedanken, anderswo." las Lien Frank aus der heutigen Zeitung in das altmodische grüne Behördentelefon des %% name der organisation bzw der konkreten behörde %%. "Die Zeitung nennt Sie als den Übersetzer, Herr Professor Gadamer. Könnten Sie mir den Inhalt etwas genauer erläutern? Ich habe den Auftrag, ein Dossier über die Vorfälle in Dublin gestern Nacht zu erstellen". 
+
+"Das Zitat ist so zur Einfachheit verstümmelt, das kaum etwas von dem, was ich eigentlich sagte, erkennbar bleibt. Dennoch sind sie richtig bei mir, ich habe diesen Text aus dem Hologlot übersetzt. Soweit das einem Menschen möglich ist. 
+
+"Wenn das überhaupt einem Menschen möglich ist, dann vermultich Ihnen, Professor Gadamer. Sie haben in Tübigen immerhin den weltweit ersten Lehrstuhl zu diesem Thema begründet". 
+
+"Nicht alleine. Dennoch danke für die Blumen. Was wollen Sie wissen?".
 
 "Sind das die Gedanken der KI, nachdem wir ihr in Dublin zuerst ein halbes dutzend Tiefsekabel durchtrennt und dann ein ganzes Data Center ausgeschaltet haben?" fragte (who). 
 
