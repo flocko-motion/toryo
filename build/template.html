@@ -180,6 +180,18 @@
   }
   .fn-ref a:hover { text-decoration: underline; }
 
+  /* ---------- Kapitel ---------- */
+  .chapter {
+    text-align: center;
+    font-size: 0.78rem;
+    font-weight: normal;
+    letter-spacing: 0.35em;
+    text-indent: 0.35em;
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    margin: clamp(2.5rem, 8vh, 4.5rem) 0 1.5rem;
+  }
+
   /* ---------- Ende-Marke ---------- */
   .end {
     text-align: center;
@@ -356,10 +368,10 @@
 
     <nav class="downloads" aria-label="Download">
       <span class="dl-label">Mitnehmen</span>
-      <a href="toryo-a5.pdf">PDF&nbsp;A5</a>
-      <a href="toryo-a4.pdf">PDF&nbsp;A4</a>
-      <a href="toryo.epub">EPUB</a>
-      <a href="toryo.txt">TXT</a>
+      <a href="{{STEM}}-a5.pdf">PDF&nbsp;A5</a>
+      <a href="{{STEM}}-a4.pdf">PDF&nbsp;A4</a>
+      <a href="{{STEM}}.epub">EPUB</a>
+      <a href="{{STEM}}.txt">TXT</a>
     </nav>
 
     <div class="stamp">{{VERSION}}</div>

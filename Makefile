@@ -45,14 +45,17 @@ endef
 
 DE_OUT := $(call artefacts,toryo)
 EN_OUT := $(if $(SRC_EN),$(call artefacts,toryo-en),)
+# Lichen (in Arbeit) nur auf Anfrage: "make lichen", nicht Teil von "all".
+LICHEN_OUT := $(call artefacts,lichen)
 
-.PHONY: all clean open watch index de en help dashboard terminal
+.PHONY: all clean open watch index de en lichen help dashboard terminal
 
 all: $(INDEX) $(FAVICON) $(GISCUSCSS) $(HTACCESS) de en   ## alles bauen (Vorgabe)
 
 de: $(DE_OUT)                    ## nur die deutsche Fassung
 en: $(EN_OUT)                    ## nur die englische Fassung
 index: $(INDEX)                  ## nur die Startseite
+lichen: $(LICHEN_OUT)            ## Lichen (Entwurf) bauen, nicht Teil von all
 
 $(SITE):
 	@mkdir -p $(SITE)
@@ -119,6 +122,14 @@ $(SITE)/toryo-en.epub: $(SITE)/toryo-en.html $(SITE)/toryo-en-cover.png
 	  --metadata title="Tōryō" --metadata author="Florian Metzger-Noel" \
 	  --metadata lang=en --metadata rights="CC BY-SA 4.0" \
 	  --epub-cover-image=$(SITE)/toryo-en-cover.png
+	@echo "build: $@ geschrieben"
+
+$(SITE)/lichen.epub: $(SITE)/lichen.html $(SITE)/lichen-cover.png
+	@command -v pandoc >/dev/null 2>&1 || { echo "pandoc fehlt: brew install pandoc"; exit 1; }
+	pandoc $< -f html -t epub3 -o $@ \
+	  --metadata title="Lichen" --metadata author="Florian Metzger-Noel" \
+	  --metadata lang=de --metadata rights="CC BY-SA 4.0" \
+	  --epub-cover-image=$(SITE)/lichen-cover.png
 	@echo "build: $@ geschrieben"
 
 # Zwischenstufen nicht loeschen (make raeumt implizite Ziele sonst weg).

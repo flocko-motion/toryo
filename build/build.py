@@ -16,7 +16,10 @@ Konventionen im .txt (kein zusaetzliches Markup noetig):
       license    Lizenzangabe (z.B. "CC BY-SA 4.0")
       link       Autoren-Website (z.B. "fmnoel.de"); wird verlinkt
     Unbekannte Schluessel brechen den Build ab (Tippfehler sollen auffallen).
+    Fehlt der Kopf (erste Zeile keine Kopfzeile, z.B. lichen.txt), kommt der
+    Titel aus dem Dateinamen.
   - Leerzeile trennt Absaetze (im Fliesstext).
+  - "# Titel" am Anfang eines Absatzes = Kapitelueberschrift.
   - [https://...]      = wird zur nummerierten Endnote.
   - Zeile "Ende" allein = Schlussmarke.
   - [name] allein auf einer Zeile = Navigations-Tag, wird beim Build entfernt
@@ -213,6 +216,9 @@ def parse_head(lines: list):
     """
     head = {}
     idx = 0
+    first = next((ln for ln in lines if ln.strip()), "")
+    if not HEAD_RE.match(first.strip()):
+        return head, 0            # kein Kopf (z.B. lichen.txt): Text ab Zeile 1
     for idx, ln in enumerate(lines):
         if not ln.strip():
             idx += 1
@@ -253,6 +259,15 @@ def render_license(license_text: str, link: str) -> str:
     if not parts:
         return ""
     return '<div class="license">' + ' <span class="sep">&middot;</span> '.join(parts) + "</div>"
+
+
+HEADING_RE = re.compile(r"^#{1,6}\s+(.*?)\s*$")
+
+
+def heading_split(b: list):
+    """(Ueberschrift oder None, restliche Zeilen) eines Blocks."""
+    m = HEADING_RE.match(b[0])
+    return (m.group(1), b[1:]) if m else (None, b)
 
 
 def split_blocks(text: str):
@@ -319,6 +334,11 @@ def build_text(tpl, out, head, title, title_main, title_seal,
     fns: list = []
     parts = []
     for b in body_blocks:
+        h, b = heading_split(b)
+        if h is not None:
+            parts.append(centre("* * *") + "\n\n" + centre(h.upper()))
+            if not b:
+                continue
         joined = " ".join(b).strip()
         if joined in END_WORDS:
             parts.append(centre(joined))
@@ -371,6 +391,12 @@ def build_typst(tpl, out, head, title, title_main, title_seal,
     fns: list = []
     body_parts = []
     for b in body_blocks:
+        h, b = heading_split(b)
+        if h is not None:
+            body_parts.append('#v(1.6em)\n#align(center)[#text(size: 8pt, tracking: 2.5pt)'
+                              f'[{esc_typ(h.upper())}]]\n#v(0.6em)')
+            if not b:
+                continue
         joined = " ".join(b).strip()
         if joined in END_WORDS:
             body_parts.append('#v(2em)\n#align(center)[#text(size: 7pt, '
@@ -476,8 +502,8 @@ def main() -> int:
     lines = raw.split("\n")
     head, body_start = parse_head(lines)
     if not head:
-        print("build: leerer Kopf", file=sys.stderr)
-        return 1
+        head = {"title": src.stem.capitalize()}
+        print(f"build: Hinweis: {src} hat keinen Kopf, Titel aus dem Dateinamen: {head['title']}", file=sys.stderr)
 
     title = head.get("title", "")
     subtitle = head.get("subtitle", "")
@@ -526,6 +552,11 @@ def main() -> int:
     fns: list = []
     body_html = []
     for b in body_blocks:
+        h, b = heading_split(b)
+        if h is not None:
+            body_html.append(f'<h2 class="chapter">{esc(h)}</h2>')
+            if not b:
+                continue
         joined = " ".join(b).strip()
         if joined in END_WORDS:
             body_html.append(
@@ -557,6 +588,7 @@ def main() -> int:
     page = tpl.read_text(encoding="utf-8")
     repl = {
         "{{HEAD_TITLE}}": esc(title),
+        "{{STEM}}": out.stem,
         "{{TITLE_SEAL}}": esc(title_seal),
         "{{TITLE_MAIN}}": esc(title_main),
         "{{TAGLINE}}": tagline_html,
