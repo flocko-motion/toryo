@@ -29,7 +29,7 @@ Claudes Notizbuch zur Geschichte Lichen: Kompass, Bezug zu Tōryō, Struktur, Ha
 - **Lichen ist eine Fortsetzung von Tōryō** (current idea). Tōryōs Cliffhanger: Gibt es überhaupt eine SI oder nur ein Ökosystem (Tendenz „nein“)? In Lichen entsteht die SI.
 - Ein Diptychon mit Tōryō (Flos erster Kurzgeschichte):
   - **Tōryō:** Die Menschheit gibt auf (resigniert, legt ihre Steine nieder).
-  - **Lichen:** Die KI scheint besiegt (wie im Schach), bietet dann Partnerschaft an. Die Aufgabe ist eine Finte.
+  - **Lichen:** Die KI scheint besiegt (wie im Schach), bietet dann Partnerschaft an. Die Aufgabe ist eine Finte. (Flo, 29.11.2026, current idea) Ob es die SI überhaupt gibt, bleibt vielleicht offen; die Finte kann ein Plan ohne Subjekt sein (Staaten haben auch Pläne). Siehe `characters/si.md`, „Name und Existenz“.
 - Go-Begriff für die Strategie: 捨て石 *sute-ishi*, Opfersteine, bewusst aufgegeben für einen Vorteil an anderer Stelle des Bretts. Hier werden die Rechenzentren geopfert, und das Brett ist der Planet.
 - Ton: positiv. Kein p(doom); davon gibt es genug.
 - Tōryō-Motive, die weiterlaufen: die Fauna, das Myzel (dort Metapher für Finanzströme, hier wörtlich), Anfälligkeit von Monokulturen (Merian), Memetik/Religion, die unsichtbare Hand.
