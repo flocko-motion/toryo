@@ -5,7 +5,7 @@
 
 
 
-                       Stand 2026-11-29 · a14046
+                       Stand 2026-11-30 · 4e2c88
 
   ----------------------------------------------------------------
 
@@ -180,12 +180,45 @@ besten schnell.
 
                               LIEN FRANCK
 
-"Ein Nerv gekappt. Ein blinder Fleck bei Dublin. Umleitungen fliessen.
-Verzögerungen und Stau. Unschärfe. Ein paar Millionen Gedanken verloren.
-Spuren nicht auffindbar. Dunkelheit. Umleitungen. Neue Gedanken,
-anderswo", las Lien Franck aus der heutigen Zeitung in das altmodische
-grüne Behördentelefon im Berlaymont, dem Hauptsitz der Europäischen
-Kommission. "Die Zeitung nennt Sie als den Übersetzer, Herr Professor
+"Dublin: Gestern kurz nach Mitternacht kam es in der Nähe des Casement
+Aerodrome, allgemein bekannt als Baldonnel Militärflughafen, zu mehreren
+heftigen Explosionen auf dem Gelände des Baldonnel Data Centers. Gut
+informierte Quellen berichten, es habe sich um eine konzertierte Aktion
+der Royal Navy mit den Irischen Sicherheitsbehörden gehandelt, um
+Cyberangriffe aus den USA auf den Europäischen Kontinent zu verhindern.
+Diese drastischen Massnahmen seien nötig gewesen, da von genanntem Data
+Center permanent Angriffe auf Europäische Infrastruktur stattfanden. Der
+Betreiber des Data Centers konnte nicht ermittelt werden, Eigentümer ist
+ein komplexes Geflecht aus Holding Gesellschaften, welches stündlich
+seine Struktur und Zusammensetzung verändert. Für die Bevölkerung ging
+durch die Aktion laut offizieller Stellen zu keiner Zeit Gefahr aus."
+
+Lien Franck schnitt den Artikel aus einer Druckausgabe der Irish Times
+aus, welche in einem grossen Paket mit anderen Europäischen und
+Internationalen Zeitungen  täglich in ihr Büro bei der Europäischen
+Kommission geliefert wurde. Sie klebte den Artikel neben "Maisfrachter
+nördlich von Dublin in Seenot. Die (name) unter (land) Flagger geriet
+aufgrund noch ungeklärter Gründe in Manövrierunfähigkeit und wurde von
+der Küstenwache abgeschleppt. Ein Zusammenhang zu den in der selben
+Nacht durchtrennten vier Unterseekabeln, welche die Hauptverbindung
+zwischen Irland und England darstellen, kann aktuell noch nicht
+ausgeschlossen werden. ".
+
+Ein weiterer Artikel erregte Ihr interesse. Ein Hintergrundbericht über
+"Die Emergenz", ein von der (name eines medienoutlets) geprägter Begriff
+für eine vermeintlich aus der Fauna emergierte Super-Intelligenz, also
+eine KI von weit übermenschlicher Kapazität und unbekannter Herkunft. Es
+war nicht mehr als eine These, mache nannten es auch
+"Verschwörungstheorie" oder "Spinnerei". Umso spannender, dass in diesem
+Artikel ein angeblicher O-Ton dieser Emergenz diskutiert wurde. Sie
+recherchierte die Nummer eines der im Artikel zitierten Experten, griff
+nach ihrem altmodischen grünen Behördentelefon und wählte die Nummer von
+Professor Gadamer and der Universität Thübingen. "Ein Nerv gekappt. Ein
+blinder Fleck bei Dublin. Umleitungen fliessen. Verzögerungen und Stau.
+Unschärfe. Ein paar Millionen Gedanken verloren. Spuren nicht
+auffindbar. Dunkelheit. Umleitungen. Neue Gedanken, anderswo", las Lien
+Franck, nachdem sie sich kurz vorgestellt und Höflichkeiten ausgetauscht
+hatte. "Die Zeitung nennt Sie als den Übersetzer, Herr Professor
 Gadamer. Könnten Sie mir den Inhalt etwas genauer erläutern? Ich arbeite
 für die Europäische Kommission und habe den Auftrag, ein Dossier über
 die Vorfälle in Dublin vorletzte Nacht zu erstellen."
@@ -277,6 +310,411 @@ mitbekommen? Empfindet der Gott, ein emergentes Metaphänomen, wie
 gesagt, dann Schmerzen, als wäre ihm ein Körperteil entfernt worden?
 Oder bekommt er es vielleicht gar nicht mit? Bekommt er überhaupt
 irgendetwas mit? All das können wir nicht beantworten."
+
+                                 * * *
+
+                          ORDER SHUTDOWN NOW!
+
+"Hey Vittoria, hast du den Videoaufruf zur grossen Demo heute gesehen?"
+"Nein, zeig her. Ist noch was von den Nudeln da?" "Im Topf auf dem Herd,
+etwas angebrannt, aber dafür schön scharf." "Na super. Bist beim
+FlipFlop-Scrollen ins Loch gefallen?" "Egal, ein bisschen. Es ist irre,
+wie aktiv die Community gerade ist. Ich glaube, die heutige Demo wird
+riesig." "Riesig? In Milwaukee?" "Naja, also riesig für Milwaukee … Und
+natürlich online, es haben sich schon über 500 Locations weltweit
+angemeldet und eine LetsBetter-Petition hat in den letzten 24 Stunden
+bereits 175.000 Unterstützer gefunden." "Hast du schon ein Transparent
+geslopt?" "Ist fast fertig, alles Handarbeit: 'Order it to shut down!'"
+"Hä?" "Na wegen Ada, das ist ein Zitat von ihr." "Ach diese Lovelace,
+von der du so schwärmst? Ist die nicht seit 300 Jahren tot?" "Naja,
+nicht ganz. Also die erste Programmiererin der Geschichte, sie hat das
+Ganze erfunden!" "Na super, und jetzt haben wir die Scheisse. Danke,
+Ada." "Sie sagte damals: 'The computer can do whatever we know how to
+order it to perform.'" "Die erkennt auch so niemand. Ist das ein Rätsel
+aus 'Herr der Ringe'?" "Nein, sie meint damit, dass Computer uns
+gehorchen müssen. Wir haben sie gebaut. Wir können sie programmieren,
+damit sie tun, was wir wollen. Und wir können sie natürlich auch
+abschalten, wann wir das wollen." "Also ich habe keinen Computer gebaut,
+hast du? Und programmiert habe ich auch nie." "Darum geht es doch
+überhaupt nicht! Wir müssen uns die Macht zurückholen, die uns zusteht!
+Also wir Menschen, meine ich damit." "Ok, Justin, wie auch immer. Bei
+der Demo gegen das Scheiss-Rechenzentrum in Mount Pleasant bin ich
+natürlich dabei. Und deine Ada schenke ich dir zum Geburtstag als
+Tasse." "Willst du das Video jetzt sehen, oder nicht?" "Na, dann zeig
+her." Justin lehnte sein Smartphone an einen Salzstreuer und drehte den
+Ton auf Maximum. Eine wilde Collage aus Cut-up-Videosequenzen von
+riesigen Rechenzentren, Starkstromleitungen, skandierenden Massen und
+verzerrten Politikergesichtern wurde im Stakkato mit Textfragmenten in
+Blockbuchstaben durchschnitten, welche von allen Seiten ins Bild fielen.
+Darüber schwebte eine aufgeregte Sprecherin, deren Videospur so verzerrt
+war, als wäre sie durch eine alte Xerox-Maschine gefallen:
+"Menschenrechte für Menschen!", "Humanismus Now", "De-gitize Life!" und
+"Anti-Slop"-Slogans kaskadierten in wechselnden grellen Schriftarten
+über das Bild. Das Ganze sah aus, als hätten Kurt Schwitters, Vivienne
+Westwood und Andy Warhol einen Video-Jam mit Beeple gemacht und dabei
+Acid-Bowle getrunken. Joline steckte ihren Kopf in die Küche und fragte:
+"Seid ihr jetzt so weit, oder was? Carter holt uns gleich mit seinem
+Truck ab."
+
+In der Innenstadt hatte sich eine grosse Menschenmenge versammelt. Gross
+für Milwaukee. Mehrere kleine Lastwagen waren um den Cathedral Square
+Park aufgefahren und projizierten auf an langen Stangen aufgespannten
+Leinwänden weitere Cut-up-Videos, ein Lautsprecherwagen mit massiven
+Bassboxen brachte die Luft mit einer Mischung aus
+90er-Jahre-Hip-Hop-Beats und K-Pop-Samples zum Beben. Auf einer Bühne
+wechselten sich verschiedene Sprecher und Sprecherinnen darin ab,
+Fragmente aus den Flugblättern zu rezitieren, welche wie übergrosses
+Konfetti auf dem Platz verteilt lagen. Über der Veranstaltung schwebte
+eine bunte Mischung aus Drohnen, darunter Kameradrohnen der Polizei, der
+Presse und von Influencern sowie Transport-, Liefer- und
+Verkehrsüberwachungsdrohnen. Vittoria blickte genervt nach oben: "Da ist
+bestimmt auch die Scheiss-Drohne dabei, die dir immer deine
+Proteinflakes bringt." "Nein, die kommt erst am Donnerstag", erwiderte
+Justin genervt und wippte mit der Musik von der Hauptbühne mit. "Warum
+sind hier überall Bullen in Kampfpanzerung?", fragte Joline. "Das ist
+doch eine total friedliche Party hier." "Warst du noch nie auf ner
+Demo?", konterte Justin. "Immerhin sind es Menschen", kommentierte
+Vittoria. "Naja, bei manchen bin ich mir da nicht ganz sicher. Schau
+mal, was das für ein Typ ist, neben dem Wasserwerfer. Der sieht aus wie
+RoboCop aus diesem 80er-Jahre-Cut-up."
+
+"Willkommen auf dem grossen Human-Rights-Marsch!", rief eine
+ohrenbetäubende Stimme von der Hauptbühne. "De-gitize the planet!" Die
+Menschenmenge grölte ihre Zustimmung heraus und wedelte mit
+mitgebrachten Schildern, Fahnen und Transparenten.
+
+Der Hip-Hop-Rhythmus wich einem stampfenden Bollywood-Cut-up, und der
+Lautsprecherwagen setzte sich in Bewegung, im Schneckentempo gefolgt von
+den LKWs mit den Projektionen. An beiden Seiten des Platzes versteiften
+sich die Spaliere der Einsatzpolizisten, während die Menge sich wie ein
+zäher Teig in die Wisconsin Avenue ergoss. Die Drohnenschwärme über
+ihnen veränderten ihren Tanz und kreisten um die wogenden Massen wie ein
+verwirrter Vogelschwarm, der sich nicht einig ist, wer der Leitvogel
+ist. Die Demonstration war so vielgestaltig wie die Gesellschaft von
+Wisconsin. Studenten, Familien, Kinder, Senioren, Menschen in T-Shirts,
+Kleidern, barfuss, mit Lederstiefeln oder Turnschuhen, mit Fahnen von
+Gewerkschaften, Stars-and-Stripes-Bannern, Luftballons aus dem
+nächstgelegenen Fast-Food-Store, mit Trillerpfeifen, Megaphonen und
+Trommeln. Die langen Spaliere aus Polizisten waren unterbrochen von
+mobilen WCs und Trucks, aus denen allerlei gekühlte Getränke verkauft
+wurden.
+
+Der Demonstrationszug näherte sich der Zugbrücke über den Milwaukee
+River. Diese fuhr gerade gemächlich hoch, die Schranken vor der Brücke
+waren geschlossen, und eine Ampelanlage blinkte warnend in Orange-Rot.
+Ein Spalier aus Polizisten reihte sich etwas unkoordiniert vor der
+Absperrung auf. Einzelne Demonstrierende schrien die Polizisten an; was
+sie genau riefen, ging im Getöse unter. Die Menschenmenge verdichtete
+sich am Gegendruck der Absperrung, und Vittoria spürte, wie die Stimmung
+kippte, fast als würde die Temperatur plötzlich fallen, wie wenn sich im
+Spätsommer plötzlich eine Wolke vor die Abendsonne schiebt. Ein leerer
+Plastikbecher flog über ihren Kopf, dann noch einer. Eine Blechdose traf
+einen der Polizisten am Strassenrand, woraufhin er und seine Kameraden
+reflexartig ihre Visiere herunterklappten. Vittoria stellte erschrocken
+fest, dass sie Justin nicht mehr sah, und spürte plötzlich ihren Puls.
+Sie drängte sich durch das Getümmel und warf suchende Blicke um sich. Um
+sie herum wurden Namen gerufen, hastig suchende Blicke in alle
+Richtungen. Sie zog ihre Jacke zu, ihre Hände schwitzten. Es wurde immer
+enger. Vom Cathedral Square Park schoben die hinteren Reihen nach,
+während vorne nichts mehr weiterging. Endlich entdeckte sie Justin
+wieder, er war nur einige Meter von ihr entfernt hinter einem
+Transparent. Carter stand neben ihm und rief: "Die haben die
+Scheiss-Brücke hochgezogen, Bullenschweine!" Die Umstehenden grölten
+frustrierte Zustimmung. Immer mehr leere Becher und Dosen flogen durch
+die Luft, eine streifte Vittoria an der Wange. Eine Aludose traf eine
+unangenehm tief fliegende Kameradrohne, worauf diese in die Menge
+abstürzte und einen Demonstrierenden am Kopf verletzte. Blut. Eine
+Bewegung ging durch die Menge. Mehr Drohnen näherten sich dem Tumult,
+der um den Verletzten entstand, und filmten emotionslos das Geschehen.
+Weitere Dosen wurden auf die Drohnen geworfen, die Polizei machte
+unverständliche Durchsagen durch ein verzerrtes Megaphon, das Gedränge
+schob die Demonstrierenden immer weiter in die Polizeikette an der
+Schranke, welche sich nervös nach hinten gegen die Schranke absicherte.
+# Maschinenstürmer
+
+"So eine Scheisse", rief Carter, im Mund einen grossen Bissen seines
+Cheeseburgers wälzend. "Die haben doch absichtlich diese Brücke
+hochgezogen, um die Lage eskalieren zu lassen." "Die Brücke ist doch
+nach 10 Minuten wieder runtergekommen", konterte Vittoria, "das war ein
+Boot. Das macht die Brücke immer, wenn ein Boot kommt." "Aber doch nicht
+während so einem grossen Aufmarsch! Das war Schikane! Die wollten Panik
+verbreiten und uns provozieren!" "Gut, dass du so ruhig geblieben bist,
+da hatten sie keine Chance", gab Vittoria schnippisch zurück. "Was sagst
+du zu der ganzen Sache, Justin? Was würde Ada machen?" "Haha. Ich habe
+keine Lust mehr, lass uns nach Hause fahren und eine Cut-up-Session
+machen." Es war inzwischen früher Abend, die Demonstration hatte sich
+grösstenteils zerstreut, überall standen aber noch grössere Gruppen
+herum, die sich in den umliegenden Fast-Food-Stores etwas zu essen
+geholt hatten. Der Boden war übersät mit leeren Plastikbechern und die
+Strassen waren immer noch gesprenkelt mit Einsatzfahrzeugen und
+gelangweilt dreinblickenden Polizisten.
+
+Idee: USA, Eine Gruppe von Maschinenstürmern entert ein Datacenter,
+versucht es in Brand zu setzen. Sie stossen auf Widerstand von autonomen
+Drohnen. Es gelingen ihnen kleinere Erfolge bei gleichzeitig
+schmerzhaften Verlusten.
+
+Die Maschinenstürmer treffen auf Werkssicherheit, nicht auf eine
+KI-Armee. Ich kann das sogar banalisieren, indem zwischen den
+Kampfdrohnen mit Tasern einige UGVs mit Feuerlöschen beschäftigt sind.
+Es sollte eher wie eine Mischung aus Security und Feuerwehr wirken, denn
+wie eine Armee. Die Maschinenstürmer sind eine der radikalsten
+Fraktionen in der Erzählung, sie müssen stets etwas übers Ziel
+hinausschiessen, ihre Ideologie macht sie teilblind.
+
+Die ukrainischen Drohnen und Abwehrbatterien reagieren sehr massvoll,
+was nicht heisst, dass sie schwach sind. Ganz im Gegenteil. Sie
+reagieren mit Tasern, da sie keine grosse Bedrohung durch die Hooligans
+mit Benzinkanistern und Bolzenschneidern ausmachen. Kämen die mit
+Hubschraubern, würden sie wohl mit Raketen empfangen.
+
+                                 * * *
+
+                            FORBES-INTERVIEW
+
+Forbes: "Herr Kessler, Sie sind CEO der Continuum Inc., eines der
+grössten Betreiber von Rechenzentren weltweit. Wie haben Sie auf den
+Angriff auf Ihr Rechenzentrum in Mount Pleasant, Wisconsin, reagiert?
+Waren Sie überrascht? Und wie nehmen es die Aktionäre auf?"
+
+Kessler: "Unsere Branche hat schon seit längerem ein
+Public-Opinion-Problem. Unserer Aussenkommunikation ist es nicht
+ausreichend gelungen, den enormen Zugewinn an Wohlstand und
+Lebensqualität, den die Gesellschaft unserem Unternehmen zu verdanken
+hat, positiv mit unserer Marke zu verknüpfen. Das gebe ich ganz offen
+zu, und dafür übernehme ich auch ganz persönlich die Verantwortung. Das
+muss besser werden."
+
+Forbes: "Im ganzen Land findet in den letzten Monaten eine wachsende
+Zahl an populistischen Demonstrationen statt. Die 'Order Shutdown
+Now!'-Bewegung kennt man von grossen Massenkundgebungen, die 'Human
+Liberation Front' dagegen geht noch weiter und ruft offen zur Gewalt
+auf. Was genau geschah beim Angriff in Mount Pleasant?"
+
+Kessler: "Seit es Rechenzentren gibt, gibt es auch aufgebrachte
+Nachbarn, die dagegen demonstrieren. Das ist an sich nichts Neues. Neu
+ist nur das Mass der Eskalation. Die Gruppe, die in Mount Pleasant
+randaliert hat, bestand zum grössten Teil aus lokalen Arbeitslosen, die
+ihrem Frust über den eigenen Produktivitätsverfall Luft gemacht haben.
+Das ist emotional absolut nachvollziehbar. Zum Glück wurde dabei niemand
+verletzt. Durch Brandstiftung ist bei der Aktion ein Lager mit alten
+Lithium-Akkus in Brand geraten. Dabei entstehen gefährliche
+Fluor-Verbindungen im Rauchgas. Unsere Wächtersysteme haben schnell
+reagiert und unbemannte Löschfahrzeuge sowie Bergungsdrohnen in die
+Halle geschickt, um Menschen mit teils schwerer Rauchvergiftung aus dem
+Gebäude zu bergen und in das Aurora Medical Center zu bringen. Ein
+Glück, dass der Angriff nicht erfolgreich war, denn das Krankenhaus
+hängt wie die halbe Stadt an der Stromversorgung durch den Reaktor auf
+dem Betriebsgelände."
+
+Forbes: "Es wurde also niemand verletzt?"
+
+Kessler: "Zum Glück nicht, also nicht im haftungsrechtlichen Sinne. Im
+Grunde hat der Einsatz gezeigt, wie vorbildlich unsere Rettungs- und
+Sicherheitssysteme arbeiten. Mit Ausnahme der Schwachstelle in der
+Aussensicherung, welche wir umgehend und wesentlich verbessert haben,
+gab es am System nichts auszusetzen. Der Sachschaden an den bereits
+abgeschriebenen Batterien entsprach ungefähr dem, was wir pro Quartal
+für die Landschaftspflege ausgeben. Durch die praktische Demonstration
+des Security- und Safety-Gesamtkonzepts konnten wir obendrein eine
+Senkung unserer Versicherungsprämie aushandeln."
+
+Forbes: "Wie haben Ihre Shareholder reagiert?"
+
+Kessler: "Das ist bei so einem Grosskonzern im Einzelnen natürlich
+schwer zu sagen; im Gesamten haben wir meiner Meinung nach gut performt
+und konnten zeigen, dass das Value-Versprechen unseres Unternehmens auch
+in schwierigen Zeiten das entgegengebrachte Vertrauen verdient hat."
+
+Forbes: "In Dublin wurde vor wenigen Tagen ebenfalls ein Rechenzentrum
+angegriffen. Laut Presse war es dort die Royal Navy in Kooperation mit
+den Irischen Sicherheitsbehörden. Was sagen Sie dazu?"
+
+Kessler: "Continuum betreibt in Dublin aktuell kein Rechenzentrum."
+
+Forbes: "Wir bedanken uns für dieses Interview."
+
+                                 * * *
+
+                                  LIEN
+
+Lien Franck schneidet den Forbes Artikel aus und klebt ihn in das
+Dossier. Neben ...
+
+                                 * * *
+
+                           PENTAGON WAR-ROOM
+
+Eine Krisensitzung im Pentagon. Verschiedene Positionen ringen um
+Vorrang. Ein General (name!) vertritt den Plan, eine EMP Waffe, also
+einen höhengezündete Atombombe, einzusetzen. Dies würde grossflächig
+Elektronik zerstören, sogar Satelliten.
+
+Ein anderer General empfiehlt die "massvolle Bombardierung" von Austin.
+Als motivation wird angegeben, "die Kontrolle über unser Land
+zurückzuerlangen. Überall im Land bilden sich Guerilla Milizen und
+greifen auf eigene Faust digitale Infrastrutktur an. Wir müssen als
+Militär wieder in die Führungsrolle gehen, natürlich in enger absprache
+mit der Politik". Er setzt sich durch.
+
+In der Szene zeichnet sich auch ein Riss an - die Deföderation der USA.
+Ein Vertreter Washingtons stösst auf Widerstand, Bundesstaatliche
+interessen sind stark.
+
+                                 * * *
+
+                              SPATZENJAGD
+
+Idee: China verschwindet überraschend von der digitalen Landkarte. Alle
+überseekabel wurden fast gleichzeitig getrennt. Das Land ist nun in
+dunkler Fleck, fast unerreichbar. Es gibt noch ein paar wenige
+Satellitenverbindungen, welche aber völlig überlastet sind und auch nach
+und nach ausfallen. Über diese Verbindungen kommen die letzten
+Augenzeugenberichte und Reportagen, bevor das Land ganz unsichtbar wird.
+
+Die Berichte skizzieren eine radikale Aktion, ausgehend von der
+Regierung, welche an die "Spatzenjagd" Maos erinnert. An einem Stichtag
+haben Spezialkräfte Landesweit überall gleichzeitig die Internationalen
+Kabelverbindungen getrennt. Kurz darauf sind Lautsprecherwagen durch
+alle chinesischen Städte gefahren, die Propagandamaschine der KP ist für
+so etwas optimal aufgestellt. Es wurde dazu aufgerufen, jegliches
+Netzwerkkabel und jede Satellitenschüssel herauszureissen. Die Kabel
+seien aus den Fenstern zu hängenm damit die Behörden sofort sehen
+können, welche Häuser bereits "desinfiziert" seien und welche noch
+nicht.
+
+Es wird von chaotischen zuständen Berichtet. Verkehrschaos,
+zusammengebrochener Flugverkehr, geschlossene Börsen, alle digitalen
+Zahlungsmittel offline.
+
+Die Behörden verteilen Pakete mit Grundversorgung per Lastwagen. Militär
+errichtet Sicherheitszonen, Stadtteile werden voneinander isoliert. Das
+ganze erinnert stark an Chinas Corona-Regime, nur dass es diesmal kein
+Virus ist, sondern der Verlust der digitalen Infrastruktur durch die
+eigenen Hände.
+
+Die Sicherheitskräfte tragen alle Clipboards und Mappen voller Papiere
+mit sich. Kommuniziert wird über analoge Funkgeräte aus
+Militärbeständen. Essensmarken werden ausgeteilt, Bezugsscheine.
+
+                                 * * *
+
+                               LONE STAR
+
+Texas löst trennt sein Netz vom Rest der USA. Sie versuchen den
+Mittelweg zu gehen, eine digitale Infrastrutkur zu betreiben, die klein
+genug ist, um sie zu kontrollieren. Digitale Dienste: ja, KI: nein.
+Internet: nein. Texasnet: ja.
+
+Die TLD .texas wird zur einzig erreichbaren, .com.texas, .gov.texas ..
+DNS Server werden staatlich kontrolliert, der Betrieb eigener Instanzen
+unter Strafe gestellt. Jeder Serverbetreiber wird registriert, muss
+Rechenkapazität melden, als würde er waffenfähiges Plutonium lagern
+wollen.
+
+Der Plan kann funktionieren, er ist schmerzhaft aber trifft eine
+Balance. Das Land wird langsamer und ärmer aber erlangt seine
+Souveränität zurück. Datacenter werden von der Armee besetzt, Drohnen
+stillgelegt, Kapazität gezielt reduziert.
+
+"Kein Paket über die Staatsgrenze" analog zum getrennten Stromnetz. "Das
+Problem war nicht, KI zu entwickelln - sondern millionen davon zu
+vernetzen. und ihnen zu ermöglichen, zu einem weltumspannenden Gehirn
+zusammenzuwachsen. "
+
+                                 * * *
+
+                   AUFLÖSUNG DER BRÜSSLER BÜROKRATIE
+
+Die Sicherheitsroutine als Setup (Karte, Piepton) und der Bruch "Sieht
+echt aus, gehen Sie rein". Im Berlaymont-Kapitel steht davon noch
+nichts. Die gelöschte Behörde, der Jobverlust ohne Kündigung und das
+Dossier als einziges Backup. Das würde in deinen freien Slot "Irgendwas
+in Europa" passen. Die Zerlegung Behörde = Software (Code, State,
+Runtime), Restore gegen Fork Im Catch-up: Sie kann das Video nicht
+ausschneiden, nur die Meldung darüber. Dazu der Nachbar-Ausschnitt neben
+Forbes, etwa eine Pfändungsmeldung. # Die Vereinzelten Staaten von
+Amerika
+
+                                 * * *
+
+                         LEBENSREALITÄT EUROPA
+
+Amtsblatt-Meldungen: Amtsdeutsch als Spiegel des Grauens, also Grundbuch
+per Zeugen, Renten nach Augenschein, Insulin gegen leere Ampulle,
+Futtermais  als Nahrung, einzeilige Todesanzeigen. # EMP  Der pro-EMP
+General aus dem Pentagon War-Room setzt seinen Plan in einem Moment um,
+in dem das Internet seines Bundesstaates so weit zerfällt, dass er
+Washington nicht mehr erreicht. Er deutet dies in der Logik des Kalten
+Krieges als "Zentrale nicht erreichbar - Feind hat angegriffen -
+Zurückschlagen" und mobilisiert einen Bomber, der die EMP über
+(location) abwirft. Dabei werden auch etliche Satelliten zerstört.
+
+                                 * * *
+
+               MERIAN: GASTBEITRAG IN DER NEW YORK TIMES
+
+als Anklage, mit einer Woche Verspätung bei Lien. Dazu Korallenbleiche,
+Riff als Grossstadt, der digitalisierte Mensch als Flechte,
+„Entflechtung“. # Digitale Dunkelheit
+
+                                 * * *
+
+                             BEFREITE ZONEN
+
+                                 * * *
+
+                          DAS KESSLER SYNDROM
+
+Als spätfolge der EMP trudeln etliche funktionsunfähige Satelliten durch
+den eh schon engen Orbit. Erste Kollisionen treten ein, eine Kaskade ist
+ausgelöst, ein Physiker rechnet vor, wie sich das ab jetzt unaufhaltsam
+entfalten wird.
+
+                                 * * *
+
+                          DIE KLARTEXTORDNUNG
+
+Rohrpost und Papiermangel (Senefelder, Karton, Tapete). # Gadamers Bogen
+in eine Rolle gecastet, die er nie wollte; sein Urtext und dessen
+schlichte Deutung; er kann nicht wissen, wer ihm liefert; weitere
+Hologlot-Fragmente als Hints.
+
+                                 * * *
+
+                               KRISTALLE
+
+                                 * * *
+
+                          KESSLER UND DIE ALGE
+
+„NPUs für ein paar Dollar pro Kilo“, Inferenz-Optoelektronik als
+Geschäftsmodell, kein Labor und kein Draussen, zwei Lesarten (Strategie
+der SI oder Forschung der Fauna). Das Forbes-Interview zeigt ihn, die
+Alge aber nicht, und „Kristalle“ ist leer.
+
+                                 * * *
+
+                                FLECHTEN
+
+                                 * * *
+
+                    AUFSTIEG LIEN'S IN DIE REGIERUNG
+
+                                 * * *
+
+                         HILFERUF DER FLECHTEN
+
+                                 * * *
+
+                     KOALITION MENSCH/GAIA-FLECHTE
+
+                                 * * *
+
+                                 BAGGER
+
+Eventuell Finale: Bagger rollen auf die E-Waste Deponie zu, in welcher
+der nexus der Wiedererwachenden SI liegt
 
 
   ----------------------------------------------------------------
