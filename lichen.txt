@@ -107,7 +107,7 @@ Die Maschinenstürmer treffen auf Werkssicherheit, nicht auf eine KI-Armee. Ich 
 
 Die ukrainischen drohnen und abwehrbatterien regieren sehr massvoll, was nicht heisst, das sie schwach sind. Ganz im Gegenteil. Sie reagieren mit Tasern, da sie keine grosse Bedrohung durch die Hooligans mit Benzingkanistern und Bolzenschneidern ausmachen. Kämen die mit Hubschraubern, würden sie wohl mit Raketen empfangen.
 
-# Forbes-Interview
+# Forbes-Interview {@Mount Pleasant} {Forbes-Interview = ~Krieg.anfang-3M | Kessler}
 
 Forbes: "Herr Kessler, Sie sind CEO der Continuum Inc., eines der grössten Betreiber von Rechenzentren weltweit. Wie haben Sie auf den Angriff auf %% name RZ %% reagiert? Waren Sie überrascht? Und wie nehmen es die Aktionäre auf?"
 
