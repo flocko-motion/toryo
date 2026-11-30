@@ -139,7 +139,7 @@ Vittoria stellte erschrocken fest, dass sie Justin nicht mehr sah, und spürte p
 Endlich entdeckte sie Justin wieder, er war nur einige Meter von ihr entfernt hinter einem Transparent. Carter stand neben ihm und rief: "Die haben die Scheiss-Brücke hochgezogen, Bullenschweine!" Die Umstehenden grölten frustrierte Zustimmung. Immer mehr leere Becher und Dosen flogen durch die Luft, eine streifte Vittoria an der Wange. 
 Eine Aludose traf eine unangenehm tief fliegende Kameradrohne, worauf diese in die Menge abstürzte und einen Demonstrierenden am Kopf verletzte. Blut. Eine Bewegung ging durch die Menge. Mehr Drohnen näherten sich dem Tumult, der um den Verletzten entstand, und filmten emotionslos das Geschehen. 
 Weitere Dosen wurden auf die Drohnen geworfen, die Polizei machte unverständliche Durchsagen durch ein verzerrtes Megaphon, das Gedränge schob die Demonstrierenden immer weiter in die Polizeikette an der Schranke, welche sich nervös nach hinten gegen die Schranke absicherte.
-# Maschinenstürmer
+# Maschinenstürmer {@Mount Pleasant} {Sturm_Mount_Pleasant = Demo_Milwaukee+8h | Justin, Vittoria}
 
 "So eine Scheisse", rief Carter, im Mund einen grossen Bissen seines Cheeseburgers wälzend. "Die haben doch absichtlich diese Brücke hochgezogen, um die Lage eskalieren zu lassen."
 "Die Brücke ist doch nach 10 Minuten wieder runtergekommen", konterte Vittoria, "das war ein Boot. Das macht die Brücke immer, wenn ein Boot kommt."
