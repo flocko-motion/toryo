@@ -1958,11 +1958,14 @@ document.addEventListener("dblclick", ev => {
 });
 function startInsert(ln) {
   const f = fileByRel(ln.dataset.file); if (!f || f.text == null) return;
-  const line = +ln.dataset.line, old = f.text.split("\n")[line - 1];
+  const rel = ln.dataset.file, head = +ln.dataset.line;
+  // Titelansicht: auf einer Überschrift kommt die neue Zeile nach dem ganzen Kapitel
+  const atChapter = ui.folded.has(rel) && headsOf(f).some(h => h.line === head);
+  const line = atChapter ? foldEnd(rel, head) : head, old = f.text.split("\n")[line - 1];
   ui.editing = true;
   const row = document.createElement("div"); row.className = "ln";
   row.innerHTML = `${ln.querySelector(".pg") ? '<span class="pg"></span>' : ""}<span class="no">+</span>`;
-  const ta = document.createElement("textarea"); ta.placeholder = "Neuer Absatz … (Enter speichert, auch leer; Esc bricht ab)";
+  const ta = document.createElement("textarea"); ta.placeholder = atChapter ? "Neue Zeile nach dem Kapitel … (mit # beginnen für ein neues Kapitel; Enter speichert, Esc bricht ab)" : "Neuer Absatz … (Enter speichert, auch leer; Esc bricht ab)";
   row.appendChild(ta); ln.after(row);
   const fit = () => { ta.style.height = "auto"; ta.style.height = ta.scrollHeight + "px"; };
   fit(); ta.focus(); ta.addEventListener("input", fit);
@@ -1975,6 +1978,7 @@ function startInsert(ln) {
       // Im Manuskript trennt eine Leerzeile die Absätze; in Notizen reicht ein Zeilenumbruch.
       const sep = f.kind === "script" && old.trim() ? "\n\n" : "\n";
       ui.sel = { file: ln.dataset.file, line: line + sep.length };
+      if (atChapter && !/^#/.test(val) && line > head) { (ui.expanded[rel] = ui.expanded[rel] || new Set()).add(f.text.split("\n")[head - 1]); }   // neuer Absatz gehört zum Kapitel: aufklappen, damit er sichtbar ist
       await postEdit({ kind: "text", file: ln.dataset.file, line, old, new: old + sep + val, label: "eingefügt" });
       await refreshNow();
     } else { row.remove(); }
@@ -2085,7 +2089,7 @@ document.addEventListener("keydown", ev => {
       "}": () => moveSel(p, 1, false, true), "{": () => moveSel(p, -1, false, true),
       g: () => selectLine(ls[0], false), G: () => selectLine(ls[ls.length - 1], false),
       i: () => { const ln = ui.sel && document.querySelector(`[data-pbody="${p}"] .ln[data-edit][data-file="${CSS.escape(ui.sel.file)}"][data-line="${ui.sel.end ?? ui.sel.line}"]`); if (ln) startEdit(ln); },
-      o: () => { const ln = ui.sel && document.querySelector(`[data-pbody="${p}"] .ln[data-edit][data-file="${CSS.escape(ui.sel.file)}"][data-line="${selHi()}"]`); if (ln) startInsert(ln); },
+      o: () => { const ln = ui.sel && document.querySelector(`[data-pbody="${p}"] .ln[data-edit][data-file="${CSS.escape(ui.sel.file)}"][data-line="${Math.max(ui.sel.line, ui.sel.end ?? ui.sel.line)}"]`); if (ln) startInsert(ln); },
       d: () => { if (ui.lastD && Date.now() - ui.lastD < 600) { ui.lastD = 0; deleteSelection(); } else ui.lastD = Date.now(); },
       u: () => undoLast(),
       y: () => copySelection(),
