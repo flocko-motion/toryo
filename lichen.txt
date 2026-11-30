@@ -60,7 +60,9 @@ Er war kein Atomphysiker, doch er verstand genug, um sich hochmotiviert auf den 
 
 # Irish Times
 
-Dublin: Gestern kurz nach Mitternacht kam es in der Nähe des Casement Aerodrome, allgemein bekannt als Baldonnel Militärflughafen, zu mehreren heftigen Explosionen auf dem Gelände des Baldonnel Data Centers. Gut informierte Quellen berichten, es habe sich um eine konzertierte Aktion der Royal Navy mit den Irischen Sicherheitsbehörden gehandelt, um Cyberangriffe aus den USA auf den Europäischen Kontinent zu verhindern. Diese drastischen Massnahmen seien nötig gewesen, da von genanntem Data Center permanent Angriffe auf Europäische Infrastruktur stattfanden. Der Betreiber des Data Centers konnte nicht ermittelt werden, Eigentümer ist ein komplexes Geflecht aus Holding Gesellschaften, welches stündlich seine Struktur und Zusammensetzung verändert. Für die Bevölkerung ging durch die Aktion laut offizieller Stellen zu keiner Zeit Gefahr aus. 
+"Dublin: Gestern kurz nach Mitternacht kam es in der Nähe des Casement Aerodrome, allgemein bekannt als Baldonnel Militärflughafen, zu mehreren heftigen Explosionen auf dem Gelände des Baldonnel Data Centers. Gut informierte Quellen berichten, es habe sich um eine konzertierte Aktion der Royal Navy mit den Irischen Sicherheitsbehörden gehandelt, um Cyberangriffe aus den USA auf den Europäischen Kontinent zu verhindern. Diese drastischen Massnahmen seien nötig gewesen, da von genanntem Data Center permanent Angriffe auf Europäische Infrastruktur stattfanden. Der Betreiber des Data Centers konnte nicht ermittelt werden, Eigentümer ist ein komplexes Geflecht aus Holding Gesellschaften, welches stündlich seine Struktur und Zusammensetzung verändert. Für die Bevölkerung ging durch die Aktion laut offizieller Stellen zu keiner Zeit Gefahr aus."
+
+Lien Franck schnitt den Artikel aus einer Druckausgabe der Irish Times aus, welche in einem grossen Paket mit anderen Europäischen und Internationalen Zeitungen  täglich in ihr Büro bei der Europäischen Kommission geliefert wurde. Sie klebte den Artikel neben "Maisfrachter 
 
 # Lien Franck {@Berlaymont} {Anruf bei Gadamer = ~Operation_Dublin+2D | Lien, Gadamer}
 
