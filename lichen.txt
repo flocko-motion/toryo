@@ -167,4 +167,6 @@ Der pro-EMP General aus dem Pentagon War-Room setzt seinen Plan in einem Moment 
 
 # Das Kessler Syndrom
 
+# Die Klartextordnung
+
 Als spätfolge der EMP trudeln etliche funktionsunfähige Satelliten durch den eh schon engen Orbit. Erste Kollisionen treten ein, eine Kaskade ist ausgelöst, ein Physiker rechnet vor, wie sich das ab jetzt unaufhaltsam entfalten wird.
