@@ -141,7 +141,8 @@ tr.hl td { background: color-mix(in srgb, var(--accent) 18%, transparent); }
 .src .mrg { border: none; border-radius: 4px; cursor: pointer; font-size: 15px; font-weight: 700; line-height: 18px; width: 22px; height: 20px; padding: 0; color: #fff; background: #4f7fc0; }
 .src .del { background: #c9443a; }
 .src .del.confirm { width: auto; padding: 0 6px; font-size: 12px; }
-.src textarea { width: 100%; font: inherit; color: var(--ink); background: var(--panel); border: 1px solid var(--accent); border-radius: 4px; padding: 2px 4px; resize: none; overflow: hidden; }
+.src textarea { flex: 1; min-width: 0; width: 100%; box-sizing: border-box; font: inherit; color: var(--ink); background: color-mix(in srgb, var(--accent) 10%, transparent); border: 0; outline: none; border-radius: 0; padding: 0; margin: 0; resize: none; overflow: hidden; white-space: pre-wrap; overflow-wrap: anywhere; caret-color: var(--accent); }
+.src .ln.editing { box-shadow: inset 2px 0 0 var(--accent); }
 .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 3000; display: flex; align-items: center; justify-content: center; }
 .modal { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 16px; width: min(720px, 92vw); max-height: 80vh; overflow: auto; box-shadow: 0 8px 32px rgba(0,0,0,.3); }
 .modal h2 { margin: 0 0 8px; } .modal .btns { display: flex; gap: 8px; justify-content: flex-end; margin-top: 12px; }
@@ -1936,7 +1937,12 @@ function startEdit(ln) {
   ui.editing = true;
   ui.sel = { file: ln.dataset.file, line };   // der bearbeitete Absatz bleibt danach gewählt (Pfeiltasten gehen von hier weiter)
   const tx = ln.querySelector(".tx");
-  const ta = document.createElement("textarea"); ta.value = old; tx.replaceWith(ta);
+  const ta = document.createElement("textarea"); ta.value = old;
+  // gleiche Schrift und Box wie der angezeigte Text, damit beim Wechsel nichts springt
+  const cs = getComputedStyle(tx);
+  for (const k of ["fontFamily", "fontSize", "fontWeight", "fontStyle", "lineHeight", "letterSpacing", "marginTop", "marginBottom", "paddingTop", "paddingBottom"]) ta.style[k] = cs[k];
+  ta.style.minHeight = tx.getBoundingClientRect().height + "px";
+  ln.classList.add("editing"); tx.replaceWith(ta);
   const fit = () => { ta.style.height = "auto"; ta.style.height = ta.scrollHeight + "px"; };
   fit(); ta.focus(); ta.addEventListener("input", fit);
   let done = false;
@@ -1966,7 +1972,8 @@ function startInsert(ln) {
   const row = document.createElement("div"); row.className = "ln";
   row.innerHTML = `${ln.querySelector(".pg") ? '<span class="pg"></span>' : ""}<span class="no">+</span>`;
   const ta = document.createElement("textarea"); ta.placeholder = atChapter ? "Neue Zeile nach dem Kapitel … (mit # beginnen für ein neues Kapitel; Enter speichert, Esc bricht ab)" : "Neuer Absatz … (Enter speichert, auch leer; Esc bricht ab)";
-  row.appendChild(ta); ln.after(row);
+  { const ref = ln.querySelector(".tx"), cs = ref && getComputedStyle(ref); if (cs) for (const k of ["fontFamily", "lineHeight"]) ta.style[k] = cs[k]; if (ln.closest(".prose")) ta.style.fontSize = "16px"; }
+  row.classList.add("editing"); row.appendChild(ta); ln.after(row);
   const fit = () => { ta.style.height = "auto"; ta.style.height = ta.scrollHeight + "px"; };
   fit(); ta.focus(); ta.addEventListener("input", fit);
   let done = false;
