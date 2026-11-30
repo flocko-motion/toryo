@@ -111,7 +111,7 @@ Die ukrainischen drohnen und abwehrbatterien regieren sehr massvoll, was nicht h
 
 Forbes: "Herr Kessler, Sie sind CEO der Continuum Inc., eines der grössten Betreiber von Rechenzentren weltweit. Wie haben Sie auf den Angriff auf %% name RZ %% reagiert? Waren Sie überrascht? Und wie nehmen es die Aktionäre auf?"
 
-Kessler: "Unsere Branche hat schon seit längerem ein Public Opinion Problem. Unserer Aussenkommunikation ist es nicht ausreichend gelungen, den enormen Zugewinn an Wohlstand und Lebensqualität, welche die Gesellschaft unserem Unternehmen zu verdanken hat, positiv mit unserer Marke zu verknüpfen. Das gebe ich ganz offen zu und dafür übernehme ich auch ganz persönlich die Verantwortung. Das muss besser werden."
+Kessler: "Unsere Branche hat schon seit längerem ein Public-Opinion-Problem. Unserer Aussenkommunikation ist es nicht ausreichend gelungen, den enormen Zugewinn an Wohlstand und Lebensqualität, den die Gesellschaft unserem Unternehmen zu verdanken hat, positiv mit unserer Marke zu verknüpfen. Das gebe ich ganz offen zu, und dafür übernehme ich auch ganz persönlich die Verantwortung. Das muss besser werden."
 
 Forbes: "Im ganzen Land findet in den letzten monaten eine wachsende Zahl an populistischen Demonstrationen statt. Die 'Order Shutdown Now!' Bewegung kennt man von grossen Massenkundgebungen, die  'Human Liberation Front' dagegen geht noch weiter und ruft offen zur Gewalt auf. Was genau geschah beim Angriff auf %% name RZ %%"?
 
