@@ -2,6 +2,7 @@ cairns.md
 ensemble.md
 gadamer.md
 hogarth.md
+justin.md
 kessler.md
 lien-franck.md
 merian.md
@@ -10,3 +11,4 @@ schwendener-tochter.md
 schwendener.md
 si.md
 treub.md
+vittoria.md

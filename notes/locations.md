@@ -16,6 +16,14 @@ Sitz der Europäischen Kommission. In Lichen: Lien Franck (Praktikantin in TL1, 
 
 Hauptsitz der Europäischen Kommission am Schuman-Platz, Brüssel: Präsidentin, Kommissare, Generalsekretariat. DG CONNECT sitzt nicht hier, sondern in Auderghem (Avenue de Beaulieu 25). In Lichen: Liens Arbeitsplatz im Krieg, eine Krisenzelle des Generalsekretariats (proposed, Claude, 29.11.2026; `characters/lien-franck.md`). Koordinaten ungefähr.
 
+## Milwaukee {Ort: 43.042, -87.907 | Milwaukee, Cathedral Square Park}
+
+Grösste Stadt Wisconsins, eine halbe Stunde nördlich von Mount Pleasant über die I-94. In Lichen: Studenten-WG von Justin und Vittoria; Demo „Order Shutdown Now!“ ab dem Cathedral Square Park (East Town, Block zwischen Kilbourn Ave, Jackson St, Wells St, Jefferson St; realer Startpunkt grosser Kundgebungen), Marsch über die Wisconsin Avenue bis zur Zugbrücke über den Milwaukee River (`lichen.txt`). Koordinaten = Cathedral Square Park, ungefähr.
+
+## Mount Pleasant, Wisconsin {Ort: 42.716, -87.880 | Mount Pleasant}
+
+Gemeinde bei Racine, Wisconsin. In Lichen: Rechenzentrum von Continuum Inc. mit eigenem Reaktor auf dem Gelände, der die halbe Stadt mitversorgt (Flo, 30.11.2026; in der Zukunft üblich). Ziel des Angriffs der „Human Liberation Front“ (`lichen.txt`, Forbes-Interview). (Claude, recherchiert 30.11.2026) Realer Hintergrund: ehemaliges Foxconn-Gelände (versprochen 13.000 Arbeitsplätze, geschaffen 281), heute KI-Rechenzentren. Koordinaten ungefähr.
+
 ## Genf {Ort: 46.204, 6.143 | Geneva}
 
 Sitz der internationalen Kontrollstelle für Telekommunikation zwischen Kontinenten (Nachfolgerin der ITU), an die Schwendeners Berichte gehen.

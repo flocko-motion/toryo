@@ -58,6 +58,11 @@ Nie: gestelzte Fremdwörter, Selbstzweifel-Syntax.
 
 - Macht vermutlich etwas völlig anderes; wird nicht gebraucht. (Flo) Sein Tod könnte in einer Zeile erwähnt werden: Er wollte die SI vermarkten oder Ähnliches und wurde von einem Mob überrannt.
 
+## In Lichen
+
+- **Forbes-Interview (`lichen.txt`):** Ausweichen als Rhetorikklassiker (Flo, 30.11.2026): „Wir haben nichts falsch gemacht, das ist alles ein Kommunikationsproblem, die Leute sind zu doof, wir geben uns weiter Mühe.“ Perlen des Zynismus: Schaden in der Grössenordnung der Landschaftspflege pro Quartal, gesenkte Versicherungsprämie, „Produktivitätsverfall“ für Jobverlust.
+  - (Flo) Doppelte Betonung von Rettung, Sicherheit, Safety, während er die Opfer „entopfert“, weil sie haftungsrechtlich nicht relevant sind („nicht im haftungsrechtlichen Sinne“). (Claude) Erst deutsch „Rettungs- und Sicherheitssysteme“, dann dasselbe auf Englisch als „Security- und Safety-Gesamtkonzept“: dieselben Wörter, nur aufgeblasen.
+
 ## Lebensdaten
 
 - {Kessler.geburt = ~Toryo-55 | Kessler | *} (proposed) Annahme von Claude: Mitte fünfzig in Tōryō (Konzernvorstand). In Lichen evtl. früher Tod durch einen Mob (siehe oben).
