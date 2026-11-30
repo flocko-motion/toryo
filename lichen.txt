@@ -129,7 +129,7 @@ Vittoria blickte genervt nach oben: "Da ist bestimmt auch die Scheiss-Drohne dab
 "Warst du noch nie auf ner Demo?" konterte Justin. "Immerhin sind es Menschen" kommentierte Vittoria. 
 "Naja, bei manchen bin ich mir da nicht ganz sicher. Schau mal, was das für ein Typ ist, neben dem Wasserwerfer. Der sieht aus wie Robocop aus diesem 80er Jahre Cut-Up."
 
-"Wilkommen auf dem grossen Human Rights Marsch!" rief eine ohrenbetäubende Stimme von der Hauptbühne. "De-gitize the planet!". Die Menschenmenge gröhlte ihre Zustimmung heraus. 
+"Wilkommen auf dem grossen Human Rights Marsch!" rief eine ohrenbetäubende Stimme von der Hauptbühne. "De-gitize the planet!". Die Menschenmenge gröhlte ihre Zustimmung heraus und wedelte mitgebrachte Schilder, Fahnen und Transparent.
 
 %% Grosse Demonstrationen in vielen Städten der USA. Eine neue Bewegung nennt sich "Order Shutdown Now!", was man auch als "Order! Shutdown Now!" oder "Order! Shutdown! Now!" lesen kann, wobei "Order" die Projektionsfläche ist, für z.B. "A Human Order", "Regierung, mach Ordnung!", "Wir wollen die alte Ordnung zurück!" oder "Ordnung statt Techno-Anarchie!". Die Ikone der Bewegung ist Ada Lovelace, die erste Programmiererin, welche des Satz "he Analytical Engine has no pretensions whatever to originate anything. It can do whatever we know how to order it to perform." - Lady Lovelace' Objection%%
  %% Auf der Demonstration %%
