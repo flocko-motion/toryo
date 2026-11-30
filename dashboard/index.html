@@ -65,6 +65,8 @@ nav button.act { font-weight: 600; }
 .ptitle { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .pbtn { border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 4px; cursor: pointer; font-size: 12px; padding: 0 6px; }
 .pbtn:disabled { opacity: .35; cursor: default; }
+.pbtn.on { background: color-mix(in srgb, var(--accent) 18%, var(--panel)); }
+.foldn { font-size: 11px; color: var(--muted, #888); margin-left: 8px; font-weight: normal; }
 .pbody { flex: 1; overflow: auto; padding: 8px; min-height: 0; }
 .pbody .panel { padding: 10px; }
 .gutter { cursor: col-resize; position: relative; }
@@ -595,7 +597,9 @@ const ui = {
   split: store.get("split", 0.5),
   restore: [null, null],
   views: [null, null],
-  showDeps: store.get("showDeps", true),   // Zeitausschnitt der Timeline je Spalte
+  showDeps: store.get("showDeps", true),
+  folded: new Set(store.get("folded", [])),   // eingefaltete Textdateien (nur Überschriften sichtbar)
+  clip: store.get("clip", null),             // ausgeschnittener / kopierter Bereich {lines, from}   // Zeitausschnitt der Timeline je Spalte
   view: null,            // {t0, t1} Zeitfenster der Timeline
   hiddenLanes: new Set(store.get("hiddenLanes", [])),
   hiddenEpochs: new Set(store.get("hiddenEpochs", [])),
@@ -899,8 +903,11 @@ function sourceView(f, opts = {}) {
     else ctlAt[h.newStart] = k;                               // Knöpfe an die erste neue Zeile
   });
   const shownHunk = new Set();
+  const folded = ui.folded.has(relPath(f)) && !off, heads = folded ? headsOf(f) : null, headSet = folded ? new Set(heads.map(h => h.line)) : null;
   const delRow = (txt, ctl, k) => `<div class="ln dl" data-hk="${k}"><span class="no">−</span><span class="tx"><span class="dd">${esc(txt) || "&nbsp;"}</span></span>${ctl || ""}</div>`;
-  f.text.split("\n").forEach((raw, i) => {
+  const allLines = f.text.split("\n");
+  allLines.forEach((raw, i) => {
+    if (folded && !headSet.has(i + 1)) return;
     const ln0 = i + 1 + off;
     for (const d of before[ln0] || []) {   // gelöschte Zeilen vor dieser Zeile
       if (!shownHunk.has(d.k)) { shownHunk.add(d.k); out.push(`<div class="hbar" data-hk="${d.k}">${hunkCtl(relPath(f), d.k)}</div>`); }
@@ -923,6 +930,7 @@ function sourceView(f, opts = {}) {
       const h = raw.match(/^(#{1,4})\s+(.*)$/);
       if (h) {
         cls = "h" + h[1].length; body = inlineMd(h[2], ctx);
+        if (folded) { const nx = nextHead(relPath(f), i + 1), cnt = allLines.slice(i + 1, nx - 1).filter(l => l.trim() && !/^\s*%%/.test(l)).length; body += `<span class="foldn">${cnt ? `${cnt} Absatz${cnt === 1 ? "" : "e"}` : "leer"}</span>`; }
         const miss = prose && h[1].length <= 2 ? headMissing(f)[i + 1] : null;   // Szene ohne Ort/Zeit: dezente Warnung
         if (miss && (miss.place || miss.time)) body += ` <span class="hwarn" title="Meist nur vergessen: ${miss.place ? "Ortsmarke {@Ort}" : ""}${miss.place && miss.time ? " und " : ""}${miss.time ? "Zeitmarke {Name = Zeit | Figur}" : ""} in diesem Abschnitt">⚠ ${[miss.place ? "Ort undefiniert" : "", miss.time ? "Zeit undefiniert" : ""].filter(Boolean).join(" · ")}</span>`;
       }
@@ -936,13 +944,13 @@ function sourceView(f, opts = {}) {
     }
     const attrs = edit ? ` data-edit="1" data-file="${esc(relPath(f))}" data-line="${n}"` : "";
     const inSel = ui.sel && ui.sel.file === relPath(f) && n >= selLo() && n <= selHi();
-    const sel = inSel && n === selHi();   // Knöpfe an der letzten Zeile
+    const sel = inSel && (n === selHi() || (folded && n === Math.max(ui.sel.line, ui.sel.end ?? ui.sel.line)));   // Knöpfe an der letzten (sichtbaren) Zeile
     const rowCls = addCls[n] ? " ins" : "";
     const hkAttr = addCls[n] ? ` data-hk="${addCls[n] - 1}"` : "";
     if (ctlAt[n] != null && !shownHunk.has(ctlAt[n])) { shownHunk.add(ctlAt[n]); out.push(`<div class="hbar" data-hk="${ctlAt[n]}">${hunkCtl(relPath(f), ctlAt[n])}</div>`); }
     const hc = "";
     if (inSel && !sel) { out.push(`<div class="ln sel${rowCls}" draggable="true" id="${realKey}-L${n}"${hkAttr}${attrs}><span class="no">${pmark || ""}${n}</span><span class="tx ${cls}">${body}</span>${hc}</div>`); return; }
-    out.push(`<div class="ln${sel ? " sel" : ""}${rowCls}"${sel ? ' draggable="true"' : ""} id="${realKey}-L${n}"${hkAttr}${attrs}><span class="no">${pmark || ""}${n}</span><span class="tx ${cls}">${body}</span>${sel ? `<span class="acts">${selHi() > selLo() ? `<button class="mrg" data-merge="1" title="${selHi() - selLo() + 1} Zeilen zu einem Absatz zusammenführen">≡</button>` : ""}<button class="add" data-add="1" title="Neue Zeile danach">+</button><button class="del" data-del="1" title="Zeile löschen">−</button></span>` : ""}${hc}</div>`);
+    out.push(`<div class="ln${sel ? " sel" : ""}${rowCls}"${sel ? ' draggable="true"' : ""} id="${realKey}-L${n}"${hkAttr}${attrs}><span class="no">${pmark || ""}${n}</span><span class="tx ${cls}">${body}</span>${sel ? `<span class="acts">${selHi() > selLo() && !folded ? `<button class="mrg" data-merge="1" title="${selHi() - selLo() + 1} Zeilen zu einem Absatz zusammenführen">≡</button>` : ""}<button class="add" data-add="1" title="Neue Zeile danach">+</button><button class="del" data-del="1" title="Zeile löschen">−</button></span>` : ""}${hc}</div>`);
   });
   const own = model.owners[realKey];
   const pinfo = prose && !opts.offset ? pageInfo(f) : null;
@@ -1011,6 +1019,13 @@ document.addEventListener("scroll", ev => {
 // Jede Spalte zeigt eine Ansicht: "timeline", "sources", "checks", "decisions",
 // "d:<datei>[:zeile]" oder "c:<figur>[/blatt|events|mentions]". Tabs öffnen in der
 // aktiven Spalte oder werden per Drag in eine Spalte gezogen; Links öffnen in der anderen.
+function textTools(i) {   // Einfalten und ⌥X/⌥C/⌥V für Textansichten
+  const b = viewBase(ui.panes[i]), f = b.startsWith("d:") && files.find(x => x.key === b.slice(2));
+  if (!f || f.text == null) return "";
+  const fo = ui.folded.has(relPath(f)), ed = canEditText(f);
+  return `<button class="pbtn${fo ? " on" : ""}" data-fold="${i}" title="${esc(fo ? "Ausfalten (vi z): ganzen Text zeigen" : clipTitle("fold"))}">${fo ? "▸ Titel" : "▾ Text"}</button>` +
+    (ed ? `<button class="pbtn" data-clip="cut" title="${esc(clipTitle("cut"))}">✂</button><button class="pbtn" data-clip="copy" title="${esc(clipTitle("copy"))}">⧉</button><button class="pbtn" data-clip="paste" title="${esc(clipTitle("paste"))}"${ui.clip ? "" : " disabled"}>📋</button>` : "");
+}
 function viewBase(v) { return v.replace(/:\d+$/, "").replace(/\/.*$/, ""); }
 function tabOfView(v, tabs) {
   const b = viewBase(v);
@@ -1088,7 +1103,7 @@ function render() {
     pane.classList.toggle("active", i === ui.active);
     const col = ui.cols && ui.cols[i];
     if (col) pane.querySelector(".ptabs").innerHTML = col.tabs.map((t, k) => `<span class="ptab${k === col.act ? " on" : ""}" data-ptab="${i}:${k}" title="${esc(viewTitle(k === col.act ? ui.panes[i] : t.v))}">${esc(viewTitle(k === col.act ? ui.panes[i] : t.v))}<span class="pclose" data-pclose="${i}:${k}" title="Tab schliessen">×</span></span>`).join("") + `<span class="ptab padd" data-pnew="${i}" title="Neuer Tab">+</span>`;
-    pane.querySelector(".phead").innerHTML = `<button class="pbtn" data-hist="${i}:-1" title="Zurück" ${histCan(i, -1) ? "" : "disabled"}>◀</button><button class="pbtn" data-hist="${i}:1" title="Vor" ${histCan(i, 1) ? "" : "disabled"}>▶</button><span class="ptitle">${esc(viewTitle(ui.panes[i]))}</span>${sceneSelect(i)}
+    pane.querySelector(".phead").innerHTML = `<button class="pbtn" data-hist="${i}:-1" title="Zurück" ${histCan(i, -1) ? "" : "disabled"}>◀</button><button class="pbtn" data-hist="${i}:1" title="Vor" ${histCan(i, 1) ? "" : "disabled"}>▶</button><span class="ptitle">${esc(viewTitle(ui.panes[i]))}</span>${sceneSelect(i)}${textTools(i)}
         <button class="pbtn" data-full="${i}" title="${full === i ? "Zurück auf Spaltenbreite" : "Volle Breite"}">${full === i ? "⤡" : "⤢"}</button>`;
     if (full != null && full !== i) return;
     const v = ui.panes[i], key = v === "term" ? "term" : v + "#" + ui.dataVersion;   // Terminal behält seine Verbindung
@@ -1834,6 +1849,9 @@ function renderHelp(main) {
     ${row("⌥T / ⌥W", "neuer Tab / Tab schliessen")}
     ${row("⌥⌫", "gewählten Absatz bzw. Bereich löschen (mit ↶ zurücknehmbar)")}
     ${row("⌥C (auch Cmd+C, vi y)", "gewählten Absatz bzw. Bereich in die Zwischenablage kopieren")}
+    ${row("⌥X", "gewählten Absatz bzw. Bereich ausschneiden (entfernen und merken)")}
+    ${row("⌥V (vi p)", "Gemerktes nach der Auswahl als eigenen Absatz einfügen; eingefaltet nach dem ganzen Kapitel")}
+    ${row("vi z, Knopf ▾ Text / ▸ Titel", "Text einfalten: nur Überschriften. Ein gewähltes Kapitel nimmt seinen Text mit (ziehen, ⌥X / ⌥V, ⌥⌫). Beim Ziehen scrollt die Spalte am Rand mit.")}
     ${row("⌥J / ⌥K", "nächste / vorherige offene Änderung")}
     ${row("⌥R / ⌥F", "Review / Fix für den markierten Bereich an Claude im Terminal schicken. Die Ansicht bleibt; gibt es noch keinen Terminal-Tab, öffnet er sich im Hintergrund in der anderen Spalte.")}
     ${row("⌥⏎", "Vollbild (Browser) an / aus; Esc beendet es auch")}
@@ -1954,6 +1972,8 @@ function startInsert(ln) {
 document.addEventListener("click", async ev => {
   if (ev.target.closest("#undo")) return undoLast();
   if (ev.target.closest("#fs")) return toggleFullscreen();
+  const fb = ev.target.closest("[data-fold]"); if (fb) return toggleFold(+fb.dataset.fold);
+  const cb = ev.target.closest("[data-clip]"); if (cb) { ev.preventDefault(); return ({ cut: cutSelection, copy: () => copySelection(), paste: pasteClip })[cb.dataset.clip](); }
   const tc = ev.target.closest("[data-tcmd]"); if (tc) return sendTerminal(tc.dataset.tcmd);
   const hb = ev.target.closest("[data-hunk]");
   if (hb) {
@@ -1984,10 +2004,8 @@ document.addEventListener("click", async ev => {
     const ln = del.closest(".ln");
     const lo = ui.sel ? selLo() : +ln.dataset.line, hi = ui.sel ? selHi() : +ln.dataset.line;
     if (!del.classList.contains("confirm")) { del.classList.add("confirm"); del.textContent = hi > lo ? `${hi - lo + 1} Zeilen löschen?` : "Löschen?"; return; }
-    const f = fileByRel(ln.dataset.file);
-    ui.sel = null;
-    await postEdit({ kind: "text", file: ln.dataset.file, line: lo, old: f.text.split("\n").slice(lo - 1, hi).join("\n"), new: null });
-    return refreshNow();
+    if (!ui.sel) ui.sel = { file: ln.dataset.file, line: lo };
+    return deleteSelection();
   }
   const ln = ev.target.closest(".ln[data-edit]");
   if (ln && !ui.editing && !ev.target.closest("a,.lnk,textarea,.acts")) {
@@ -2051,6 +2069,8 @@ document.addEventListener("keydown", ev => {
       d: () => { if (ui.lastD && Date.now() - ui.lastD < 600) { ui.lastD = 0; deleteSelection(); } else ui.lastD = Date.now(); },
       u: () => undoLast(),
       y: () => copySelection(),
+      p: () => pasteClip(),
+      z: () => toggleFold(p),
     }[k];
     if (vi) { ev.preventDefault(); vi(); return; }
   }
@@ -2067,12 +2087,46 @@ document.addEventListener("fullscreenchange", () => {
   setTimeout(() => { rerenderTimelines(); resizeMaps(); }, 200);
 });
 // Gewählten Bereich in die Zwischenablage (⌥C, vi y, Cmd+C ohne Textmarkierung)
-async function copySelection() {
+async function copySelection(quiet) {
   if (!ui.sel) return toast("Erst einen Absatz oder Bereich markieren.", true);
   const f = fileByRel(ui.sel.file); if (!f || f.text == null) return;
-  const lo = selLo(), hi = selHi(), text = f.text.split("\n").slice(lo - 1, hi).join("\n");
-  try { await navigator.clipboard.writeText(text); toast(`Kopiert: ${hi - lo + 1} Zeile${hi > lo ? "n" : ""}`); }
-  catch (e) { toast("Kopieren nicht möglich: " + e.message, true); }
+  const lo = selLo(), hi = selHi(), lines = f.text.split("\n").slice(lo - 1, hi), text = lines.join("\n");
+  ui.clip = { lines, from: `${ui.sel.file}:${lo}` }; store.set("clip", ui.clip); updateClipBtns();
+  try { await navigator.clipboard.writeText(text); } catch (e) { /* Systemzwischenablage optional, ⌥V nutzt die eigene */ }
+  if (!quiet) toast(`Kopiert: ${hi - lo + 1} Zeile${hi > lo ? "n" : ""} (⌥V fügt nach der Auswahl ein)`);
+}
+// Ausschneiden (⌥X): kopieren und löschen; ein Commit, mit ↶ zurücknehmbar
+async function cutSelection() {
+  if (!ui.sel) return toast("Erst einen Absatz oder Bereich markieren.", true);
+  const n = selHi() - selLo() + 1;
+  await copySelection(true); await deleteSelection();
+  toast(`Ausgeschnitten: ${n} Zeile${n > 1 ? "n" : ""} (⌥V fügt nach der Auswahl ein)`);
+}
+// Einfügen (⌥V) nach der Auswahl, als eigener Absatz; eingefaltet: nach dem ganzen Kapitel
+async function pasteClip() {
+  if (!ui.clip || !ui.clip.lines?.length) return toast("Nichts ausgeschnitten oder kopiert.", true);
+  if (!ui.sel) return toast("Erst die Stelle markieren, nach der eingefügt wird.", true);
+  const file = ui.sel.file, f = fileByRel(file); if (!f || f.text == null || !canEditText(f)) return toast("Hier kann nicht eingefügt werden.", true);
+  const arr = f.text.split("\n"), clip = ui.clip.lines;
+  let at = selHi(), ins;
+  if (at >= arr.length) ins = arr.length && arr[arr.length - 1].trim() ? ["", ...clip] : clip;
+  else if (!arr[at].trim()) { at++; ins = [...clip, ""]; }
+  else ins = ["", ...clip, ""];
+  const out = [...arr.slice(0, at), ...ins, ...arr.slice(at)];
+  const first = at + ins.indexOf(clip[0]) + 1;
+  ui.sel = ui.folded.has(file) || clip.length === 1 ? { file, line: first } : { file, line: first, end: first + clip.length - 1 };
+  await postDiff(file, arr, out, `${clip.length} Zeile${clip.length > 1 ? "n" : ""} eingefügt`);
+  await refreshNow();
+  setTimeout(() => document.querySelector(`[data-pbody="${ui.active}"] .ln.sel`)?.scrollIntoView({ block: "nearest" }), 0);
+}
+function updateClipBtns() { document.querySelectorAll('[data-clip="paste"]').forEach(b => { b.disabled = !ui.clip; b.title = clipTitle("paste"); }); }
+function clipTitle(k) {
+  return {
+    cut: "Ausschneiden (⌥X): gewählten Absatz bzw. Bereich entfernen und merken. Eingefaltet ist ein Kapitel samt Text gewählt.",
+    copy: "Kopieren (⌥C, Cmd+C, vi y): gewählten Absatz bzw. Bereich merken und in die Zwischenablage legen.",
+    paste: ui.clip ? `Einfügen (⌥V, vi p): ${ui.clip.lines.length} Zeile${ui.clip.lines.length > 1 ? "n" : ""} aus ${ui.clip.from} nach der Auswahl einfügen. Eingefaltet: nach dem ganzen Kapitel.` : "Einfügen (⌥V, vi p): erst etwas ausschneiden oder kopieren.",
+    fold: "Einfalten (vi z): nur Überschriften zeigen. Ein gewähltes Kapitel nimmt seinen Text mit (ziehen, ⌥X / ⌥V, ⌥⌫).",
+  }[k];
 }
 // Gewählten Bereich löschen (⌥⌫); ein Commit, mit ↶ zurücknehmbar
 async function deleteSelection() {
@@ -2084,6 +2138,7 @@ async function deleteSelection() {
   // danach den Absatz direkt darüber wählen (sonst den, der nachrückt), damit die Pfeiltasten dort weitergehen
   let up = lo - 1; while (up >= 1 && !arr[up - 1].trim()) up--;
   ui.sel = up >= 1 ? { file, line: up } : { file, line: lo };
+  if (ui.folded.has(file)) { const h = [...headsOf(f)].reverse().find(h => h.line < lo); ui.sel = { file, line: h ? h.line : lo }; }   // eingefaltet: Überschrift darüber
   await postEdit({ kind: "text", file, line: lo, old: arr.slice(lo - 1, hiX).join("\n"), new: null });
   refreshNow();
 }
@@ -2108,6 +2163,8 @@ function hotkey(code, p) {
     Enter: () => toggleFullscreen(),
     Backspace: () => deleteSelection(),
     KeyC: () => copySelection(),
+    KeyX: () => cutSelection(),
+    KeyV: () => pasteClip(),
   }[code];
   if (act) { act(); return true; }
   return false;
@@ -2121,11 +2178,48 @@ function paintSelection(scope) {
   for (const e of scope.querySelectorAll(`.ln[data-file="${CSS.escape(ui.sel.file)}"]`)) {
     const l = +e.dataset.line; if (l < lo || l > hi) continue;
     e.classList.add("sel"); e.draggable = true;
-    if (l === hi) e.insertAdjacentHTML("beforeend", `<span class="acts">${n > 1 ? `<button class="mrg" data-merge="1" title="${n} Zeilen zu einem Absatz zusammenführen">≡</button>` : ""}<button class="add" data-add="1" title="Neue Zeile danach">+</button><button class="del" data-del="1" title="${n > 1 ? n + " Zeilen" : "Zeile"} löschen">−</button></span>`);
+    if (l === hi || (ui.folded.has(ui.sel.file) && l === Math.max(ui.sel.line, ui.sel.end ?? ui.sel.line))) e.insertAdjacentHTML("beforeend", `<span class="acts">${n > 1 && !ui.folded.has(ui.sel.file) ? `<button class="mrg" data-merge="1" title="${n} Zeilen zu einem Absatz zusammenführen">≡</button>` : ""}<button class="add" data-add="1" title="Neue Zeile danach">+</button><button class="del" data-del="1" title="${n > 1 ? n + " Zeilen" : "Zeile"} löschen">−</button></span>`);
   }
 }
 function selLo() { return Math.min(ui.sel.line, ui.sel.end ?? ui.sel.line); }
-function selHi() { return Math.max(ui.sel.line, ui.sel.end ?? ui.sel.line); }
+function selHi() { const h = Math.max(ui.sel.line, ui.sel.end ?? ui.sel.line); return ui.folded.has(ui.sel.file) ? foldEnd(ui.sel.file, h) : h; }
+// Überschriften einer Datei: [{line (1-basiert), level}]
+function headsOf(f) {
+  if (f._hdText === f.text) return f._hd;
+  const out = []; let fence = false;
+  f.text.split("\n").forEach((l, i) => { if (/^\s*```/.test(l)) fence = !fence; const m = !fence && l.match(/^(#{1,4})\s+/); if (m) out.push({ line: i + 1, level: m[1].length }); });
+  f._hdText = f.text; f._hd = out; return out;
+}
+// Letzte Textzeile des Kapitels, das in `line` beginnt (bis zur nächsten Überschrift gleicher oder höherer Ebene)
+function foldEnd(rel, line) {
+  const f = fileByRel(rel); if (!f || f.text == null) return line;
+  const hs = headsOf(f), k = hs.findIndex(h => h.line === line); if (k < 0) return line;
+  const lines = f.text.split("\n"); let end = lines.length;
+  for (let j = k + 1; j < hs.length; j++) if (hs[j].level <= hs[k].level) { end = hs[j].line - 1; break; }
+  while (end > line && !lines[end - 1].trim()) end--;
+  return end;
+}
+// Zeile der nächsten Überschrift (jeder Ebene) nach `line`, sonst Dateiende + 1
+function nextHead(rel, line) {
+  const f = fileByRel(rel); const h = headsOf(f).find(h => h.line > line);
+  return h ? h.line : f.text.split("\n").length + 1;
+}
+function toggleFold(p) {
+  const v = ui.panes[p], f = viewBase(v).startsWith("d:") && files.find(x => x.key === viewBase(v).slice(2)); if (!f || f.text == null) return;
+  const rel = relPath(f);
+  if (ui.folded.has(rel)) ui.folded.delete(rel);
+  else { ui.folded.add(rel); if (ui.sel && ui.sel.file === rel) { const hs = headsOf(f), lo = selLo(), h = [...hs].reverse().find(h => h.line <= lo); ui.sel = h ? { file: rel, line: h.line } : null; } }
+  store.set("folded", [...ui.folded]); rerender();
+  if (ui.sel) setTimeout(() => document.querySelector(`[data-pbody="${p}"] .ln.sel`)?.scrollIntoView({ block: "center" }), 0);
+}
+// Änderung arr -> out als ein Edit (kleinster zusammenhängender Bereich); reine Einfügung bekommt eine Ankerzeile
+async function postDiff(file, arr, out, label) {
+  let a = 0; while (a < arr.length && a < out.length && arr[a] === out[a]) a++;
+  let b1 = arr.length - 1, b2 = out.length - 1; while (b1 >= a && b2 >= a && arr[b1] === out[b2]) { b1--; b2--; }
+  if (a > b1 && a > b2) return false;
+  if (b1 < a) { if (a > 0) a--; else { b1++; b2++; } }
+  return postEdit({ kind: "text", file, line: a + 1, old: arr.slice(a, b1 + 1).join("\n"), new: b2 < a ? null : out.slice(a, b2 + 1).join("\n"), label });
+}
 
 // Zeitmarken zurückschreiben: Verschiebung auf alle Terme des Ausdrucks addieren.
 function shiftExpr(expr, d) {
@@ -2314,9 +2408,24 @@ document.addEventListener("dragstart", ev => {
 }, true);
 function dropSpot(ev) {
   const ln = ev.target.closest && ev.target.closest(".ln[data-edit]"); if (!ln || !lineDrag || ln.dataset.file !== lineDrag.file) return null;
-  const r = ln.getBoundingClientRect(), after = ev.clientY > r.top + r.height / 2;
-  return { ln, before: after ? +ln.dataset.line + 1 : +ln.dataset.line, after };
+  const r = ln.getBoundingClientRect(), after = ev.clientY > r.top + r.height / 2, l = +ln.dataset.line;
+  if (after && ui.folded.has(ln.dataset.file)) return { ln, before: nextHead(ln.dataset.file, l), after, folded: true };   // eingefaltet: hinter den Text dieses Abschnitts
+  return { ln, before: after ? l + 1 : l, after };
 }
+// Auto-Scroll beim Ziehen: nahe am oberen/unteren Rand (oder darüber hinaus) scrollt die Spalte, je näher, desto schneller
+const dragScroll = { body: null, y: 0, raf: 0 };
+function dragScrollTick() {
+  if (!lineDrag || !dragScroll.body) { dragScroll.raf = 0; return; }
+  const r = dragScroll.body.getBoundingClientRect(), z = Math.min(80, r.height / 4), y = dragScroll.y;
+  const v = y < r.top + z ? -Math.min(40, (r.top + z - y) / 2) : y > r.bottom - z ? Math.min(40, (y - r.bottom + z) / 2) : 0;
+  if (v) dragScroll.body.scrollTop += v;
+  dragScroll.raf = requestAnimationFrame(dragScrollTick);
+}
+document.addEventListener("dragover", ev => {
+  if (!lineDrag) return;
+  const pane = ev.target.closest && ev.target.closest(".pane");
+  if (pane) { dragScroll.body = pane.querySelector(".pbody"); dragScroll.y = ev.clientY; if (!dragScroll.raf) dragScroll.raf = requestAnimationFrame(dragScrollTick); }
+}, true);
 document.addEventListener("dragover", ev => {
   if (!lineDrag) return;
   const sp = dropSpot(ev); document.querySelectorAll(".dropbefore,.dropafter").forEach(e => e.classList.remove("dropbefore", "dropafter"));
@@ -2331,7 +2440,7 @@ document.addEventListener("drop", async ev => {
   if (!sp || (sp.before > d.lo && sp.before <= d.hi + 1)) return;
   ev.preventDefault(); ev.stopPropagation();
   const f = fileByRel(d.file), arr = f.text.split("\n");
-  if (sp.after && arr[sp.before - 1] !== undefined && !arr[sp.before - 1].trim()) sp.before++;   // hinter einem Absatz: nach dessen Leerzeile einfügen
+  if (sp.after && !sp.folded && arr[sp.before - 1] !== undefined && !arr[sp.before - 1].trim()) sp.before++;   // hinter einem Absatz: nach dessen Leerzeile einfügen
   // Absatz samt folgender Leerzeile mitnehmen, damit die Abstände stimmen
   let hiSep = d.hi; if (arr[hiSep] !== undefined && !arr[hiSep].trim()) hiSep++;
   const take = arr.slice(d.lo - 1, hiSep), rest = [...arr.slice(0, d.lo - 1), ...arr.slice(hiSep)];
@@ -2339,12 +2448,9 @@ document.addEventListener("drop", async ev => {
   let ins = take;
   if (at >= rest.length && rest.length && rest[rest.length - 1].trim()) ins = ["", ...take.filter((l, i) => i < take.length || l.trim())];   // ans Ende: Leerzeile davor
   const out = [...rest.slice(0, at), ...ins, ...rest.slice(at)];
-  // kleinster zusammenhängender Bereich, der sich ändert
-  let a = 0; while (a < arr.length && a < out.length && arr[a] === out[a]) a++;
-  let b1 = arr.length - 1, b2 = out.length - 1; while (b1 >= a && b2 >= a && arr[b1] === out[b2]) { b1--; b2--; }
-  if (a > b1 && a > b2) return;
-  ui.sel = null;
-  await postEdit({ kind: "text", file: d.file, line: a + 1, old: arr.slice(a, b1 + 1).join("\n"), new: out.slice(a, b2 + 1).join("\n"), label: `${d.hi - d.lo + 1} Zeile${d.hi > d.lo ? "n" : ""} verschoben` });
+  const first = at + (ins[0] === take[0] ? 0 : 1) + 1, cnt = d.hi - d.lo + 1;
+  ui.sel = ui.folded.has(d.file) || cnt === 1 ? { file: d.file, line: first } : { file: d.file, line: first, end: first + cnt - 1 };
+  if (await postDiff(d.file, arr, out, `${cnt} Zeile${cnt > 1 ? "n" : ""} verschoben`) === false) return;
   refreshNow();
 }, true);
 document.addEventListener("dragstart", ev => { const t = ev.target.closest("[data-tab]"); if (t) { ev.dataTransfer.setData("text/mosaik-view", t.dataset.tab); ev.dataTransfer.effectAllowed = "copy"; } });
