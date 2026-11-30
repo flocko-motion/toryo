@@ -58,7 +58,7 @@ Jetzt verstand er. Das Kühlwasser des Reaktors. Die Kühlwasserzufuhr des Reakt
 Er war kein Atomphysiker, doch er verstand genug, um sich hochmotiviert auf den Weg zu machen, mehr Distanz zwischen sich und die Anlage zu bringen. Er musste weg hier. Am besten schnell. 
 %% (Notiz: Irland hat wegen RZs Atomreaktorverbot gelockert?)
 
-# Irish Times
+# Lien Franck {@Berlaymont} {Anruf bei Gadamer = ~Operation_Dublin+2D | Lien, Gadamer}
 
 "Dublin: Gestern kurz nach Mitternacht kam es in der Nähe des Casement Aerodrome, allgemein bekannt als Baldonnel Militärflughafen, zu mehreren heftigen Explosionen auf dem Gelände des Baldonnel Data Centers. Gut informierte Quellen berichten, es habe sich um eine konzertierte Aktion der Royal Navy mit den Irischen Sicherheitsbehörden gehandelt, um Cyberangriffe aus den USA auf den Europäischen Kontinent zu verhindern. Diese drastischen Massnahmen seien nötig gewesen, da von genanntem Data Center permanent Angriffe auf Europäische Infrastruktur stattfanden. Der Betreiber des Data Centers konnte nicht ermittelt werden, Eigentümer ist ein komplexes Geflecht aus Holding Gesellschaften, welches stündlich seine Struktur und Zusammensetzung verändert. Für die Bevölkerung ging durch die Aktion laut offizieller Stellen zu keiner Zeit Gefahr aus."
 
