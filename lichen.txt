@@ -148,6 +148,8 @@ Weitere Dosen werden auf die Drohnen geworfen, die Polizei macht unverständlich
 "Was sagst du zu der ganzen Sache, Justin? Was würde Ada machen?"
 "Haha. Ich habe keine Lust mehr, lass nach Hause fahren und eine Cut-Up Session machen."
 Es war inzwischen früher Abend, die Demonstration hatte sich größtenteils zerstreut, überall standen aber noch grössere Gruppen herum, die sich in den umliegenden Fast-Food Stores etwas zu Essen geholt hatten. Der Boden war übersäht mit leeren Plastikbechern und die Strassen waren immer noch gesprenkelt mit Einsatzfahrzeugen und gelangweilt dreinblickenden Polizisten. 
+
+
 %% TODO: Überleitung zu RZ Sturm %%
 Idee: USA, Eine Gruppe von Maschinenstürmern entert ein Datacenter, versucht es in Brand zu setzen. Sie stossen auf Widerstand von autonomen Drohnen. Es gelingen ihnen kleinere Erfolge bei gleichzeitig schmerzhaften Verlusten.
 
