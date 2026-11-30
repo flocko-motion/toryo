@@ -965,7 +965,7 @@ function sourceView(f, opts = {}) {
     if (ctlAt[n] != null && !shownHunk.has(ctlAt[n])) { shownHunk.add(ctlAt[n]); out.push(`<div class="hbar" data-hk="${ctlAt[n]}">${hunkCtl(relPath(f), ctlAt[n])}</div>`); }
     const hc = "";
     if (inSel && !sel) { out.push(`<div class="ln sel${rowCls}" draggable="true" id="${realKey}-L${n}"${hkAttr}${attrs}>${pgCell}<span class="no">${pmark || ""}${n}</span><span class="tx ${cls}">${body}</span>${hc}</div>`); return; }
-    out.push(`<div class="ln${sel ? " sel" : ""}${rowCls}"${sel ? ' draggable="true"' : ""} id="${realKey}-L${n}"${hkAttr}${attrs}>${pgCell}<span class="no">${pmark || ""}${n}</span><span class="tx ${cls}">${body}</span>${sel ? `<span class="acts">${selHi() > selLo() && !folded ? `<button class="mrg" data-merge="1" title="${selHi() - selLo() + 1} Zeilen zu einem Absatz zusammenführen">≡</button>` : ""}<button class="add" data-add="1" title="Neue Zeile danach">+</button><button class="del" data-del="1" title="Zeile löschen">−</button></span>` : ""}${hc}</div>`);
+    out.push(`<div class="ln${sel ? " sel" : ""}${rowCls}"${sel ? ' draggable="true"' : ""} id="${realKey}-L${n}"${hkAttr}${attrs}>${pgCell}<span class="no">${pmark || ""}${n}</span><span class="tx ${cls}">${body}</span>${sel ? `<span class="acts">${selHi() > selLo() && !chapterSel() ? `<button class="mrg" data-merge="1" title="${selHi() - selLo() + 1} Zeilen zu einem Absatz zusammenführen">≡</button>` : ""}<button class="add" data-add="1" title="Neue Zeile danach">+</button><button class="del" data-del="1" title="Zeile löschen">−</button></span>` : ""}${hc}</div>`);
   });
   const own = model.owners[realKey];
   const pinfo = prose && !opts.offset ? pageInfo(f) : null;
@@ -1960,7 +1960,7 @@ function startInsert(ln) {
   const f = fileByRel(ln.dataset.file); if (!f || f.text == null) return;
   const rel = ln.dataset.file, head = +ln.dataset.line;
   // Titelansicht: auf einer Überschrift kommt die neue Zeile nach dem ganzen Kapitel
-  const atChapter = ui.folded.has(rel) && headsOf(f).some(h => h.line === head);
+  const atChapter = ui.folded.has(rel) && headsOf(f).some(h => h.line === head) && !isExpanded(rel, head);
   const line = atChapter ? foldEnd(rel, head) : head, old = f.text.split("\n")[line - 1];
   ui.editing = true;
   const row = document.createElement("div"); row.className = "ln";
@@ -2043,7 +2043,7 @@ document.addEventListener("keydown", ev => { if (ev.key === "Escape" && ui.sel &
 function typing(ev) { const t = ev.target; return ui.editing || (t && (t.tagName === "TEXTAREA" || t.tagName === "INPUT" || t.tagName === "SELECT" || t.isContentEditable)); }
 function editLines(p) {   // bearbeitbare Zeilen der Spalte mit Inhalt (Leerzeilen zwischen Absätzen überspringen)
   const body = document.querySelector(`[data-pbody="${p}"]`); if (!body) return [];
-  return [...body.querySelectorAll(".ln[data-edit]")].filter(e => e.querySelector(".tx")?.textContent.replace(/\u00a0/g, "").trim());
+  return [...body.querySelectorAll(".ln[data-edit]")];   // Leerzeilen zählen mit
 }
 function selectLine(el, extend) {
   const k = { file: el.dataset.file, line: +el.dataset.line };
@@ -2135,12 +2135,14 @@ async function pasteClip() {
   const file = ui.sel.file, f = fileByRel(file); if (!f || f.text == null || !canEditText(f)) return toast("Hier kann nicht eingefügt werden.", true);
   const arr = f.text.split("\n"), clip = ui.clip.lines;
   let at = selHi(), ins;
-  if (at >= arr.length) ins = arr.length && arr[arr.length - 1].trim() ? ["", ...clip] : clip;
+  if (!chapterSel()) ins = clip;   // Zeilen genau nach der Auswahl
+  else if (at >= arr.length) ins = arr.length && arr[arr.length - 1].trim() ? ["", ...clip] : clip;
   else if (!arr[at].trim()) { at++; ins = [...clip, ""]; }
   else ins = ["", ...clip, ""];
   const out = [...arr.slice(0, at), ...ins, ...arr.slice(at)];
   const first = at + ins.indexOf(clip[0]) + 1;
-  ui.sel = ui.folded.has(file) || clip.length === 1 ? { file, line: first } : { file, line: first, end: first + clip.length - 1 };
+  const clipHead = ui.folded.has(file) && /^#{1,4}\s/.test(clip[0]);
+  ui.sel = clipHead || clip.length === 1 ? { file, line: first } : { file, line: first, end: first + clip.length - 1 };
   await postDiff(file, arr, out, `${clip.length} Zeile${clip.length > 1 ? "n" : ""} eingefügt`);
   await refreshNow();
   setTimeout(() => document.querySelector(`[data-pbody="${ui.active}"] .ln.sel`)?.scrollIntoView({ block: "nearest" }), 0);
@@ -2160,9 +2162,10 @@ async function deleteSelection() {
   const f = fileByRel(ui.sel.file); if (!f || f.text == null) return;
   const lo = selLo(), hi = selHi(), file = ui.sel.file;
   // nachfolgende Leerzeile mitnehmen, damit keine doppelten Leerzeilen bleiben
-  const arr = f.text.split("\n"); let hiX = hi; if (arr[hiX] !== undefined && !arr[hiX].trim() && (arr[lo - 2] === undefined || !arr[lo - 2].trim())) hiX++;
-  // danach den Absatz direkt darüber wählen (sonst den, der nachrückt), damit die Pfeiltasten dort weitergehen
-  let up = lo - 1; while (up >= 1 && !arr[up - 1].trim()) up--;
+  const chap = chapterSel();
+  const arr = f.text.split("\n"); let hiX = hi; if (chap && arr[hiX] !== undefined && !arr[hiX].trim()) hiX++;   // Kapitel samt Leerzeile danach
+  // danach die Zeile direkt darüber wählen (sonst die, die nachrückt), damit die Pfeiltasten dort weitergehen
+  const up = lo - 1;
   ui.sel = up >= 1 ? { file, line: up } : { file, line: lo };
   if (ui.folded.has(file)) { const h = [...headsOf(f)].reverse().find(h => h.line < lo); ui.sel = { file, line: h ? h.line : lo }; }   // eingefaltet: Überschrift darüber
   await postEdit({ kind: "text", file, line: lo, old: arr.slice(lo - 1, hiX).join("\n"), new: null });
@@ -2204,11 +2207,13 @@ function paintSelection(scope) {
   for (const e of scope.querySelectorAll(`.ln[data-file="${CSS.escape(ui.sel.file)}"]`)) {
     const l = +e.dataset.line; if (l < lo || l > hi) continue;
     e.classList.add("sel"); e.draggable = true;
-    if (l === hi || (ui.folded.has(ui.sel.file) && l === Math.max(ui.sel.line, ui.sel.end ?? ui.sel.line))) e.insertAdjacentHTML("beforeend", `<span class="acts">${n > 1 && !ui.folded.has(ui.sel.file) ? `<button class="mrg" data-merge="1" title="${n} Zeilen zu einem Absatz zusammenführen">≡</button>` : ""}<button class="add" data-add="1" title="Neue Zeile danach">+</button><button class="del" data-del="1" title="${n > 1 ? n + " Zeilen" : "Zeile"} löschen">−</button></span>`);
+    if (l === hi || (ui.folded.has(ui.sel.file) && l === Math.max(ui.sel.line, ui.sel.end ?? ui.sel.line))) e.insertAdjacentHTML("beforeend", `<span class="acts">${n > 1 && !chapterSel() ? `<button class="mrg" data-merge="1" title="${n} Zeilen zu einem Absatz zusammenführen">≡</button>` : ""}<button class="add" data-add="1" title="Neue Zeile danach">+</button><button class="del" data-del="1" title="${n > 1 ? n + " Zeilen" : "Zeile"} löschen">−</button></span>`);
   }
 }
 function selLo() { return Math.min(ui.sel.line, ui.sel.end ?? ui.sel.line); }
-function selHi() { const h = Math.max(ui.sel.line, ui.sel.end ?? ui.sel.line); return ui.folded.has(ui.sel.file) ? foldEnd(ui.sel.file, h) : h; }
+function selHi() { const h = Math.max(ui.sel.line, ui.sel.end ?? ui.sel.line); return ui.folded.has(ui.sel.file) && !isExpanded(ui.sel.file, h) ? foldEnd(ui.sel.file, h) : h; }
+// Ist die Auswahl ein zugeklapptes Kapitel (Überschrift samt Text)?
+function chapterSel() { if (!ui.sel || !ui.folded.has(ui.sel.file)) return false; const h = Math.max(ui.sel.line, ui.sel.end ?? ui.sel.line); return selHi() !== h; }
 // Überschriften einer Datei: [{line (1-basiert), level}]
 function headsOf(f) {
   if (f._hdText === f.text) return f._hd;
@@ -2437,7 +2442,7 @@ let lineDrag = null;
 document.addEventListener("dragstart", ev => {
   const ln = ev.target.closest && ev.target.closest(".ln.sel[data-edit]");
   if (!ln || !ui.sel || ui.editing) return;
-  lineDrag = { file: ui.sel.file, lo: selLo(), hi: selHi() };
+  lineDrag = { file: ui.sel.file, lo: selLo(), hi: selHi(), chap: chapterSel() };
   ev.dataTransfer.setData("text/mosaik-lines", JSON.stringify(lineDrag)); ev.dataTransfer.effectAllowed = "move";
 }, true);
 function dropSpot(ev) {
@@ -2474,16 +2479,15 @@ document.addEventListener("drop", async ev => {
   if (!sp || (sp.before > d.lo && sp.before <= d.hi + 1)) return;
   ev.preventDefault(); ev.stopPropagation();
   const f = fileByRel(d.file), arr = f.text.split("\n");
-  if (sp.after && !sp.folded && arr[sp.before - 1] !== undefined && !arr[sp.before - 1].trim()) sp.before++;   // hinter einem Absatz: nach dessen Leerzeile einfügen
-  // Absatz samt folgender Leerzeile mitnehmen, damit die Abstände stimmen
-  let hiSep = d.hi; if (arr[hiSep] !== undefined && !arr[hiSep].trim()) hiSep++;
+  // genau die gewählten Zeilen; ein zugeklapptes Kapitel samt folgender Leerzeile, damit die Abstände stimmen
+  let hiSep = d.hi; if (d.chap && arr[hiSep] !== undefined && !arr[hiSep].trim()) hiSep++;
   const take = arr.slice(d.lo - 1, hiSep), rest = [...arr.slice(0, d.lo - 1), ...arr.slice(hiSep)];
   let at = sp.before - 1; if (at > d.lo - 1) at -= take.length;
   let ins = take;
-  if (at >= rest.length && rest.length && rest[rest.length - 1].trim()) ins = ["", ...take.filter((l, i) => i < take.length || l.trim())];   // ans Ende: Leerzeile davor
+  if (d.chap && at >= rest.length && rest.length && rest[rest.length - 1].trim()) ins = ["", ...take];   // Kapitel ans Ende: Leerzeile davor
   const out = [...rest.slice(0, at), ...ins, ...rest.slice(at)];
   const first = at + (ins[0] === take[0] ? 0 : 1) + 1, cnt = d.hi - d.lo + 1;
-  ui.sel = ui.folded.has(d.file) || cnt === 1 ? { file: d.file, line: first } : { file: d.file, line: first, end: first + cnt - 1 };
+  ui.sel = d.chap || cnt === 1 ? { file: d.file, line: first } : { file: d.file, line: first, end: first + cnt - 1 };
   if (await postDiff(d.file, arr, out, `${cnt} Zeile${cnt > 1 ? "n" : ""} verschoben`) === false) return;
   refreshNow();
 }, true);
