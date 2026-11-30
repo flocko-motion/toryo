@@ -99,6 +99,14 @@ Was geschieht nun, wenn ein Gläubiger abtrünnig wird, den Gott verrät und des
 
 %% Grosse Demonstrationen in vielen Städten der USA. Eine neue Bewegung nennt sich "Order Shutdown Now!", was man auch als "Order! Shutdown Now!" oder "Order! Shutdown! Now!" lesen kann, wobei "Order" die Projektionsfläche ist, für z.B. "A Human Order", "Regierung, mach Ordnung!", "Wir wollen die alte Ordnung zurück!" oder "Ordnung statt Techno-Anarchie!". Die Ikone der Bewegung ist Ada Lovelace, die erste Programmiererin, welche des Satz "he Analytical Engine has no pretensions whatever to originate anything. It can do whatever we know how to order it to perform." - Lady Lovelace' Objection%%
 
+# Maschinenstürmer
+
+Idee: USA, Eine Gruppe von Maschinenstürmern entert ein Datacenter, versucht es in Brand zu setzen. Sie stossen auf Widerstand von autonomen Drohnen. Es gelingen ihnen kleinere Erfolge bei gleichzeitig schmerzhaften Verlusten.
+
+Die Maschinenstürmer treffen auf Werkssicherheit, nicht auf eine KI-Armee. Ich kann das sogar banalisieren, indem zwischen den Kampfdrohnen mit Tasern einige UGVs mit Feuerlöschen beschäftigt sind. Es sollte eher wie eine Mischung aus Security und Feuerwehr wirken, denn wie eine Armee. Die Maschinenstürmer sind eine der radikalsten Fraktionen in der Erzählungm, sie müssen stets etwas übers Ziel hinausschiessen, ihre Ideologie macht sie teilblind. 
+
+Die ukrainischen drohnen und abwehrbatterien regieren sehr massvoll, was nicht heisst, das sie schwach sind. Ganz im Gegenteil. Sie reagieren mit Tasern, da sie keine grosse Bedrohung durch die Hooligans mit Benzingkanistern und Bolzenschneidern ausmachen. Kämen die mit Hubschraubern, würden sie wohl mit Raketen empfangen.
+
 # Forbes Interview
 
 Forbes: "Herr Kessler, sie sind CEO der Continuum Inc., einem der grössten Betreiber von Rechenzentren weltweit. Wie haben Sie auf den Angriff auf %% name RZ %% reagiert? Waren Sie überrascht? Und wie nehmen es die Aktionäre auf?"
@@ -120,14 +128,6 @@ Kessler: "Das ist bei so einem Grosskonzern im Einzelnen natürlich schwer zu sa
 Forbes: "Wir bedanken uns für dieses Interview"
 
  Forbes-Interview vom %% Datum %% mit Milton Kessler, CEO von Continuum Inc.
-# Maschinenstürmer
-
-Idee: USA, Eine Gruppe von Maschinenstürmern entert ein Datacenter, versucht es in Brand zu setzen. Sie stossen auf Widerstand von autonomen Drohnen. Es gelingen ihnen kleinere Erfolge bei gleichzeitig schmerzhaften Verlusten.
-
-Die Maschinenstürmer treffen auf Werkssicherheit, nicht auf eine KI-Armee. Ich kann das sogar banalisieren, indem zwischen den Kampfdrohnen mit Tasern einige UGVs mit Feuerlöschen beschäftigt sind. Es sollte eher wie eine Mischung aus Security und Feuerwehr wirken, denn wie eine Armee. Die Maschinenstürmer sind eine der radikalsten Fraktionen in der Erzählungm, sie müssen stets etwas übers Ziel hinausschiessen, ihre Ideologie macht sie teilblind. 
-
-Die ukrainischen drohnen und abwehrbatterien regieren sehr massvoll, was nicht heisst, das sie schwach sind. Ganz im Gegenteil. Sie reagieren mit Tasern, da sie keine grosse Bedrohung durch die Hooligans mit Benzingkanistern und Bolzenschneidern ausmachen. Kämen die mit Hubschraubern, würden sie wohl mit Raketen empfangen.
-
 # Kessler in Forbes (o.Ä)
 
 Kessler gibt in Forbes oder einem ähnlichen Magazin ein Business interview. Wird befragt zu dem Angriff der "Human Liberation Front" auf das %% name %% Data Center in %% Location %%. 
