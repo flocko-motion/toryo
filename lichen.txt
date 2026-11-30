@@ -142,6 +142,8 @@ Weitere Dosen werden auf die Drohnen geworfen, die Polizei macht unverständlich
 %% Einige Demonstraten ziehen direkt weiter und stürmen das RZ %%
 # Maschinenstürmer
 
+"So eine Scheisse" ruft Carter, im Mund einen grossen Bissen seines Cheeseburgers wälzend. "Die haben doch absichtlich diese Brücke hochgezogen, um die Lage eskalieren zu lassen."
+
 Idee: USA, Eine Gruppe von Maschinenstürmern entert ein Datacenter, versucht es in Brand zu setzen. Sie stossen auf Widerstand von autonomen Drohnen. Es gelingen ihnen kleinere Erfolge bei gleichzeitig schmerzhaften Verlusten.
 
 Die Maschinenstürmer treffen auf Werkssicherheit, nicht auf eine KI-Armee. Ich kann das sogar banalisieren, indem zwischen den Kampfdrohnen mit Tasern einige UGVs mit Feuerlöschen beschäftigt sind. Es sollte eher wie eine Mischung aus Security und Feuerwehr wirken, denn wie eine Armee. Die Maschinenstürmer sind eine der radikalsten Fraktionen in der Erzählungm, sie müssen stets etwas übers Ziel hinausschiessen, ihre Ideologie macht sie teilblind. 
