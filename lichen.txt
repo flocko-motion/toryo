@@ -176,7 +176,7 @@ Forbes: "Wie haben Ihre Shareholder reagiert?"
 Kessler: "Das ist bei so einem Grosskonzern im Einzelnen natürlich schwer zu sagen; im Gesamten haben wir meiner Meinung nach gut performt und konnten zeigen, dass das Value-Versprechen unseres Unternehmens auch in schwierigen Zeiten das entgegengebrachte Vertrauen verdient hat."
 
 
-Forbes: In Dublin wurde vor wenigen Tagen ebenfalls ein Rechenzentrum angegriffen., allerdings nicht von einem Mob wütender Nachbarn. Laut Presse war es Royal Navy in Kooperation mit den Irischen Sicherheitsbehörden. Was sagen Sie dazu? 
+Forbes: "In Dublin wurde vor wenigen Tagen ebenfalls ein Rechenzentrum angegriffen. Laut Presse war es dort die Royal Navy in Kooperation mit den Irischen Sicherheitsbehörden. Was sagen Sie dazu?"
 
 Kessler: "Continuum betreibt in Dublin aktuell kein Rechenzentrum." 
 
