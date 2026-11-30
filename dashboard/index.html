@@ -118,7 +118,9 @@ tr.hl td { background: color-mix(in srgb, var(--accent) 18%, transparent); }
 .src .h1 { font-size: 22px; font-weight: 700; }
 .src.prose .h1, .src.prose .h2, .src.prose .h3 { margin-top: 18px; }
 .hnav { display: flex; align-items: center; gap: 3px; } .hcount { font-size: 11px; color: #d7843a; font-weight: 600; padding: 0 2px; }
-.pgmark { display: block; font-size: 9px; color: #d7843a; font-weight: 600; line-height: 1; margin-bottom: 1px; }
+.src .pg { color: #d7843a; font-size: 10px; font-weight: 600; min-width: 4ch; margin-right: -6px; text-align: right; padding-top: 3px; font-family: ui-monospace, Menlo, monospace; user-select: none; white-space: nowrap; }
+.src .pg.cont { color: color-mix(in srgb, #d7843a 45%, transparent); font-weight: 400; }
+.src.prose .hbar { padding-left: 76px; }
 .scenes:disabled { opacity: .7; cursor: help; }
 .scenes { font: inherit; font-size: 12px; max-width: 45%; background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; } .src .h2 { font-size: 18px; font-weight: 700; margin-top: 8px; }
 .src .h3 { font-size: 16px; font-weight: 650; } .src .h4 { font-weight: 600; }
@@ -852,10 +854,12 @@ function bookText(raw) {
   return raw.replace(/^\s*%%.*$/, "").replace(/%%[^%\n]+%%/g, "").replace(/\{[^{}\n]*\}/g, "")
     .replace(/\[https?:\/\/[^\]\s]+\]/g, "").replace(/(?<=\S)\[[^\[\]\n]{1,40}\]/g, "").replace(/^\s*\[[A-Za-zÀ-ÿ_-]+\]\s*$/, "").replace(/^#+\s*/, "").trim();
 }
+// Kopf "schluessel: wert" am Anfang eines Manuskripts (lichen.txt hat keinen)
+function hasHead(f) { const first = (f.text || "").split("\n").find(l => l.trim()) || ""; return /^[a-z_]+:\s/.test(first.trim()); }
 function pageInfo(f) {
   if (f._piText === f.text) return f._pi;
   const lines = f.text.split("\n"), pageAt = {}, startPage = {};
-  let i0 = 0; if (f.kind === "script") while (i0 < lines.length && lines[i0].trim()) i0++;   // Kopfzeilen überspringen
+  let i0 = 0; if (f.kind === "script" && hasHead(f)) while (i0 < lines.length && lines[i0].trim()) i0++;   // Kopfzeilen überspringen
   let chars = 0, words = 0, page = 1;
   lines.forEach((l, i) => {
     if (i < i0) return;
@@ -890,7 +894,7 @@ function sourceView(f, opts = {}) {
   const prose = f.kind === "script";
   const ctx = { story: f.story, script: prose, prose, fnCounter: { n: 0 } };
   const out = [];
-  let fence = false, inHead = prose;
+  let fence = false, inHead = prose && hasHead(f);
   // Unkommittierte Änderungen: pro Zeile der Arbeitskopie Markierungen vorbereiten
   const hunks = (ui.diffs && ui.diffs[relPath(f)]) || [];
   const before = {}, addCls = {}, pairOld = {}, ctlAt = {};
@@ -904,7 +908,8 @@ function sourceView(f, opts = {}) {
   });
   const shownHunk = new Set();
   const folded = ui.folded.has(relPath(f)) && !off, heads = folded ? headsOf(f) : null, headSet = folded ? new Set(heads.map(h => h.line)) : null;
-  const delRow = (txt, ctl, k) => `<div class="ln dl" data-hk="${k}"><span class="no">−</span><span class="tx"><span class="dd">${esc(txt) || "&nbsp;"}</span></span>${ctl || ""}</div>`;
+  const pgCol = prose && !off;   // eigene Spalte für Buchseiten (zweiter Massstab neben den Zeilen)
+  const delRow = (txt, ctl, k) => `<div class="ln dl" data-hk="${k}">${pgCol ? '<span class="pg"></span>' : ""}<span class="no">−</span><span class="tx"><span class="dd">${esc(txt) || "&nbsp;"}</span></span>${ctl || ""}</div>`;
   const allLines = f.text.split("\n");
   allLines.forEach((raw, i) => {
     if (folded && !headSet.has(i + 1)) return;
@@ -938,7 +943,8 @@ function sourceView(f, opts = {}) {
     }
     const n = i + 1 + off;
     const pg = prose && !off ? pageInfo(f).startPage[n] : null, prevPg = pg && pageInfo(f).startPage;
-    const pmark = pg && (n === 1 || pageInfo(f).pageAt[n]) ? `<span class="pgmark" title="Etwa Buchseite ${pg} (Schätzung)">S. ${pg}</span>` : "";
+    const pgStart = pg && (n === 1 || pageInfo(f).pageAt[n]), isHead = /^#{1,4}\s/.test(raw);
+    const pmark = "", pgCell = !pgCol ? "" : pg && (pgStart || (folded && isHead)) ? `<span class="pg${pgStart ? "" : " cont"}" title="Etwa Buchseite ${pg} (Schätzung: Taschenbuch)${pgStart ? ", neue Seite beginnt hier" : ""}">[${pg}]</span>` : `<span class="pg"></span>`;
     if (addCls[n]) {
       body = pairOld[n] != null ? wordDiff(pairOld[n], raw) : `<span class="da">${esc(raw) || "&nbsp;"}</span>`;
     }
@@ -949,8 +955,8 @@ function sourceView(f, opts = {}) {
     const hkAttr = addCls[n] ? ` data-hk="${addCls[n] - 1}"` : "";
     if (ctlAt[n] != null && !shownHunk.has(ctlAt[n])) { shownHunk.add(ctlAt[n]); out.push(`<div class="hbar" data-hk="${ctlAt[n]}">${hunkCtl(relPath(f), ctlAt[n])}</div>`); }
     const hc = "";
-    if (inSel && !sel) { out.push(`<div class="ln sel${rowCls}" draggable="true" id="${realKey}-L${n}"${hkAttr}${attrs}><span class="no">${pmark || ""}${n}</span><span class="tx ${cls}">${body}</span>${hc}</div>`); return; }
-    out.push(`<div class="ln${sel ? " sel" : ""}${rowCls}"${sel ? ' draggable="true"' : ""} id="${realKey}-L${n}"${hkAttr}${attrs}><span class="no">${pmark || ""}${n}</span><span class="tx ${cls}">${body}</span>${sel ? `<span class="acts">${selHi() > selLo() && !folded ? `<button class="mrg" data-merge="1" title="${selHi() - selLo() + 1} Zeilen zu einem Absatz zusammenführen">≡</button>` : ""}<button class="add" data-add="1" title="Neue Zeile danach">+</button><button class="del" data-del="1" title="Zeile löschen">−</button></span>` : ""}${hc}</div>`);
+    if (inSel && !sel) { out.push(`<div class="ln sel${rowCls}" draggable="true" id="${realKey}-L${n}"${hkAttr}${attrs}>${pgCell}<span class="no">${pmark || ""}${n}</span><span class="tx ${cls}">${body}</span>${hc}</div>`); return; }
+    out.push(`<div class="ln${sel ? " sel" : ""}${rowCls}"${sel ? ' draggable="true"' : ""} id="${realKey}-L${n}"${hkAttr}${attrs}>${pgCell}<span class="no">${pmark || ""}${n}</span><span class="tx ${cls}">${body}</span>${sel ? `<span class="acts">${selHi() > selLo() && !folded ? `<button class="mrg" data-merge="1" title="${selHi() - selLo() + 1} Zeilen zu einem Absatz zusammenführen">≡</button>` : ""}<button class="add" data-add="1" title="Neue Zeile danach">+</button><button class="del" data-del="1" title="Zeile löschen">−</button></span>` : ""}${hc}</div>`);
   });
   const own = model.owners[realKey];
   const pinfo = prose && !opts.offset ? pageInfo(f) : null;
@@ -1945,7 +1951,7 @@ function startInsert(ln) {
   const line = +ln.dataset.line, old = f.text.split("\n")[line - 1];
   ui.editing = true;
   const row = document.createElement("div"); row.className = "ln";
-  row.innerHTML = `<span class="no">+</span>`;
+  row.innerHTML = `${ln.querySelector(".pg") ? '<span class="pg"></span>' : ""}<span class="no">+</span>`;
   const ta = document.createElement("textarea"); ta.placeholder = "Neuer Absatz … (Enter speichert, auch leer; Esc bricht ab)";
   row.appendChild(ta); ln.after(row);
   const fit = () => { ta.style.height = "auto"; ta.style.height = ta.scrollHeight + "px"; };
