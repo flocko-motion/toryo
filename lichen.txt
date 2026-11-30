@@ -99,7 +99,7 @@ Was geschieht nun, wenn ein Gläubiger abtrünnig wird, den Gott verrät und des
 
 %% Grosse Demonstrationen in vielen Städten der USA. Eine neue Bewegung nennt sich "Order Shutdown Now!", was man auch als "Order! Shutdown Now!" oder "Order! Shutdown! Now!" lesen kann, wobei "Order" die Projektionsfläche ist, für z.B. "A Human Order", "Regierung, mach Ordnung!", "Wir wollen die alte Ordnung zurück!" oder "Ordnung statt Techno-Anarchie!". Die Ikone der Bewegung ist Ada Lovelace, die erste Programmiererin, welche des Satz "he Analytical Engine has no pretensions whatever to originate anything. It can do whatever we know how to order it to perform." - Lady Lovelace' Objection%%
 
-Forbes Interview vom %% Datum %% mit Milton Kesser, CEO von %% Name %%
+Forbes-Interview vom %% Datum %% mit Milton Kessler, CEO von Continuum Inc.
 # Maschinenstürmer
 
 Idee: USA, Eine Gruppe von Maschinenstürmern entert ein Datacenter, versucht es in Brand zu setzen. Sie stossen auf Widerstand von autonomen Drohnen. Es gelingen ihnen kleinere Erfolge bei gleichzeitig schmerzhaften Verlusten.
