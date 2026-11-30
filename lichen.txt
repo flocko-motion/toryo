@@ -108,7 +108,7 @@ Was geschieht nun, wenn ein Gläubiger abtrünnig wird, den Gott verrät und des
 "Hä?"
 "Na wegen Ada, das ist ein Zitat von ihr."
 "Ach diese Lovelace, von der du so schwärmst? Ist die nicht seit 300 Jahren tot?"
-"Naja, nicht ganz. Also die erste Programmiererin der Geschichte, sie hat das ganze erfunden!"
+"Naja, nicht ganz. Also die erste Programmiererin der Geschichte, sie hat das Ganze erfunden!"
 "Na super, und jetzt haben wir die Scheisse. Danke, Ada. Die Schablone hast du doch ausgedruckt, oder?"
 "Erwischt, aber sonst erkennt die auch niemand. Sie sagte damals: 'The computer can do whatever we know how to oder it to perform'"
 "Die erkennt auch so niemand. Ist das ein Rätsel aus 'Herr der Ringe'?"
