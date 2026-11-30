@@ -125,8 +125,6 @@ Ein anderer General empfiehlt die "massvolle Bombardierung" von Austin. Als moti
 
 In der Szene zeichnet sich auch ein Riss an - die Deföderation der USA. Ein Vertreter Washingtons stösst auf Widerstand, Bundesstaatliche interessen sind stark. 
 
-# EMP 
-Der pro-EMP General aus dem Pentagon War-Room setzt seinen Plan in einem Moment um, in dem das Internet seines Bundesstaates so weit zerfällt, dass er Washington nicht mehr erreicht. Er deutet dies in der Logik des Kalten Krieges als "Zentrale nicht erreichbar - Feind hat angegriffen - Zurückschlagen" und mobilisiert einen Bomber, der die EMP über (location) abwirft. Dabei werden auch etliche Satelliten zerstört. 
 # Lone Star
 
 Texas löst trennt sein Netz vom Rest der USA. Sie versuchen den Mittelweg zu gehen, eine digitale Infrastrutkur zu betreiben, die klein genug ist, um sie zu kontrollieren. Digitale Dienste: ja, KI: nein. Internet: nein. Texasnet: ja. 
