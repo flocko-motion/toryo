@@ -120,7 +120,11 @@ tr.hl td { background: color-mix(in srgb, var(--accent) 18%, transparent); }
 .hnav { display: flex; align-items: center; gap: 3px; } .hcount { font-size: 11px; color: #d7843a; font-weight: 600; padding: 0 2px; }
 .src .pg { color: #d7843a; font-size: 10px; font-weight: 600; min-width: 4ch; margin-right: -6px; text-align: right; padding-top: 3px; font-family: ui-monospace, Menlo, monospace; user-select: none; white-space: nowrap; }
 .src .pg.cont { color: color-mix(in srgb, #d7843a 45%, transparent); font-weight: 400; }
-.src.prose .hbar { padding-left: 76px; }
+.src.prose .hbar { padding-left: 60px; }
+.src.prose .ln { align-items: baseline; gap: 6px; }
+.src.prose .ln .no, .src.prose .ln .pg { padding-top: 0; }
+.src.prose .ln .no { min-width: 3ch; }
+.src.prose .ln .pg { min-width: 3.5ch; margin-right: -2px; }
 .scenes:disabled { opacity: .7; cursor: help; }
 .scenes { font: inherit; font-size: 12px; max-width: 45%; background: var(--panel); color: var(--ink); border: 1px solid var(--line); border-radius: 4px; padding: 0 4px; } .src .h2 { font-size: 18px; font-weight: 700; margin-top: 8px; }
 .src .h3 { font-size: 16px; font-weight: 650; } .src .h4 { font-weight: 600; }
