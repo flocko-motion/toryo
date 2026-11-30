@@ -185,6 +185,8 @@ Der pro-EMP General aus dem Pentagon War-Room setzt seinen Plan in einem Moment 
 %% Mit der EMP wird nach China auch die USA ziemlich dunkel, kaum noch etwas ist über das Internet erreichbar. Schiffe fahren noch, einzelne Flugzeuge mit Politikern, Journalisten, Wirtschaftseliten %%
 # Befreite Zonen
 
+%% Entweder Montana oder Texas oder Irgendwo in Europa... Detailaufnahme, wie eine degitalisierte Kommune funktioniert %%
+
 # Das Kessler Syndrom
 
 Als spätfolge der EMP trudeln etliche funktionsunfähige Satelliten durch den eh schon engen Orbit. Erste Kollisionen treten ein, eine Kaskade ist ausgelöst, ein Physiker rechnet vor, wie sich das ab jetzt unaufhaltsam entfalten wird.
