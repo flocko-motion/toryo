@@ -100,3 +100,7 @@ Militärflugplatz südwestlich von Dublin, umgangssprachlich Baldonnel (ICAO: EI
 ## Zelthalle des Apache (fiktiv) {Ort: 53.297, -6.443 | Zelthalle, Apache-Hangar}
 
 Fiktiv, auf Casement Aerodrome. Der britische Apache ist Gast beim Irish Air Corps und steht in einer schnell aufgestellten Zelthalle (Stahlbögen mit Plane) auf der Seite des Flugplatzes, die vom Baldonnel Data Campus abgewandt ist, das Tor weg vom Zaun: Dort wird er entkernt, wo die Sensoren des Rechenzentrums nicht hinsehen. Improvisiert wie alles in der frühen Kriegsphase: daneben Kisten mit herausgerissenen Bildschirmen. Startpunkt des Angriffs (Flo, 28.11.2026). Lage auf dem Gelände frei gewählt, Koordinaten ungefähr.
+
+## Zhongnanhai {Ort: 39.913, 116.383 | Zhongnanhai, Peking}
+
+Abgeschlossenes Regierungsviertel westlich der Verbotenen Stadt in Peking, Sitz der Parteiführung und des Staatsrats. In Lichen: (Claude, Platzhalter 01.12.2026) Ort der Geheimsitzung im Kapitel Spatzenjagd; der Text nennt keinen Ort. Koordinaten aus dem Gedächtnis, ungefähr.
