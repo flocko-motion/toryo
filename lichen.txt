@@ -170,7 +170,7 @@ Carter schwang sich von seinem Sitz und lief, gefolgt von seinen Kumpels, auf di
 %% Die Wächter reagieren sehr massvoll, was nicht heisst, dass sie schwach sind. Ganz im Gegenteil. Sie reagieren mit Tasern, da sie keine grosse Bedrohung durch die Hooligans mit Benzinkanistern und Bolzenschneidern ausmachen. Kämen die mit Hubschraubern, würden sie wohl mit Raketen empfangen. %%
 
 %% Als die Litium Batterien brennen, bricht Panik aus. Verletzte, Ohnmächtige, Bodendrohnen retten Leute, wird als Entführung gedeutet. Vittoria, Joline und Justin stehen die meiste Zeit wie eingefroren im Eingangsbereich, nur ein paar Schritte in das Tor hineingelaufen. Irgendwann kommt ihnen Carter entgegengerannt und ruf sowas wie "los, wir hauen ab, steigt ein". 
-Die Gruppe sitzt schweigend im Pickup während Carter über die nächtliche Strasse zurück nach Milwaukee brettert. Ende der Szene"
+%% Die Gruppe sitzt schweigend im Pickup während Carter über die nächtliche Strasse zurück nach Milwaukee brettert. Ende der Szene" %%
 
 # Forbes-Interview {@Mount Pleasant} {Forbes-Interview = ~Operation_Dublin+7D | Kessler}
 
