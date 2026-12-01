@@ -163,7 +163,7 @@ Carter schwang sich von seinem Sitz und lief, gefolgt von seinen Kumpels, auf di
 
 %% TODO: Überleitung zu RZ Sturm %%
 
-Idee: USA, Eine Gruppe von Maschinenstürmern entert ein Datacenter, versucht es in Brand zu setzen. Sie stossen auf Widerstand von autonomen Drohnen. Es gelingen ihnen kleinere Erfolge bei gleichzeitig schmerzhaften Verlusten.
+%% Plot: Ein paar Reden durchs Megaphon, noch ein paar mehr Leute kommen, dann ein Schlachtruf - einer der Pickups startet plötzlich den Motor und fährt mit voller Wucht gegen den Zaun, welcher über ihm zusammenknickt (irgendjemand raunt "Faradayscher Käfig" evtl.). Der Pickup bleibt stehen, das Loch ist jetzt gross genug zum durchgehen. Es gibt kein Wachhäuschen und keine Menschen. Im Himmel sieht man ein paar Drohnen schweben, rote Positionsleuchten verraten sie. %%
 
 Die Maschinenstürmer treffen auf Werkssicherheit, nicht auf eine KI-Armee. Ich kann das sogar banalisieren, indem zwischen den Kampfdrohnen mit Tasern einige UGVs mit Feuerlöschen beschäftigt sind. Es sollte eher wie eine Mischung aus Security und Feuerwehr wirken, denn wie eine Armee. Die Maschinenstürmer sind eine der radikalsten Fraktionen in der Erzählung, sie müssen stets etwas übers Ziel hinausschiessen, ihre Ideologie macht sie teilblind. 
 
