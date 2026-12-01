@@ -199,7 +199,7 @@ Forbes: "Wir bedanken uns für dieses Interview."
 # Lien
 
 Lien Franck schneidet den Forbes Artikel aus und klebt ihn in das Dossier. Neben ...
-
+%% Einführen, wie die ID checks etc in der Behörder funktionieren, damit später Kontrast klar wird %%
 %% Kurzer Catch-Up mit Lien %% 
 
 # Pentagon War-Room
