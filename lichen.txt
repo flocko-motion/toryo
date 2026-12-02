@@ -277,7 +277,7 @@ Der Polizeipräsident öffnete die beiden Kartons, kramte etwas darin herum und 
 
 %% Es wird von chaotischen zuständen Berichtet. Verkehrschaos, zusammengebrochener Flugverkehr, geschlossene Börsen, alle digitalen Zahlungsmittel offline. %%
 
-Die Behörden verteilen Pakete mit Grundversorgung per Lastwagen. Militär errichtet Sicherheitszonen, Stadtteile werden voneinander isoliert. Das ganze erinnert stark an Chinas Corona-Regime, nur dass es diesmal kein Virus ist, sondern der Verlust der digitalen Infrastruktur durch die eigenen Hände. 
+%% Die Behörden verteilen Pakete mit Grundversorgung per Lastwagen. Militär errichtet Sicherheitszonen, Stadtteile werden voneinander isoliert. Das ganze erinnert stark an Chinas Corona-Regime, nur dass es diesmal kein Virus ist, sondern der Verlust der digitalen Infrastruktur durch die eigenen Hände.  %%
 
 Die Sicherheitskräfte tragen alle Clipboards und Mappen voller Papiere mit sich. Kommuniziert wird über analoge Funkgeräte aus Militärbeständen. Essensmarken werden ausgeteilt, Bezugsscheine. 
 
