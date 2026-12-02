@@ -212,6 +212,8 @@ In der Szene zeichnet sich auch ein Riss an - die Deföderation der USA. Ein Ver
 
 # Spatzenjagd {@Zhongnanhai} {China_Shutdown = ~Forbes-Interview+21D | Welt}
 # Der Ruf des Drachen 
+
+
 Am %% Datum und Uhrzeit %% verschwand China urplötzlich und völlig unerwartet von der digitalen Landkarte. Nicht von Google Maps, das zeigte nach wie vor die gespeicherte Geographie, die Restaurants, die Strassennamen, die Flüsse und Berge.
 Was verschwand, war das digitale China, das Netz, die erreichbaren Adressen. Um genau %% Uhrzeit %% waren auf einen Schlag alle chinesischen Server nicht mehr erreichbar. 
 
