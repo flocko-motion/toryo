@@ -271,7 +271,6 @@ Der Polizeipräsident öffnete die beiden Kartons, kramte etwas darin herum und 
 "Rufen Sie die alle Einsatzkräfte dazu, die sofort mit Motorrädern oder anderen Fahrzeugen ausschwärmen können. Es gibt Arbeit für sie." antwortete Jun. 
  
 
-%% Idee: China verschwindet überraschend von der digitalen Landkarte. Alle überseekabel wurden fast gleichzeitig getrennt. Das Land ist nun in dunkler Fleck, fast unerreichbar. Es gibt noch ein paar wenige Satellitenverbindungen, welche aber völlig überlastet sind und auch nach und nach ausfallen. Über diese Verbindungen kommen die letzten Augenzeugenberichte und Reportagen, bevor das Land ganz unsichtbar wird. %%
 
 %% Die Berichte skizzieren eine radikale Aktion, ausgehend von der Regierung, welche an die "Spatzenjagd" Maos erinnert. An einem Stichtag haben Spezialkräfte Landesweit überall gleichzeitig die Internationalen Kabelverbindungen getrennt. Kurz darauf sind Lautsprecherwagen durch alle chinesischen Städte gefahren, die Propagandamaschine der KP ist für so etwas optimal aufgestellt. Es wurde dazu aufgerufen, jegliches Netzwerkkabel und jede Satellitenschüssel herauszureissen. Die Kabel seien aus den Fenstern zu hängenm damit die Behörden sofort sehen können, welche Häuser bereits "desinfiziert" seien und welche noch nicht. %%
 
@@ -282,6 +281,7 @@ Der Polizeipräsident öffnete die beiden Kartons, kramte etwas darin herum und 
 %% Die Sicherheitskräfte tragen alle Clipboards und Mappen voller Papiere mit sich. Kommuniziert wird über analoge Funkgeräte aus Militärbeständen. Essensmarken werden ausgeteilt, Bezugsscheine.  %%
 
 # Der Blinde Fleck
+%% Idee: China verschwindet überraschend von der digitalen Landkarte. Alle überseekabel wurden fast gleichzeitig getrennt. Das Land ist nun in dunkler Fleck, fast unerreichbar. Es gibt noch ein paar wenige Satellitenverbindungen, welche aber völlig überlastet sind und auch nach und nach ausfallen. Über diese Verbindungen kommen die letzten Augenzeugenberichte und Reportagen, bevor das Land ganz unsichtbar wird. %%
 # Lone Star
 
 Texas löst trennt sein Netz vom Rest der USA. Sie versuchen den Mittelweg zu gehen, eine digitale Infrastrutkur zu betreiben, die klein genug ist, um sie zu kontrollieren. Digitale Dienste: ja, KI: nein. Internet: nein. Texasnet: ja. 
