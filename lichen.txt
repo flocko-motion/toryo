@@ -274,7 +274,7 @@ Der Polizeipräsident öffnete die beiden Kartons, kramte etwas darin herum und 
 
 %% Die Sicherheitskräfte tragen alle Clipboards und Mappen voller Papiere mit sich. Kommuniziert wird über analoge Funkgeräte aus Militärbeständen. Essensmarken werden ausgeteilt, Bezugsscheine.  %%
 
-# Der Blinde Fleck
+# Der Blinde Fleck {@Berlaymont} {Lien_China_dunkel = ~China_Shutdown+1D | Lien}
 
 Lien erlebt aus Brüssler perspektive das verschwinden des digitalen China
 %% Idee: China verschwindet überraschend von der digitalen Landkarte. Alle überseekabel wurden fast gleichzeitig getrennt. Das Land ist nun in dunkler Fleck, fast unerreichbar. Es gibt noch ein paar wenige Satellitenverbindungen, welche aber völlig überlastet sind und auch nach und nach ausfallen. Über diese Verbindungen kommen die letzten Augenzeugenberichte und Reportagen, bevor das Land ganz unsichtbar wird. %%
