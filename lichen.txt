@@ -274,7 +274,6 @@ Der Polizeipräsident öffnete die beiden Kartons, kramte etwas darin herum und 
 
 %% Die Berichte skizzieren eine radikale Aktion, ausgehend von der Regierung, welche an die "Spatzenjagd" Maos erinnert. An einem Stichtag haben Spezialkräfte Landesweit überall gleichzeitig die Internationalen Kabelverbindungen getrennt. Kurz darauf sind Lautsprecherwagen durch alle chinesischen Städte gefahren, die Propagandamaschine der KP ist für so etwas optimal aufgestellt. Es wurde dazu aufgerufen, jegliches Netzwerkkabel und jede Satellitenschüssel herauszureissen. Die Kabel seien aus den Fenstern zu hängenm damit die Behörden sofort sehen können, welche Häuser bereits "desinfiziert" seien und welche noch nicht. %%
 
-%% Es wird von chaotischen zuständen Berichtet. Verkehrschaos, zusammengebrochener Flugverkehr, geschlossene Börsen, alle digitalen Zahlungsmittel offline. %%
 
 %% Die Behörden verteilen Pakete mit Grundversorgung per Lastwagen. Militär errichtet Sicherheitszonen, Stadtteile werden voneinander isoliert. Das ganze erinnert stark an Chinas Corona-Regime, nur dass es diesmal kein Virus ist, sondern der Verlust der digitalen Infrastruktur durch die eigenen Hände.  %%
 
@@ -284,6 +283,7 @@ Der Polizeipräsident öffnete die beiden Kartons, kramte etwas darin herum und 
 
 Lien erlebt aus Brüssler perspektive das verschwinden des digitalen China
 %% Idee: China verschwindet überraschend von der digitalen Landkarte. Alle überseekabel wurden fast gleichzeitig getrennt. Das Land ist nun in dunkler Fleck, fast unerreichbar. Es gibt noch ein paar wenige Satellitenverbindungen, welche aber völlig überlastet sind und auch nach und nach ausfallen. Über diese Verbindungen kommen die letzten Augenzeugenberichte und Reportagen, bevor das Land ganz unsichtbar wird. %%
+%% Es wird von chaotischen zuständen Berichtet. Verkehrschaos, zusammengebrochener Flugverkehr, geschlossene Börsen, alle digitalen Zahlungsmittel offline. %%
 # Lone Star
 
 Texas löst trennt sein Netz vom Rest der USA. Sie versuchen den Mittelweg zu gehen, eine digitale Infrastrutkur zu betreiben, die klein genug ist, um sie zu kontrollieren. Digitale Dienste: ja, KI: nein. Internet: nein. Texasnet: ja. 
