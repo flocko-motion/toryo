@@ -246,7 +246,7 @@ Auf dieses Stichwort kamen aus den Seitentüren ein Dutzend Beamte und verteilte
 
 
 
-
+# Spatzenjagd
 %% TODO: kapitel ausgestalten %%
 
 Idee: China verschwindet überraschend von der digitalen Landkarte. Alle überseekabel wurden fast gleichzeitig getrennt. Das Land ist nun in dunkler Fleck, fast unerreichbar. Es gibt noch ein paar wenige Satellitenverbindungen, welche aber völlig überlastet sind und auch nach und nach ausfallen. Über diese Verbindungen kommen die letzten Augenzeugenberichte und Reportagen, bevor das Land ganz unsichtbar wird. 
