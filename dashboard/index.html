@@ -103,6 +103,9 @@ th { font-weight: 600; color: var(--muted); font-size: 12px; }
 .controls label { white-space: nowrap; cursor: pointer; }
 .controls button, .seg button { font: inherit; font-size: 13px; padding: 2px 10px; border: 1px solid var(--line);
   background: var(--panel); color: var(--ink); border-radius: 5px; cursor: pointer; }
+.chsel { position: relative; } .chsel summary { cursor: pointer; padding: 1px 8px; border: 1px solid var(--line); border-radius: 4px; background: var(--panel); max-width: 60vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.chlist { position: absolute; z-index: 50; margin-top: 2px; background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 6px 10px; max-height: 50vh; overflow: auto; box-shadow: 0 4px 16px rgba(0,0,0,.2); min-width: 260px; }
+.chlist label { display: block; padding: 2px 0; }
 .fchips { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
 .controls .fchip { font: inherit; font-size: 12px; padding: 1px 8px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--muted); cursor: pointer; opacity: .55; }
 .controls .fchip.on { opacity: 1; color: var(--ink); border-color: var(--fc, var(--accent)); box-shadow: inset 3px 0 0 var(--fc, var(--accent)); }
@@ -628,6 +631,7 @@ const ui = {
   clip: store.get("clip", null),
   expanded: {},                              // eingefaltet: aufgeklappte Kapitel je Datei (Set der Überschriftszeilen als Text)             // ausgeschnittener / kopierter Bereich {lines, from}   // Zeitausschnitt der Timeline je Spalte
   view: null,            // {t0, t1} Zeitfenster der Timeline
+  tlChapters: [], tlChOpen: false,            // Timeline: gewählte Kapitel (Filter folgt ihnen)
   hiddenLanes: new Set(store.get("hiddenLanes", []).filter(l => l !== "Welt")),
   hiddenEpochs: new Set(store.get("hiddenEpochs", [])),
   showStatus: store.get("showStatus", { gesetzt: true, vorgeschlagen: true, offen: true, verworfen: false }),
@@ -1309,6 +1313,39 @@ function inHiddenEpoch(t) {
   for (const e of model.epochs) { if (!e.res || e.res.err) continue; const r = effRes(e); if (t >= r.start && t <= r.end) { if (ui.hiddenEpochs.has(e.name)) hid = true; else return false; } }
   return hid;
 }
+// Kapitel der Manuskripte (Überschriften # und ##) des gewählten Buchs
+function tlChapters() {
+  const out = [];
+  for (const f of files) {
+    if (f.kind !== "script" || f.text == null || (ui.story !== "alle" && f.story !== ui.story)) continue;
+    const lines = f.text.split("\n"), hs = headsOf(f).filter(h => h.level <= 2);
+    hs.forEach((h, k) => {
+      const end = (hs[k + 1]?.line ?? lines.length + 1) - 1;
+      out.push({ id: `${f.key}:${h.line}`, file: f, line: h.line, end, level: h.level, label: lines[h.line - 1].replace(/^#+\s*/, "").replace(/\{[^}]*\}/g, "").trim() || "(ohne Titel)" });
+    });
+  }
+  return out;
+}
+// Was kommt in einem Kapitel vor: Figuren (Namen, Tags, Zeitmarken) und Zeitpunkte (Ereignisse dort)
+function chapterContent(ch) {
+  const figs = new Set(), times = [];
+  const lines = ch.file.text.split("\n").slice(ch.line - 1, ch.end);
+  for (const ln of lines) {
+    for (const t of ln.matchAll(/\[([^\[\]\n]{1,40})\]/g)) { const id = model.aliasIdx.get(t[1].trim().toLowerCase()); if (id) figs.add(id); }
+    if (linker && linker.re) { linker.re.lastIndex = 0; let m; while ((m = linker.re.exec(ln))) { const e = linker.bySrc.get(m[1]); if (e && e.type === "c" && !(e.generic && ch.file.story && e.stories.length && !e.stories.includes(ch.file.story))) figs.add(e.id); } }
+  }
+  for (const e of model.events) if (e.at.file === ch.file.key && e.at.line >= ch.line && e.at.line <= ch.end) { e.chars.forEach(c => c !== "Welt" && figs.add(c)); if (e.res && !e.res.err) times.push(effRes(e).start); }
+  return { figs, times };
+}
+// Kapitelauswahl: Ensemble und Welt so setzen, dass genau das Vorkommende sichtbar ist
+function applyChapterFilter() {
+  const sel = tlChapters().filter(c => ui.tlChapters.includes(c.id)); if (!sel.length) return;
+  const figs = new Set(), times = [];
+  for (const c of sel) { const r = chapterContent(c); r.figs.forEach(x => figs.add(x)); times.push(...r.times); }
+  ui.hiddenLanes = new Set(lanes().filter(l => l !== "Welt" && !figs.has(l)));
+  if (times.length) ui.hiddenEpochs = new Set(model.epochs.filter(e => !(e.res && !e.res.err && times.some(t => { const r = effRes(e); return t >= r.start && t <= r.end; }))).map(e => e.name));
+  store.set("hiddenEpochs", [...ui.hiddenEpochs]); store.set("hiddenLanes", [...ui.hiddenLanes]);
+}
 function worldOff() { return model.epochs.length > 0 && model.epochs.every(e => ui.hiddenEpochs.has(e.name)); }
 function lanes() {
   const L = [];
@@ -1333,6 +1370,9 @@ function renderTimeline(main) {
   if (!ui.views[pi]) ui.views[pi] = { t0: lo, t1: hi };
 
   const statusBox = Object.keys(ui.showStatus).map(s => `<label><input type="checkbox" data-status="${s}" ${ui.showStatus[s] ? "checked" : ""}> ${s}</label>`).join("");
+  const chs = tlChapters(); ui.tlChapters = ui.tlChapters.filter(id => chs.some(c => c.id === id));
+  const chSum = ui.tlChapters.length ? chs.filter(c => ui.tlChapters.includes(c.id)).map(c => c.label).join(", ") : "keine – Filter von Hand";
+  const chRow = chs.length ? `<div class="controls"><span class="muted">📖 Kapitel:</span><details class="chsel"${ui.tlChOpen ? " open" : ""}><summary title="Kapitel wählen: Welt und Ensemble zeigen dann genau die Epochen und Figuren, die darin vorkommen">${esc(chSum.length > 80 ? chSum.slice(0, 80) + "…" : chSum)}</summary><div class="chlist">${chs.map(c => `<label style="padding-left:${(c.level - 1) * 14}px"><input type="checkbox" data-tlch="${esc(c.id)}"${ui.tlChapters.includes(c.id) ? " checked" : ""}> ${esc(c.label)}${ui.story === "alle" ? ` <span class="muted">${esc(c.file.label)}</span>` : ""}</label>`).join("")}</div></details>${ui.tlChapters.length ? `<button class="fgrp" data-tlchclear="1">zurücksetzen</button>` : ""}</div>` : "";
   const grp = g => `<button class="fgrp" data-fgrp="${g}:all" title="alle zeigen">alle</button><button class="fgrp" data-fgrp="${g}:none" title="alle ausblenden">keine</button>`;
   const tip = "Klick: ein/aus · Alt-Klick: nur diese";
   const epBox = model.epochs.map((e, i) => { const col = (e.color && (NAMED[e.color.toLowerCase()] || e.color)) || PALETTE[i % PALETTE.length]; return `<button class="fchip${ui.hiddenEpochs.has(e.name) ? "" : " on"}" style="--fc:${col}" data-epchip="${esc(e.name)}" title="${tip}. Blendet das Band und die Weltereignisse dieser Epoche aus.">${esc(e.name)}</button>`; }).join("");
@@ -1354,6 +1394,7 @@ function renderTimeline(main) {
       <span class="muted">Zoomen: Pinch oder Cmd/Strg + Scrollen · Verschieben: Ziehen oder seitlich wischen${ui.whatif ? " · Ereignis ziehen: probeweise verschieben" : ""}</span>
     </div>
     <div class="controls"><span class="muted">Status:</span> ${statusBox}</div>
+    ${chRow}
     ${model.epochs.length ? `<div class="controls"><span class="muted">🌍 Welt:</span> ${grp("world")}<span class="fchips">${epBox}</span></div>` : ""}
     ${figLanes.length ? `<div class="controls"><span class="muted">🎭 Ensemble:</span> ${grp("ens")}<span class="fchips">${laneBox}</span></div>` : ""}
     <div class="tl-wrap${ui.whatif ? " whatif" : ""}"></div>
@@ -2418,6 +2459,9 @@ document.addEventListener("click", ev => {
   const pc = ev.target.closest("[data-pclose]"); if (pc) { const [p, k] = pc.dataset.pclose.split(":").map(Number); ui.newTabNext = false; return closeTab(p, k); }
   const pt = ev.target.closest("[data-ptab]"); if (pt) { const [p, k] = pt.dataset.ptab.split(":").map(Number); ui.newTabNext = false; return switchTab(p, k); }
   const pn = ev.target.closest("[data-pnew]"); if (pn) { const p = +pn.dataset.pnew; ui.newTabNext = false; return newTab(p, ui.panes[p] === "term" ? "timeline" : ui.panes[p]); }
+  if (ev.target.closest("[data-tlchclear]")) { ui.tlChapters = []; ui.hiddenLanes.clear(); ui.hiddenEpochs.clear(); store.set("hiddenEpochs", []); store.set("hiddenLanes", []); return rerender(); }
+  if (!ev.target.closest(".chsel")) ui.tlChOpen = false;
+  const sm = ev.target.closest(".chsel summary"); if (sm) { ui.tlChOpen = !sm.parentElement.open; }
   const fc = ev.target.closest("[data-epchip],[data-lanechip],[data-fgrp]");
   if (fc) {
     const eps = model.epochs.map(e => e.name), figs = [...document.querySelectorAll("[data-lanechip]")].map(b => b.dataset.lanechip);
@@ -2476,6 +2520,7 @@ document.addEventListener("change", ev => {
   const t = ev.target;
   if (t.dataset.scenes !== undefined) { const i = +t.dataset.scenes, b = viewBase(ui.panes[i]); if (t.value) scrollPaneToLine(i, b.slice(2), +t.value); return; }
   if (t.dataset.gitdash !== undefined) { gitState.onlyDash = t.checked; return rerender(); }
+  if (t.dataset.tlch) { const id = t.dataset.tlch; ui.tlChapters = t.checked ? [...ui.tlChapters, id] : ui.tlChapters.filter(x => x !== id); ui.tlChOpen = true; if (ui.tlChapters.length) applyChapterFilter(); else { ui.hiddenLanes.clear(); ui.hiddenEpochs.clear(); store.set("hiddenEpochs", []); store.set("hiddenLanes", []); } return rerender(); }
   if (t.dataset.status) { ui.showStatus[t.dataset.status] = t.checked; store.set("showStatus", ui.showStatus); return rerender(); }
   if (t.dataset.lane) { t.checked ? ui.hiddenLanes.delete(t.dataset.lane) : ui.hiddenLanes.add(t.dataset.lane); store.set("hiddenLanes", [...ui.hiddenLanes]); return rerender(); }
   if (t.dataset.epoch) { t.checked ? ui.hiddenEpochs.delete(t.dataset.epoch) : ui.hiddenEpochs.add(t.dataset.epoch); store.set("hiddenEpochs", [...ui.hiddenEpochs]); return rerender(); }

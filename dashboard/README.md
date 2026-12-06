@@ -29,6 +29,8 @@ Werkzeug für den Überblick über das Mosaik (Tōryō + Lichen). Änderungen in
 
 **Konvention Epoche.** `{Epoche Krieg = T+8..T+10}`, optional `| rot` (oder Hex-Farbe). Farbige Zone über die ganze Timeline, Grenzen auch relativ. Zugleich Anker. Überlappungen halbtransparent.
 
+**Timeline-Filter.** 🌍 Welt: je Epoche ein Chip (Band und Weltereignisse dieser Epoche), alle/keine. 🎭 Ensemble: je Figur ein Chip, nur Figuren mit Ereignissen im gewählten Buch, alle/keine; Alt-Klick zeigt nur diesen Chip. 📖 Kapitel: ein oder mehrere Kapitel (Überschriften # und ## der Manuskripte) wählen, dann zeigt das Ensemble genau die Figuren, die darin vorkommen (Namen, Aliase, Figuren-Tags, Zeitmarken), und die Welt genau die Epochen, in denen die Zeitmarken der Kapitel liegen (ohne Zeitmarken bleiben die Epochen unverändert). „zurücksetzen“ zeigt wieder alles.
+
 **Konvention Figur.** Erste Zeile der Figurendatei: `# Lien Franck {Figur: Lien, Franck, Lien Franck | Lichen | 👩🏻}` (Aliase | Geschichten | Symbol). Erster Alias = Tab-Name. Figuren in Ereignissen ohne Datei bekommen trotzdem Spur und Tab (Warnung). Figurendateien enthalten nur Geburt/Tod als Ereignisse.
 
 **Ebenen.** Ereignisse mit Figuren gehören in Plot-Dateien, Ereignisse mit `Welt` und Epochen nach `world.md`; Verstösse stehen in der Prüfung.
