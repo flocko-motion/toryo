@@ -55,6 +55,7 @@ main { padding: 6px 8px; }
 .pane[data-pane="0"] .ptab.on { background: var(--pane0); } .pane[data-pane="1"] .ptab.on { background: var(--pane1); }
 .ptab .pclose { opacity: .5; padding: 0 2px; } .ptab .pclose:hover { opacity: 1; color: var(--warn); }
 .ptab.padd { padding: 2px 8px 3px; font-weight: 700; }
+.ptab.dropl { box-shadow: inset 3px 0 0 var(--accent); } .ptab.dropr { box-shadow: inset -3px 0 0 var(--accent); }
 .ptabs.drop { background: color-mix(in srgb, var(--accent) 15%, transparent); }
 .phead { border-radius: 0; }
 nav button.p0 { background: var(--pane0); color: var(--ink); border-color: var(--line); margin-bottom: -1px; }
@@ -1139,7 +1140,7 @@ function render() {
     const pane = panesEl.querySelector(`[data-pane="${i}"]`);
     pane.classList.toggle("active", i === ui.active);
     const col = ui.cols && ui.cols[i];
-    if (col) pane.querySelector(".ptabs").innerHTML = col.tabs.map((t, k) => `<span class="ptab${k === col.act ? " on" : ""}" data-ptab="${i}:${k}" title="${esc(viewTitle(k === col.act ? ui.panes[i] : t.v))}">${esc(viewTitle(k === col.act ? ui.panes[i] : t.v))}<span class="pclose" data-pclose="${i}:${k}" title="Tab schliessen">×</span></span>`).join("") + `<span class="ptab padd" data-pnew="${i}" title="Neuer Tab">+</span>`;
+    if (col) pane.querySelector(".ptabs").innerHTML = col.tabs.map((t, k) => `<span class="ptab${k === col.act ? " on" : ""}" draggable="true" data-ptab="${i}:${k}" title="${esc(viewTitle(k === col.act ? ui.panes[i] : t.v))}">${esc(viewTitle(k === col.act ? ui.panes[i] : t.v))}<span class="pclose" data-pclose="${i}:${k}" title="Tab schliessen">×</span></span>`).join("") + `<span class="ptab padd" data-pnew="${i}" title="Neuer Tab">+</span>`;
     pane.querySelector(".phead").innerHTML = `<button class="pbtn" data-hist="${i}:-1" title="Zurück" ${histCan(i, -1) ? "" : "disabled"}>◀</button><button class="pbtn" data-hist="${i}:1" title="Vor" ${histCan(i, 1) ? "" : "disabled"}>▶</button><span class="ptitle">${esc(viewTitle(ui.panes[i]))}</span>${sceneSelect(i)}${textTools(i)}
         <button class="pbtn" data-full="${i}" title="${full === i ? "Zurück auf Spaltenbreite" : "Volle Breite"}">${full === i ? "⤡" : "⤢"}</button>`;
     if (full != null && full !== i) return;
@@ -1270,6 +1271,25 @@ function closeTab(p, k) {
   if (!c.tabs.length) c.tabs.push({ v: "timeline", hist: null });
   if (k < c.act || c.act >= c.tabs.length) c.act = Math.max(0, c.act - (k < c.act ? 1 : 0), Math.min(c.act, c.tabs.length - 1));
   c.act = Math.min(c.act, c.tabs.length - 1); loadTab(p); nav();
+}
+// Tab verschieben: innerhalb der Spalte (Reihenfolge) oder in die andere Spalte; tk = Einfügeposition (davor)
+function moveTab(fp, fk, tp, tk) {
+  saveScroll(fp); if (tp !== fp) saveScroll(tp); syncCols();
+  const src = ui.cols[fp], dst = ui.cols[tp], tab = src.tabs[fk]; if (!tab) return;
+  const srcActTab = src.tabs[src.act], dstActTab = dst.tabs[dst.act];
+  if (fp === tp && (tk === fk || tk === fk + 1)) return;
+  src.tabs.splice(fk, 1);
+  if (fp === tp && tk > fk) tk--;
+  tk = Math.max(0, Math.min(tk, dst.tabs.length));
+  dst.tabs.splice(tk, 0, tab);
+  if (fp === tp) dst.act = dst.tabs.indexOf(srcActTab);
+  else {
+    if (!src.tabs.length) src.tabs.push({ v: "timeline", hist: null });
+    src.act = srcActTab === tab ? Math.min(fk, src.tabs.length - 1) : src.tabs.indexOf(srcActTab);
+    dst.act = tk;   // verschobener Tab wird in der Zielspalte sichtbar
+    loadTab(fp);
+  }
+  loadTab(tp); ui.active = tp; if (ui.full != null) ui.full = null; nav();
 }
 function findTab(v) { for (let p = 0; p < 2; p++) { const k = ui.cols[p].tabs.findIndex((t, kk) => (kk === ui.cols[p].act ? ui.panes[p] : t.v) === v); if (k >= 0) return [p, k]; } return null; }
 function openView(v, pane, inNewTab) {
@@ -2581,6 +2601,31 @@ document.addEventListener("drop", async ev => {
   ui.sel = d.chap || cnt === 1 ? { file: d.file, line: first } : { file: d.file, line: first, end: first + cnt - 1 };
   if (await postDiff(d.file, arr, out, `${cnt} Zeile${cnt > 1 ? "n" : ""} verschoben`) === false) return;
   refreshNow();
+}, true);
+// Spalten-Tabs ziehen: Reihenfolge ändern oder in die andere Spalte
+let tabDrag = null;
+document.addEventListener("dragstart", ev => {
+  const t = ev.target.closest && ev.target.closest("[data-ptab]"); if (!t) return;
+  const [p, k] = t.dataset.ptab.split(":").map(Number); tabDrag = { p, k };
+  ev.dataTransfer.setData("text/mosaik-ptab", t.dataset.ptab); ev.dataTransfer.effectAllowed = "move";
+});
+function tabDropSpot(ev) {
+  const pane = ev.target.closest && ev.target.closest(".pane"); if (!pane || !tabDrag) return null;
+  const tp = +pane.dataset.pane, pt = ev.target.closest("[data-ptab]");
+  if (pt) { const k = +pt.dataset.ptab.split(":")[1], r = pt.getBoundingClientRect(), after = ev.clientX > r.left + r.width / 2; return { tp, tk: after ? k + 1 : k, el: pt, after }; }
+  return { tp, tk: ui.cols[tp].tabs.length, el: null };   // Leiste oder Spalteninhalt: ans Ende
+}
+const clearTabDrop = () => document.querySelectorAll(".ptab.dropl,.ptab.dropr,.pane.drop").forEach(e => e.classList.remove("dropl", "dropr", "drop"));
+document.addEventListener("dragover", ev => {
+  if (!tabDrag) return; const sp = tabDropSpot(ev); clearTabDrop(); if (!sp) return;
+  ev.preventDefault(); ev.dataTransfer.dropEffect = "move";
+  if (sp.el) sp.el.classList.add(sp.after ? "dropr" : "dropl"); else document.querySelector(`[data-pane="${sp.tp}"]`).classList.add("drop");
+});
+document.addEventListener("dragend", () => { tabDrag = null; clearTabDrop(); });
+document.addEventListener("drop", ev => {
+  if (!tabDrag) return; const sp = tabDropSpot(ev), d = tabDrag; tabDrag = null; clearTabDrop();
+  if (!sp) return; ev.preventDefault(); ev.stopPropagation();
+  moveTab(d.p, d.k, sp.tp, sp.tk);
 }, true);
 document.addEventListener("dragstart", ev => { const t = ev.target.closest("[data-tab]"); if (t) { ev.dataTransfer.setData("text/mosaik-view", t.dataset.tab); ev.dataTransfer.effectAllowed = "copy"; } });
 document.addEventListener("dragover", ev => {
