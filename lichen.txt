@@ -296,11 +296,6 @@ Im Hintergrund stellten Soldaten einen Bauzaun auf und sicherten das Gelände et
 Auf einem der nahen Gebäuden sah man Männer auf dem Dach eine Gruppe von Satellitenschüssel fällen wie junge Fichtenbäume vor der Weihnachtszeit. 
 Der Motorradpolizist zog ein Papier aus seiner Tasche. Unter die Order "%name % Unterseekabel durchtrennen" schrieb er mit einem Olympia %jahr% Kugelschreiber das Schriftzeichen für "erledigt" und schwang sich auf sein Motarrad, mit Vollgas zum nächsten Einsatz. 
 
-# Material für China sucht Platz
-%% Die Behörden verteilen Pakete mit Grundversorgung per Lastwagen. Militär errichtet Sicherheitszonen, Stadtteile werden voneinander isoliert. Das ganze erinnert stark an Chinas Corona-Regime, nur dass es diesmal kein Virus ist, sondern der Verlust der digitalen Infrastruktur durch die eigenen Hände.  %%
-
-%% Die Sicherheitskräfte tragen alle Clipboards und Mappen voller Papiere mit sich. Kommuniziert wird über analoge Funkgeräte aus Militärbeständen. Essensmarken werden ausgeteilt, Bezugsscheine.  %%
-
 # Der Blinde Fleck {@Berlaymont} {Lien_China_dunkel = ~China_Shutdown+1D | Lien}
 
 Lien erlebt aus Brüssler perspektive das verschwinden des digitalen China
@@ -316,6 +311,11 @@ Der Plan kann funktionieren, er ist schmerzhaft aber trifft eine Balance. Das La
 
 "Kein Paket über die Staatsgrenze" analog zum getrennten Stromnetz.
 "Das Problem war nicht, KI zu entwickelln - sondern millionen davon zu vernetzen. und ihnen zu ermöglichen, zu einem weltumspannenden Gehirn zusammenzuwachsen. "
+
+# Material für China sucht Platz
+%% Die Behörden verteilen Pakete mit Grundversorgung per Lastwagen. Militär errichtet Sicherheitszonen, Stadtteile werden voneinander isoliert. Das ganze erinnert stark an Chinas Corona-Regime, nur dass es diesmal kein Virus ist, sondern der Verlust der digitalen Infrastruktur durch die eigenen Hände.  %%
+
+%% Die Sicherheitskräfte tragen alle Clipboards und Mappen voller Papiere mit sich. Kommuniziert wird über analoge Funkgeräte aus Militärbeständen. Essensmarken werden ausgeteilt, Bezugsscheine.  %%
 
 # Auflösung der Brüssler Bürokratie
 
