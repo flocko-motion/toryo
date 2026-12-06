@@ -103,6 +103,10 @@ th { font-weight: 600; color: var(--muted); font-size: 12px; }
 .controls label { white-space: nowrap; cursor: pointer; }
 .controls button, .seg button { font: inherit; font-size: 13px; padding: 2px 10px; border: 1px solid var(--line);
   background: var(--panel); color: var(--ink); border-radius: 5px; cursor: pointer; }
+.fchips { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.controls .fchip { font: inherit; font-size: 12px; padding: 1px 8px; border-radius: 10px; border: 1px solid var(--line); background: var(--panel); color: var(--muted); cursor: pointer; opacity: .55; }
+.controls .fchip.on { opacity: 1; color: var(--ink); border-color: var(--fc, var(--accent)); box-shadow: inset 3px 0 0 var(--fc, var(--accent)); }
+.controls .fgrp { font-size: 11px; padding: 0 2px; border: none; background: none; border-radius: 0; color: var(--accent); cursor: pointer; text-decoration: underline dotted; }
 .seg button.on { background: var(--accent); color: var(--panel); border-color: var(--accent); }
 .tl-wrap { overflow: hidden; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); user-select: none; }
 .tl-wrap svg { display: block; }
@@ -624,7 +628,7 @@ const ui = {
   clip: store.get("clip", null),
   expanded: {},                              // eingefaltet: aufgeklappte Kapitel je Datei (Set der Überschriftszeilen als Text)             // ausgeschnittener / kopierter Bereich {lines, from}   // Zeitausschnitt der Timeline je Spalte
   view: null,            // {t0, t1} Zeitfenster der Timeline
-  hiddenLanes: new Set(store.get("hiddenLanes", [])),
+  hiddenLanes: new Set(store.get("hiddenLanes", []).filter(l => l !== "Welt")),
   hiddenEpochs: new Set(store.get("hiddenEpochs", [])),
   showStatus: store.get("showStatus", { gesetzt: true, vorgeschlagen: true, offen: true, verworfen: false }),
   story: store.get("story", "alle"),
@@ -1298,6 +1302,14 @@ function visibleItems() {
   const ok = it => !it.res?.err && it.res && (st[it.status] ?? true) && (ui.story === "alle" || !it.story || it.story === ui.story);
   return { evs: model.events.filter(ok), eps: model.epochs.filter(e => ok(e) && !ui.hiddenEpochs.has(e.name)) };
 }
+// Liegt t in einer ausgeblendeten Epoche (und in keiner sichtbaren)?
+function inHiddenEpoch(t) {
+  if (!ui.hiddenEpochs.size) return false;
+  let hid = false;
+  for (const e of model.epochs) { if (!e.res || e.res.err) continue; const r = effRes(e); if (t >= r.start && t <= r.end) { if (ui.hiddenEpochs.has(e.name)) hid = true; else return false; } }
+  return hid;
+}
+function worldOff() { return model.epochs.length > 0 && model.epochs.every(e => ui.hiddenEpochs.has(e.name)); }
 function lanes() {
   const L = [];
   if (model.events.some(e => e.chars.includes("Welt"))) L.push("Welt");
@@ -1308,7 +1320,9 @@ function lanes() {
 function renderTimeline(main) {
   const { evs, eps } = visibleItems();
   const allLanes = lanes();
-  const L = allLanes.filter(l => !ui.hiddenLanes.has(l));
+  // Figuren: nur die, die im gewählten Buch Ereignisse haben; Welt: aus, wenn alle Epochen aus
+  const figLanes = allLanes.filter(l => l !== "Welt" && (ui.story === "alle" || model.events.some(e => e.chars.includes(l) && e.story === ui.story)));
+  const L = allLanes.filter(l => l === "Welt" ? !worldOff() : figLanes.includes(l) && !ui.hiddenLanes.has(l));
   const ts = [...evs, ...eps].flatMap(it => { const r = effRes(it); return [r.start, r.end]; });
   for (const c of model.chars.values()) { if (c.birth != null) ts.push(c.birth); if (c.death != null) ts.push(c.death); }
   if (!ts.length) ts.push(-1, 10);
@@ -1319,8 +1333,10 @@ function renderTimeline(main) {
   if (!ui.views[pi]) ui.views[pi] = { t0: lo, t1: hi };
 
   const statusBox = Object.keys(ui.showStatus).map(s => `<label><input type="checkbox" data-status="${s}" ${ui.showStatus[s] ? "checked" : ""}> ${s}</label>`).join("");
-  const laneBox = allLanes.map(l => `<label><input type="checkbox" data-lane="${esc(l)}" ${ui.hiddenLanes.has(l) ? "" : "checked"}> ${esc(l)}</label>`).join("");
-  const epBox = model.epochs.map(e => `<label><input type="checkbox" data-epoch="${esc(e.name)}" ${ui.hiddenEpochs.has(e.name) ? "" : "checked"}> ${esc(e.name)}</label>`).join("");
+  const grp = g => `<button class="fgrp" data-fgrp="${g}:all" title="alle zeigen">alle</button><button class="fgrp" data-fgrp="${g}:none" title="alle ausblenden">keine</button>`;
+  const tip = "Klick: ein/aus · Alt-Klick: nur diese";
+  const epBox = model.epochs.map((e, i) => { const col = (e.color && (NAMED[e.color.toLowerCase()] || e.color)) || PALETTE[i % PALETTE.length]; return `<button class="fchip${ui.hiddenEpochs.has(e.name) ? "" : " on"}" style="--fc:${col}" data-epchip="${esc(e.name)}" title="${tip}. Blendet das Band und die Weltereignisse dieser Epoche aus.">${esc(e.name)}</button>`; }).join("");
+  const laneBox = figLanes.map(l => `<button class="fchip${ui.hiddenLanes.has(l) ? "" : " on"}" data-lanechip="${esc(l)}" title="${tip}">${esc(model.chars.get(l)?.icon || "")} ${esc(l)}</button>`).join("");
   const changes = Object.entries(ui.deltas).filter(([, d]) => Math.abs(d) > 1e-9).map(([n, d]) => {
     const it = model.table.get(n); const r0 = it.res, r1 = effRes(it);
     return `<li><b>${esc(n)}</b>: <code>${esc(it.expr)}</code> verschoben um ${fmtT(d)} → jetzt ${tlx(r1.start)}${r1.span ? ".." + tlx(r1.end) : ""} (vorher ${tlx(r0.start)})</li>`;
@@ -1338,8 +1354,8 @@ function renderTimeline(main) {
       <span class="muted">Zoomen: Pinch oder Cmd/Strg + Scrollen · Verschieben: Ziehen oder seitlich wischen${ui.whatif ? " · Ereignis ziehen: probeweise verschieben" : ""}</span>
     </div>
     <div class="controls"><span class="muted">Status:</span> ${statusBox}</div>
-    ${allLanes.length ? `<div class="controls"><span class="muted">Spuren:</span> ${laneBox}</div>` : ""}
-    ${model.epochs.length ? `<div class="controls"><span class="muted">Epochen:</span> ${epBox}</div>` : ""}
+    ${model.epochs.length ? `<div class="controls"><span class="muted">🌍 Welt:</span> ${grp("world")}<span class="fchips">${epBox}</span></div>` : ""}
+    ${figLanes.length ? `<div class="controls"><span class="muted">🎭 Ensemble:</span> ${grp("ens")}<span class="fchips">${laneBox}</span></div>` : ""}
     <div class="tl-wrap${ui.whatif ? " whatif" : ""}"></div>
     ${changes ? `<div class="panel" style="margin-top:12px"><h2>Was-wäre-wenn: Änderungen (nur im Browser)</h2><ul>${changes}</ul></div>` : ""}
     ${!evs.length && !eps.length ? `<div class="empty">Noch keine Ereignisse. Markierung: <code>{Name = T+8 | Figur} Beschreibung</code> in den Notizen.</div>` : ""}`;
@@ -1406,7 +1422,8 @@ function drawTimeline(wrap, L, evs, eps, full) {
   const laneRows = new Map(); const placed = [];
   for (const l of L) {
     const rows = [];
-    const mine = evs.filter(e => e.chars.includes(l)).map(e => ({ e, r: effRes(e) })).sort((a, b) => a.r.start - b.r.start);
+    let mine = evs.filter(e => e.chars.includes(l)).map(e => ({ e, r: effRes(e) })).sort((a, b) => a.r.start - b.r.start);
+    if (l === "Welt") mine = mine.filter(x => !inHiddenEpoch(x.r.start));
     for (const { e, r } of mine) {
       const x0 = X(r.start), x1 = Math.max(X(r.end), x0) + 8 + e.name.length * 6.6;
       let row = rows.findIndex(end => end < x0 - 4); if (row < 0) { row = rows.length; rows.push(0); }
@@ -2401,6 +2418,15 @@ document.addEventListener("click", ev => {
   const pc = ev.target.closest("[data-pclose]"); if (pc) { const [p, k] = pc.dataset.pclose.split(":").map(Number); ui.newTabNext = false; return closeTab(p, k); }
   const pt = ev.target.closest("[data-ptab]"); if (pt) { const [p, k] = pt.dataset.ptab.split(":").map(Number); ui.newTabNext = false; return switchTab(p, k); }
   const pn = ev.target.closest("[data-pnew]"); if (pn) { const p = +pn.dataset.pnew; ui.newTabNext = false; return newTab(p, ui.panes[p] === "term" ? "timeline" : ui.panes[p]); }
+  const fc = ev.target.closest("[data-epchip],[data-lanechip],[data-fgrp]");
+  if (fc) {
+    const eps = model.epochs.map(e => e.name), figs = [...document.querySelectorAll("[data-lanechip]")].map(b => b.dataset.lanechip);
+    const toggle = (set, name, all) => { if (ev.altKey) { all.forEach(n => set.add(n)); set.delete(name); } else set.has(name) ? set.delete(name) : set.add(name); };
+    if (fc.dataset.epchip) toggle(ui.hiddenEpochs, fc.dataset.epchip, eps);
+    else if (fc.dataset.lanechip) toggle(ui.hiddenLanes, fc.dataset.lanechip, figs);
+    else { const [g, how] = fc.dataset.fgrp.split(":"), set = g === "world" ? ui.hiddenEpochs : ui.hiddenLanes, all = g === "world" ? eps : figs; all.forEach(n => how === "all" ? set.delete(n) : set.add(n)); }
+    store.set("hiddenEpochs", [...ui.hiddenEpochs]); store.set("hiddenLanes", [...ui.hiddenLanes]); return rerender();
+  }
   const t = ev.target.closest("[data-zoom],[data-hnav],[data-tab],[data-char],[data-ev],[data-place],[data-src],[data-goto],[data-pick],[data-story],[data-act],[data-dtopic],[data-csub],[data-full],[data-hist]");
   if (!t) return;
   if (t.dataset.tab) { ui.newTabNext = !!ev.metaKey; return setTab(t.dataset.tab); }   // Lesezeichen: aktiver Tab der aktiven Spalte
