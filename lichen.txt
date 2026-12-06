@@ -292,9 +292,9 @@ Die Bagger fuhren vorbei an einem Golfplatz und Villen im europäischen Stil, au
 Dieser war bereits von einer chaotischen Mischung aus jungen Soldaten, städtischer Polizei und einigen Hotelangestellten geräumt und gegen eindringende Urlauber gesichert, sodass die Bagger ungebremst auf den Sand rollen konnten, geradewegs auf die Wasserkante zu. 
 Der reitende Bote brachte seine Maschine kurz vor dem Wasser mit einer kleinen Sandfontäne zum Stehen, sprang herunter und dirigierte den vordersten Bagger mit ausgestreckten Armen auf einen unscheinbaren Sandhaufen am Badestrand. Aus dem nahen Meerwasser ragte ein Schild "Ankern verboten". 
 Die Bagger schlugen ihre Schaufeln fast gleichzeitig in den weichen Sand, als wäre soeben der Startschuss zum weltgrössten Sandburgen-Wettbewerb gefallen und die Wettbewerbsleitung hätte vergessen, die Schaufelgrössen zu limitieren. 
-Im Hintergrund stellten Soldaten einen Bauzaun auf und sicherten das Gelände etwas besser. Passanten, die interessiert ihre Smartphones zückten, wurden die selbigen umgehend abegenommen. Alles landete in schwarzen Säcken. 
-Auf einem der nahen Gebäuden sah man Männer auf dem Dach eine Gruppe von Satellitenschüssel fällen wie junge Fichtenbäume vor der Weihnachtszeit. 
-Der Motorradpolizist zog ein Papier aus seiner Tasche. Unter die Order "%name % Unterseekabel durchtrennen" schrieb er mit einem Olympia %jahr% Kugelschreiber das Schriftzeichen für "erledigt" und schwang sich auf sein Motarrad, mit Vollgas zum nächsten Einsatz. 
+Im Hintergrund stellten Soldaten einen Bauzaun auf und sicherten das Gelände etwas besser. Passanten, die interessiert ihre Smartphones zückten, wurden selbige umgehend abgenommen. Alles landete in schwarzen Säcken. 
+Auf einem der nahen Gebäude sah man Männer auf dem Dach eine Gruppe von Satellitenschüsseln fällen wie junge Fichtenbäume vor der Weihnachtszeit. 
+Der Motorradpolizist zog ein Papier aus seiner Tasche. Unter die Order "Unterseekabel SJC und ADC durchtrennen" schrieb er mit einem Olympia-2022-Kugelschreiber das Schriftzeichen für "erledigt" und schwang sich auf sein Motorrad, mit Vollgas zum nächsten Einsatz. 
 
 # Der Blinde Fleck {@Berlaymont} {Lien_China_dunkel = ~China_Shutdown+1D | Lien}
 
