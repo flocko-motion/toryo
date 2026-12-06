@@ -284,7 +284,7 @@ Wenig später schwärmten die motorisierte Kavallerie in alle Himmelsrichtung au
 "Aye, Commandante." gab Lien zurück.
 "Peking over" antwortete Rasmus und legte auf. 
 
-# Bagger {@Longhu Beach} {Bagger_Shantou = ~Anruf_Rasmus+1h | Jun}
+# Bagger {@Drachen-und-Tiger-Strand} {Bagger_Shantou = ~Anruf_Rasmus+1h | Jun}
 
 Der städtische Katastrophenschutz, direkt dem Ministerium für Notfallmanagement unterstellt, hatte selbst keine Bagger. Aber Listen, wer wie viele wo stehen hatte, und die Autorität, diese jederzeit zu kommandieren. Einer der motorisierten Boten bretterte um %% Uhrzeit %% auf den Bauhof der %% Name Tiefbaugesellschaft %% und bremste scharf. Neben ihm hielt ein hellblauer Kleinwagen des Katastrophenschutzes, aus dem zwei Männer mit weissen Bauhelmen heraussprangen und auf die Container zuliefen, welche als Büro, Pausenraum und teils Schlafplatz dienten. Wenige Minuten später rollten die Bagger über den Zhongxin-Boulevard auf den Drachen-und-Tiger-Strand zu, begleitet von zwei Polizeiwagen mit Blaulicht, welche hinter den Baggern fuhren und den Verkehr regelten. 
 Die Kollone passierte das "%name% Resort hotel, auf dessen Cocktail-Terasse Touristen erstaunt die Bagger mit Pollizeischutz beobachteten während Soldaten von Tisch zu Tisch gingen, und den Staunenden auch noch ihre Smartphones abzunehmen und in grosse schwarze Säcke zu stecken. 
