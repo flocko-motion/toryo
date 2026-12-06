@@ -282,7 +282,7 @@ Wenig später schwärmten die motorisierte Kavallerie in alle Himmelsrichtung au
 "Ich fahre sofort ins Berlaymont und hänge mich ins Netz. Danke für den Weckruf. Schickst du mir was, wenn du genaueres weisst?"
 "For your eyes only, solange ich das nicht veröffentlicht habe." 
 "Aye, Commandante." gab Lien scherzend zurück.
-"%Stadtname% over" antwortete Rasmus und legte auf. 
+"Peking over" antwortete Rasmus und legte auf. 
 
 # Bagger
 
