@@ -1781,9 +1781,10 @@ function renderMap(main, pane) {
       m.bindPopup(`<b>${esc(pl.name)}</b>${pl.aliases.length > 1 ? ` <span style="opacity:.6">(${pl.aliases.slice(1).map(esc).join(", ")})</span>` : ""}<br>${esc(pl.text.slice(0, 280))}${pl.text.length > 280 ? "…" : ""}<br><span class="lnk" data-goto="${pl.at.file}:${pl.at.line}">Notizen</span>${(pl.refs || []).length ? `<br><span style="opacity:.7">Im Text:</span> ${pl.refs.slice(0, 8).map(r => `<span class="lnk" data-goto="${r.file}:${r.line}">${esc(files.find(f => f.key === r.file)?.label || r.file)}:${r.line}</span>`).join(", ")}` : ""}`);
       markers[pl.name] = m;
     }
+    main._markers = markers;
     const v = ui.mapViews[pane];
     if (ui.mapFocus && ui.mapFocus.pane === pane && markers[ui.mapFocus.name]) {
-      const pl = model.places.get(ui.mapFocus.name); map.setView([pl.lat, pl.lon], Math.max(v ? v.zoom : 0, 8)); markers[pl.name].openPopup(); ui.mapFocus = null;
+      const pl = model.places.get(ui.mapFocus.name); map.setView([pl.lat, pl.lon], PLACE_ZOOM); markers[pl.name].openPopup(); ui.mapFocus = null;
     } else if (v) map.setView(v.center, v.zoom);
     else map.fitBounds([[36, -12], [61, 30]]);   // Anfangsausschnitt: Europa
     map.on("moveend", () => { ui.mapViews[pane] = { center: map.getCenter(), zoom: map.getZoom() }; });
@@ -1811,9 +1812,19 @@ function renderMap(main, pane) {
     legend.addTo(map);
   }).catch(() => { box.outerHTML = `<div class="empty">Karte konnte nicht geladen werden (keine Verbindung zu cdnjs.cloudflare.com?).</div>`; });
 }
-function openMapAt(name, pane) {
+// Ort auf der Karte zeigen. Ist schon eine Karte offen (bevorzugt in der anderen Spalte), springt diese hin,
+// ohne neu zu laden; sonst öffnet die Karte in der angegebenen Spalte.
+const PLACE_ZOOM = 11;   // Umfeld sichtbar: etwa 30 km Ausschnitt
+function openMapAt(name, pane, fromPane) {
+  const open = [1 - (fromPane ?? ui.active), fromPane ?? ui.active].filter(p => ui.panes[p] === "map" && (ui.full == null || ui.full === p));
+  const tp = ui.newTabNext ? null : open[0];
+  if (tp != null) {
+    const body = document.querySelector(`[data-pbody="${tp}"]`), map = body && body._map, mk = body && body._markers && body._markers[name], pl = model.places.get(name);
+    if (map && mk && pl) { map.flyTo([pl.lat, pl.lon], PLACE_ZOOM, { duration: 0.6 }); map.once("moveend", () => mk.openPopup()); return; }
+    ui.mapFocus = { name, pane: tp }; ui.active = tp; return rerender();
+  }
   ui.mapFocus = { name, pane };
-  if (ui.panes[pane] === "map" && !ui.newTabNext) { ui.active = pane; rerender(); } else openView("map", pane);
+  openView("map", pane);
 }
 function resizeTerms() { document.querySelectorAll(".termframe").forEach(f => { f.style.height = Math.max(300, f.parentElement.clientHeight - 2 - (f.parentElement.querySelector(".termbar")?.offsetHeight || 0)) + "px"; }); }
 // Knöpfe im Terminal: feste Aufträge an Claude, immer bezogen auf den markierten Bereich
@@ -2500,7 +2511,7 @@ document.addEventListener("click", ev => {
     if (t.closest(".tl-wrap")) return goto(it.at, fromPane, ev.shiftKey);   // in der Timeline: zur Quelle
     return openTimelineAt(it.name, linkTarget(fromPane, ev.shiftKey));      // sonst: in die Timeline
   }
-  if (t.dataset.place) return openMapAt(t.dataset.place, linkTarget(fromPane, ev.shiftKey));
+  if (t.dataset.place) return openMapAt(t.dataset.place, linkTarget(fromPane, ev.shiftKey), fromPane);
   if (t.dataset.src) {
     const target = linkTarget(fromPane, ev.shiftKey);
     ui.jumpNext = { pane: target, id: "src-" + hash(t.dataset.src) };
