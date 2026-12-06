@@ -298,7 +298,7 @@ Jun zog ein Papier aus seiner Tasche. Unter die Order "Unterseekabel SJC und ADC
 
 # Der Blinde Fleck {@Berlaymont} {Lien_China_dunkel = ~China_Shutdown+1D | Lien}
 
-"Dein Link ist kaputt, falsche URL?" tippte Lien in den Chat mit Rasmus, der gerade als "offline" angezeigt wurde. Sie öffnete 
+"Dein Link ist kaputt, falsche URL?" tippte Lien in den Chat mit Rasmus, der gerade als "offline" angezeigt wurde. Sie gab die Adresse in das Suchfeld ihres Browsers ein, eine Suchmaschine würde die Seite schon finden. Da war sie. Sie klickte den obersten Treffer an und sah wieder nur ein leeres Browser Fenster. "Gerade jetzt hakt das verdammte Internet", fluchte sie vor sich hin, während sie "baidu.
 Lien erlebt aus Brüssler perspektive das verschwinden des digitalen China
 %% Idee: China verschwindet überraschend von der digitalen Landkarte. Alle überseekabel wurden fast gleichzeitig getrennt. Das Land ist nun in dunkler Fleck, fast unerreichbar. Es gibt noch ein paar wenige Satellitenverbindungen, welche aber völlig überlastet sind und auch nach und nach ausfallen. Über diese Verbindungen kommen die letzten Augenzeugenberichte und Reportagen, bevor das Land ganz unsichtbar wird. %%
 %% Es wird von chaotischen zuständen Berichtet. Verkehrschaos, zusammengebrochener Flugverkehr, geschlossene Börsen, alle digitalen Zahlungsmittel offline. %%
