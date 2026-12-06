@@ -286,7 +286,8 @@ Wenig später schwärmten die motorisierte Kavallerie in alle Himmelsrichtung au
 
 # Bagger {@Longhu Beach} {Bagger_Shantou = ~Anruf_Rasmus+1h | Jun}
 
-Der städtische Katastrophenschutz, direkt dem Ministerium für Notfallmanagement unterstellt, hatte selbst keine Bagger. Aber Listen, wer wie viele wo stehen hatte, und die Autorität, diese jederzeit zu kommandieren. Einer der motorisierten Boten bretterte um %% Uhrzeit %% auf den Bauhof der %% Name Tiefbaugesellschaft %% und bremste scharf. Neben ihm hielt ein hellblauer Kleinwagen des Katastrophenschutzes, aus dem zwei Männer mit weissen Bauhelmen heraussprangen und auf die Container zuliefen, welche als Büro, Pausenraum und teils Schlafplatz dienten. Wenige Minuten später rollten die Bagger über den Zhongxin-Boulevard auf den Longhu-Strand zu, begleitet von zwei Polizeiwagen mit Blaulicht, welche hinter den Baggern fuhren und den ankommenden Verkehr aufhielten. 
+Der städtische Katastrophenschutz, direkt dem Ministerium für Notfallmanagement unterstellt, hatte selbst keine Bagger. Aber Listen, wer wie viele wo stehen hatte, und die Autorität, diese jederzeit zu kommandieren. Einer der motorisierten Boten bretterte um %% Uhrzeit %% auf den Bauhof der %% Name Tiefbaugesellschaft %% und bremste scharf. Neben ihm hielt ein hellblauer Kleinwagen des Katastrophenschutzes, aus dem zwei Männer mit weissen Bauhelmen heraussprangen und auf die Container zuliefen, welche als Büro, Pausenraum und teils Schlafplatz dienten. Wenige Minuten später rollten die Bagger über den Zhongxin-Boulevard auf den Longhu-Strand zu, begleitet von zwei Polizeiwagen mit Blaulicht, welche hinter den Baggern fuhren und den Verkehr regelten. 
+Sie fuhren
 
 Als sie sich dem Hafen näherten, waren überall Soldaten auf den Strassen. Nicht wie eine Armee, sondern eher wie aufgebrachter 
  %% Xiao lässt von Baggern die Unterseekabel zerstören, welche in seiner Stadt ankommen, das ist das Finale der Szene. %%
