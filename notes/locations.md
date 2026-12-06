@@ -104,3 +104,21 @@ Fiktiv, auf Casement Aerodrome. Der britische Apache ist Gast beim Irish Air Cor
 ## Zhongnanhai {Ort: 39.913, 116.383 | Zhongnanhai, Peking}
 
 Abgeschlossenes Regierungsviertel westlich der Verbotenen Stadt in Peking, Sitz der Parteiführung und des Staatsrats. In Lichen: (Claude, Platzhalter 01.12.2026) Ort der Geheimsitzung im Kapitel Spatzenjagd; der Text nennt keinen Ort. Koordinaten aus dem Gedächtnis, ungefähr.
+
+## Shantou {Ort: 23.354, 116.682 | Shantou}
+
+Küstenstadt im Osten der Provinz Guangdong. Landestation für Unterseekabel (China Telecom; APCN-2, SMW3, SJC; recherchiert 02.12.2026, submarinenetworks.com). Zur Präfektur gehört Guiyu, lange einer der grössten Elektroschrottplätze der Welt. In Lichen: (Flo, 02.12.2026) Juns Stadt im Kapitel Spatzenjagd; Jun kann dort die Bagger kommandieren, welche die Kabel durchtrennen. Koordinaten aus dem Gedächtnis, ungefähr.
+
+Lage der Landestation (recherchiert 06.12.2026): laut submarinenetworks.com am Longhu Beach, einem Badestrand im Süden von Shantou, mit Fussweg zum CITIC Resort Hotel (gebaut 1997 bis 2001); laut Stadtverwaltung Shantou kam das Asia Direct Cable im Bezirk Haojiang an Land. Aufgelöst: Der Longhu Beach liegt im Bezirk Haojiang, siehe eigenen Eintrag „Longhu Beach“. Kein Industriehafen.
+
+## Drachen-und-Tiger-Strand {Ort: 23.2195, 116.6779 | Drachen-und-Tiger-Strand, Longhu Beach, Longhu-Strand, Longhu Tan}
+
+Badestrand (龙虎滩, Lónghǔ Tān, „Drachen-und-Tiger-Strand“; in OpenStreetMap „中信龙虎滩“) im Strassenviertel Binhai des Bezirks Haojiang von Shantou, früher Bezirk Hepu (2003 in Haojiang aufgegangen), an der Qiwang-Bucht. Im Text heisst er „Drachen-und-Tiger-Strand“ (Flo, 06.12.2026: „klingt noch viel besser“).
+
+- **Landestation:** Die internationale Seekabel-Landestation Shantou von China Telecom (中国电信汕头国际海缆登陆站) ist in OpenStreetMap als Gelände eingetragen, etwa 23.2254, 116.6784, also rund 650 m nördlich des Strandpunkts und wenige hundert Meter hinter der Küste (Nominatim, 06.12.2026).
+- **Resort:** Am Südende des Zhongxin-Boulevards (中信大道, Zhongxin Dadao; in OSM bei 23.2367, 116.6802, verläuft von Norden auf den Strand zu) liegt das CITIC-Resort, heute Tourismusgebiet Zhonghai Longhutan, mit Villen im europäischen Stil und Golfplatz (Baidu Baike, Tourismusseite der Stadt). Das Hotel selbst ist in OSM nicht namentlich eingetragen; genaue Lage nicht geprüft.
+- **Umfeld (aus der OSM-Karte):** Der Sandstrand zieht sich mehrere Kilometer von Südwest nach Nordost. Im Südwesten der Hügel Longtou Shan (龙头山) und dahinter das Kraftwerk Haimen (海门电厂) mit eigenem Hafenbecken. Landeinwärts die Dörfer Hubian (湖边村), Kengwei (坑尾村) und Hongdong (洪洞村), dahinter die Autobahn G15 (Shenyang–Haikou) und die Schnellbahntrasse. Westlich liegt die Stadt Haimen (海门镇, Bezirk Chaoyang) an der Mündung des Lian Jiang. Die Innenstadt von Shantou liegt gut 15 km nordöstlich jenseits der Bucht.
+- **Quellen:** Baidu Baike, Nanfang Plus, submarinenetworks.com, Tourismusseite der Stadt Shantou, OpenStreetMap/Nominatim (recherchiert 06.12.2026). Nicht mit dem Stadtbezirk Longhu verwechseln.
+- **In Lichen:** (Flo, 06.12.2026) Hier lässt Jun die Bagger die Unterseekabel aus dem Sand holen (Kapitel Bagger). Die erste Koordinate (23.235, 116.625) war von Claude geschätzt und lag falsch im Landesinneren; korrigiert nach OSM.
+- **Klima im Dezember (recherchiert 06.12.2026, Klimaseiten, ungefähr):** Tageshöchstwerte um 20 °C, Meer um 20 °C, trockenster Monat. Terrasse am Mittag plausibel, Badebetrieb mit Rettungsschwimmern eher nicht (Wintersonnenwende).
+- **Hotel:** Real heisst es CITIC Resort Hotel (汕头中信度假酒店); im Text so eingesetzt (06.12.2026).

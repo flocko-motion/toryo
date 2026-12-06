@@ -43,6 +43,7 @@ zerbricht.)
 - (Flo, 28.11.2026) Nicht jeder Name ein Flechtenkundler oder Evolutionsbiologe; das wäre übertrieben. Sprechende Namen sparsam, Nebenfiguren (z. B. das Team im Puma) mit schlichten Namen.
 - Sprechende Namen wie in Tōryō (Merian, Gadamer, Prigogine). Die Besetzung deckt Europa ab: Belgien (EU), Grossbritannien (ausserhalb der EU; Cairns als Nordire), Schweiz (neutral).
 - (Flo) Neue Sektion, neue Besetzung; die alte Besetzung wird Kulisse. Hogarth (Verbindungsmann in Brüssel) und Gadamer (Übersetzer) kehren in kleinen Rollen zurück.
+- (Flo, 02.12.2026) **Xiao Jun** ist einer der Protagonisten: Parteifunktionär in China, Multiplikator der Spatzenjagd (Zeitlinie 1, `characters/jun.md`). (Claude) Die Eskalation hat damit eigene Stimmen neben der Tabelle oben: Treub, Justin und Vittoria, Kessler, Jun.
 
 ## Lichen: Figurenideen, nicht entschieden
 

@@ -2,11 +2,13 @@ cairns.md
 ensemble.md
 gadamer.md
 hogarth.md
+jun.md
 justin.md
 kessler.md
 lien-franck.md
 merian.md
 minakata.md
+rasmus.md
 schwendener-tochter.md
 schwendener.md
 si.md
