@@ -301,11 +301,6 @@ Jun zog ein Papier aus seiner Tasche. Unter die Order "Unterseekabel SJC und ADC
 "Dein Link ist kaputt, falsche URL?" tippte Lien in den Chat mit Rasmus. Sie gab die Adresse in das Suchfeld ihres Browsers ein, eine Suchmaschine würde die Seite schon finden. Da war sie. Sie klickte den obersten Treffer an und sah wieder nur ein leeres Browser Fenster. "Gerade jetzt hakt das verdammte Internet", fluchte sie vor sich hin, während sie "baidu.com" eintippte, die grösste chinesische Suchmaschine. Wieder nichts. Seite konnte nicht geladen werden. Sie versuchte, über den Messenger Rasmus anzurufen. Nichts. Sein Profilstatus zeigte jetzt "offline". Ein Telefonanruf scheiterte ebenfalls, seine Voicemailbox bot an, ihre Nachricht aufzuzeichnen.
 
 Liens Magen verkrampfte sich wie nach dem dritten Kaffee vor dem Frühstück. Frühstück hatte sie auch noch keins. Später. Sie nahm den grünen Telefonhörer vom Tisch, hörte das vertraute Freizeichen und wählte die Nummer ihrer Referatsleiterin.
-# China aus Brüssel Details Stoffsammlung
-
-Lien erlebt aus Brüssler perspektive das verschwinden des digitalen China
-%% Idee: China verschwindet überraschend von der digitalen Landkarte. Alle überseekabel wurden fast gleichzeitig getrennt. Das Land ist nun in dunkler Fleck, fast unerreichbar. Es gibt noch ein paar wenige Satellitenverbindungen, welche aber völlig überlastet sind und auch nach und nach ausfallen. Über diese Verbindungen kommen die letzten Augenzeugenberichte und Reportagen, bevor das Land ganz unsichtbar wird. %%
-%% Es wird von chaotischen zuständen Berichtet. Verkehrschaos, zusammengebrochener Flugverkehr, geschlossene Börsen, alle digitalen Zahlungsmittel offline. %%
 # Lone Star
 
 Texas löst trennt sein Netz vom Rest der USA. Sie versuchen den Mittelweg zu gehen, eine digitale Infrastrutkur zu betreiben, die klein genug ist, um sie zu kontrollieren. Digitale Dienste: ja, KI: nein. Internet: nein. Texasnet: ja. 
@@ -322,6 +317,11 @@ Der Plan kann funktionieren, er ist schmerzhaft aber trifft eine Balance. Das La
 
 %% Die Sicherheitskräfte tragen alle Clipboards und Mappen voller Papiere mit sich. Kommuniziert wird über analoge Funkgeräte aus Militärbeständen. Essensmarken werden ausgeteilt, Bezugsscheine.  %%
 
+# China aus Brüssel Details Stoffsammlung
+
+Lien erlebt aus Brüssler perspektive das verschwinden des digitalen China
+%% Idee: China verschwindet überraschend von der digitalen Landkarte. Alle überseekabel wurden fast gleichzeitig getrennt. Das Land ist nun in dunkler Fleck, fast unerreichbar. Es gibt noch ein paar wenige Satellitenverbindungen, welche aber völlig überlastet sind und auch nach und nach ausfallen. Über diese Verbindungen kommen die letzten Augenzeugenberichte und Reportagen, bevor das Land ganz unsichtbar wird. %%
+%% Es wird von chaotischen zuständen Berichtet. Verkehrschaos, zusammengebrochener Flugverkehr, geschlossene Börsen, alle digitalen Zahlungsmittel offline. %%
 # Auflösung der Brüssler Bürokratie
 
 Die Sicherheitsroutine als Setup (Karte, Piepton) und der Bruch "Sieht echt aus, gehen Sie rein". Im Berlaymont-Kapitel steht davon noch nichts.
