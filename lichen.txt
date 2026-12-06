@@ -295,7 +295,6 @@ Die Bagger schlugen ihre Schaufeln fast gleichzeitig in den weichen Sand, als w�
 Im Hintergrund stellten Soldaten einen Bauzaun auf und sicherten das Gelände etwas besser. Passanten, die interessiert ihre Smartphones zückten, wurden die selbigen umgehend abegenommen. Alles landete in schwarzen Säcken. 
 Auf einem der nahen Gebäuden sah man Männer auf dem Dach eine Gruppe von Satellitenschüssel fällen wie junge Fichtenbäume vor der Weihnachtszeit. 
 Der Motorradpolizist zog ein Papier aus seiner Tasche. Unter die Order "%name % Unterseekabel durchtrennen" schrieb er mit einem Olympia %jahr% Kugelschreiber das Schriftzeichen für "erledigt" und schwang sich auf sein Motarrad, mit Vollgas zum nächsten Einsatz. 
- %% Xiao lässt von Baggern die Unterseekabel zerstören, welche in seiner Stadt ankommen, das ist das Finale der Szene. %%
 %% Die Behörden verteilen Pakete mit Grundversorgung per Lastwagen. Militär errichtet Sicherheitszonen, Stadtteile werden voneinander isoliert. Das ganze erinnert stark an Chinas Corona-Regime, nur dass es diesmal kein Virus ist, sondern der Verlust der digitalen Infrastruktur durch die eigenen Hände.  %%
 
 %% Die Sicherheitskräfte tragen alle Clipboards und Mappen voller Papiere mit sich. Kommuniziert wird über analoge Funkgeräte aus Militärbeständen. Essensmarken werden ausgeteilt, Bezugsscheine.  %%
