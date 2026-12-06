@@ -319,7 +319,9 @@ function parseMarkers(files) {
 }
 
 // Zeitausdruck: [~]Term[..[~]Term]; Term: Name[.anfang|.ende][±Zahl]; T = Lesezeit (0).
-function parseExpr(expr) {
+// known: Map(Name ohne Leerzeichen -> Name) der bekannten Ereignisse/Epochen. Damit gehen auch Namen
+// mit Leerzeichen oder Bindestrich („Erster EMP“, „Forbes-Interview“): der längste passende Name gewinnt.
+function parseExpr(expr, known) {
   const s = expr.replace(/−/g, "-").replace(/\s+/g, "");
   const halves = s.split("..");
   if (halves.length > 2 || !halves[0]) return null;
@@ -327,9 +329,17 @@ function parseExpr(expr) {
   for (const h of halves) {
     let x = h, approx = false;
     if (x.startsWith("~")) { approx = true; x = x.slice(1); }
-    const nm = x.match(NAME_RE);
-    if (!nm) return null;
-    let name = nm[0], rest = x.slice(name.length), off = 0;
+    let name = null, rest = "";
+    if (known) {
+      let best = "";
+      for (const k of known.keys()) if (k.length > best.length && x.startsWith(k) && /^($|[+\-.])/.test(x.slice(k.length))) best = k;
+      if (best) {
+        name = known.get(best); rest = x.slice(best.length);
+        const sfx = rest.match(/^\.(anfang|ende)/); if (sfx) { name += sfx[0]; rest = rest.slice(sfx[0].length); }
+      }
+    }
+    if (name == null) { const nm = x.match(NAME_RE); if (!nm) return null; name = nm[0]; rest = x.slice(name.length); }
+    let off = 0;
     if (rest) {
       // Versatz: Zahl allein = Jahre; sonst Einheiten Y M D (Jahr, Monat, Tag) und h m s (Stunde, Minute, Sekunde), kombinierbar: +2Y3M, -1D12h
       const o = rest.match(/^([+-])((?:\d+(?:\.\d+)?[YMDhms])+|\d+(?:\.\d+)?)$/);
@@ -357,7 +367,10 @@ function buildModel(files) {
     }
     if (it.status === "verworfen") it.hidden = true;
     table.set(it.name, it);
-    it.terms = parseExpr(it.expr);
+  }
+  const known = new Map([...table.keys()].map(n => [n.replace(/\s+/g, ""), n]));
+  for (const it of table.values()) {
+    it.terms = parseExpr(it.expr, known);
     if (!it.terms) warnings.push({ kind: "Zeitausdruck unlesbar", text: `${it.name} = ${it.expr}`, at: it.at });
   }
 
@@ -2269,7 +2282,7 @@ async function postDiff(file, arr, out, label) {
 
 // Zeitmarken zurückschreiben: Verschiebung auf alle Terme des Ausdrucks addieren.
 function shiftExpr(expr, d) {
-  const terms = parseExpr(expr); if (!terms) return null;
+  const terms = parseExpr(expr, new Map([...model.table.keys()].map(n => [n.replace(/\s+/g, ""), n]))); if (!terms) return null;
   const num = x => String(Math.round(x * 100) / 100);
   return terms.map(t => {
     const o = t.off + d;
