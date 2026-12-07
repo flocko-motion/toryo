@@ -233,6 +233,8 @@ Die "Devolution Emergency Response Group" war nun vollständig besetzt. Hogarth 
 
 %% Snyder ist der gemässigste, er will Austin nicht bombardiert sehen und entwickelt die Strategie der Abschottung %%
 
+%% Hogarth hat nicht viel zu melden - Washington ist ja nicht erreichbar. Er gibt eventuell die offline codes frei, nachdem ein Abgesandter aus wyoming ihn dazu aufsucht. Snyder protestiert eventuell, wird aber im Szenario nicht gehört %%
+
 %% In der Szene zeichnet sich ein Riss an - die Deföderation der USA. Ein Vertreter Washingtons stösst auf Widerstand, Bundesstaatliche interessen sind stark. %%
 
 # Der Ruf des Drachen {@Zhongnanhai} {Plenum_Peking = ~China_Shutdown-2D | Welt}
