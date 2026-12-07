@@ -196,7 +196,7 @@ Kessler: "Continuum betreibt in Dublin aktuell kein Rechenzentrum."
 
 Forbes: "Wir bedanken uns für dieses Interview."
 
-# Lien
+# Lien {@Berlaymont} {Lien_Dossier = ~Forbes-Interview+1D | Lien}
 
 Lien Franck schneidet den Forbes Artikel aus und klebt ihn in das Dossier. Neben den Artikel über Kapitän Treub und den Frachter "Abundance".  Neben den Artikel über die Britische Navy, welche in Irland ein Rechenzentrum mit einem Hubschrauber angriff.
 Sie kam sich vor wie Watson, der für Sherlock Holmes einige vielversprechende Indizien gesammelt hatte, einen Zusammenhang nur ahnend. Wobei die Rolle des Sherlock mit % Brüssler Behörde % und die des Watson mit Lien Franck, % Jobbezeichnung. % recht bürokratisch besetzt waren. 
