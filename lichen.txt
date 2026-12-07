@@ -215,7 +215,7 @@ Er legte sein Smartphone, sein In-Ear-Headset sowie den Smartpin in einen der kl
 Er legte seine Hand auf den kühlen Messinggriff, hielt einen Moment inne, liess einen Atemzug verstreichen, und trat ein. 
 Der Raum war fensterlos und elektromagnetisch abgeschirmt. Kein Funksignal konnte die mehrlagigen Kupfergitter, welche in Wänden, Decke und Boden verbaut waren, durchdringen. 
 
-Die "Devolution Emergency Response Group" war nun vollständig besetzt. Hogarth vertrat in dem Planspiel, welches die Gruppe vorhatte, den Heimatschutzminister. % Name %, ein Zwei-Sterne-General aus Wyoming, vertrat als Interkontinental-Raketen-Kommandeur der 20th Air Force eben jene. Preston Ford, Konteradmiral der US Navy aus Kings Bay, Georgia, % Name %, Adjutant General aus Camp Mabry, Austin, vertrat die texanische Nationalgarde. 
+Die "Devolution Emergency Response Group" war nun vollständig besetzt. Hogarth vertrat in dem Planspiel, welches die Gruppe vorhatte, den Heimatschutzminister. % Name %, ein Zwei-Sterne-General aus Wyoming, vertrat als Interkontinental-Raketen-Kommandeur der 20th Air Force eben jene. Preston Ford, Konteradmiral aus Kings Bay, Gergio impersonierte die US Navy. % Name %, Adjutant General aus Camp Mabry, Austin, die texanische Nationalgarde. 
 
 %% Einer vertritt den Plan, eine EMP Waffe, also einen höhengezündete Atombombe, einzusetzen. Dies würde grossflächig Elektronik zerstören, sogar Satelliten. %%
 
