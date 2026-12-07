@@ -203,7 +203,9 @@ Sie kam sich vor wie Watson, der für Sherlock Holmes einige vielversprechende I
 Liens Dossier über die zunehmend gewalttätigen Eskalationen gegen digitale Infrastruktur nahm Struktur an, das waren keine Einzelfälle, sondern eine Dynamik. Und wo es eine Dynamik gab, da wollte Brüssel lenken.
 Sie schob ihre gesammelten Zeitungsausschnitte und Notizen zusammen und schnappte das straffe Gummiband um die Akte und machte sich auf den Weg zum INTCEN. Am Gebäude des Europäischen Auswärtigen Dienstes auf der anderen Seite des Schuman-Kreisels angekommen, liess sie routiniert ihre ID-Karte von einem Wachmann scannen, schob ihre Tasche durch das Röntgengerät und steuerte den nächstgelegenen Fahrstuhl an. 
 
-# Pentagon War-Room
+# Verteidigungsministerium{@Rosslyn} {Hogarth_Rosslyn = ~Lien_Dossier | Hogarth}
+
+%% Notiz (Claude; Ämter aus dem Gedächtnis, vor Verwendung prüfen): Ort ist eine Aussenstelle des Verteidigungsministeriums, nicht das Pentagon selbst; Rosslyn ist mein Vorschlag (Tōryō nennt nur eine „gesichtslose Aussenstelle“ und einen Kanal in Gehweite). EMP-General = Kommandeur des US Strategic Command (Offutt AFB, Nebraska; Atomwaffen). Austin-General = Kommandeur des US Northern Command (Colorado Springs; Einsätze im Inland, dafür braucht es den Insurrection Act). Riss Bund/Staaten = Chef des National Guard Bureau: Die Nationalgarde untersteht den Gouverneuren, solange der Präsident sie nicht föderalisiert. %%
 
 Fast zeitgleich, aber gut 6000 Kilometer weiter westlich, hielt Jackson Hogarth seine Ausweiskarte an einen Scanner an einem schmucklosen Gebäude in der North Kent Street. Er hielt einen Moment still, bis die unter einer dunklen Glasscheibe versteckte Kamera seine Biometrik abgetastet und mit sämtlichen Regierungsdatenbanken abgeglichen hatte. Die Tür signalisierte durch leises Summen die Zustimmung des Sicherheitssystems. 
 
