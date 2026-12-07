@@ -217,6 +217,7 @@ Der Raum war fensterlos und elektromagnetisch abgeschirmt. Kein Funksignal konnt
 
 Die "Devolution Emergency Response Group" war nun vollständig besetzt. Hogarth vertrat in dem Planspiel, welches die Gruppe vorhatte, den Heimatschutzminister. Jack Quinten, ein Zwei-Sterne-General aus Wyoming, vertrat als Interkontinental-Raketen-Kommandeur der 20th Air Force eben jene. Preston Tyde, Konteradmiral aus Kings Bay, Georgia, impersonierte die US Navy. Bolt Snyder, Adjutant General aus Camp Mabry, Austin, die texanische Nationalgarde. 
 
+"
 %% Einer vertritt den Plan, eine EMP Waffe, also einen höhengezündete Atombombe, einzusetzen. Dies würde grossflächig Elektronik zerstören, sogar Satelliten. %%
 
 %% Ein anderer empfiehlt die "massvolle Bombardierung" von Austin. Als motivation wird angegeben, "die Kontrolle über unser Land zurückzuerlangen. Überall im Land bilden sich Guerilla Milizen und greifen auf eigene Faust digitale Infrastrutktur an. Wir müssen als Militär wieder in die Führungsrolle gehen, natürlich in enger absprache mit der Politik". Er setzt sich durch. %%
