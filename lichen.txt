@@ -236,7 +236,7 @@ Die "Devolution Emergency Response Group" war nun vollständig besetzt. Hogarth 
 %% Hogarth hat nicht viel zu melden - Washington ist ja nicht erreichbar. Er gibt eventuell die offline codes frei, nachdem ein Abgesandter aus wyoming ihn dazu aufsucht. Snyder protestiert eventuell, wird aber im Szenario nicht gehört %%
 
 %% In der Szene zeichnet sich ein Riss an - die Deföderation der USA.  %%
-
+%% Das Planspiel nimmt die reale Entwicklung vorweg, der leser kennt jetzt das Szenario. Kleine Indizien für desssen Realitätwerden sollten im Weiteren reichen, um es zum Leben zu erwecken %%
 # Der Ruf des Drachen {@Zhongnanhai} {Plenum_Peking = ~China_Shutdown-2D | Welt}
 
 
