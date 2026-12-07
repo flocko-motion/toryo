@@ -207,7 +207,7 @@ Sie schob ihre gesammelten Zeitungsausschnitte und Notizen zusammen und schnappt
 
 Fast zeitglich, aber X000km weiter westlich, hielt % Vorname % Hogarth seine Ausweiskarte an einen Scanner, hielt einen Moment still, bis die unter einen dunklen Glasscheibe versteckte Kamera seine Biometrik abgetastet und mit sämtlichen Regierungsdatenbanken abgeglichen hatte, und betrat ein Schmuckloses Gebäude in der % strassenname %, nachdem die Tür durch ein leises Summen die Zustimmung des Systems zu seinem Besuch signalisierte. 
 
-Eine Krisensitzung im Pentagon. Verschiedene Positionen ringen um Vorrang. Ein General (name!) vertritt den Plan, eine EMP Waffe, also einen höhengezündete Atombombe, einzusetzen. Dies würde grossflächig Elektronik zerstören, sogar Satelliten. 
+%% Eine Krisensitzung im Pentagon. Verschiedene Positionen ringen um Vorrang. Ein General (name!) vertritt den Plan, eine EMP Waffe, also einen höhengezündete Atombombe, einzusetzen. Dies würde grossflächig Elektronik zerstören, sogar Satelliten. %%
 
 Ein anderer General empfiehlt die "massvolle Bombardierung" von Austin. Als motivation wird angegeben, "die Kontrolle über unser Land zurückzuerlangen. Überall im Land bilden sich Guerilla Milizen und greifen auf eigene Faust digitale Infrastrutktur an. Wir müssen als Militär wieder in die Führungsrolle gehen, natürlich in enger absprache mit der Politik". Er setzt sich durch. 
 
