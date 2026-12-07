@@ -205,7 +205,7 @@ Sie schob ihre gesammelten Zeitungsausschnitte und Notizen zusammen und schnappt
 
 # Pentagon War-Room
 
-Fast zeitgleich, aber gut 6000 Kilometer weiter westlich, hielt Jackson Hogarth seine Ausweiskarte an einen Scanner, hielt einen Moment still, bis die unter einer dunklen Glasscheibe versteckte Kamera seine Biometrik abgetastet und mit sämtlichen Regierungsdatenbanken abgeglichen hatte, und betrat ein schmuckloses Gebäude in der North Kent Street, nachdem die Tür durch ein leises Summen die Zustimmung des Systems zu seinem Besuch signalisierte. 
+Fast zeitgleich, aber gut 6000 Kilometer weiter westlich, hielt Jackson Hogarth seine Ausweiskarte an einen Scanner an einem schmucklosen Gebäude in der North Kent Street. Er hielt einen Moment still, bis die unter einer dunklen Glasscheibe versteckte Kamera seine Biometrik abgetastet und mit sämtlichen Regierungsdatenbanken abgeglichen hatte. Die Tür signalisierte durch leises Summen die Zustimmung des Sicherheitssystems. 
 
 %% Eine Krisensitzung im Pentagon. Verschiedene Positionen ringen um Vorrang. Ein General (name!) vertritt den Plan, eine EMP Waffe, also einen höhengezündete Atombombe, einzusetzen. Dies würde grossflächig Elektronik zerstören, sogar Satelliten. %%
 
