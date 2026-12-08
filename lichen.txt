@@ -265,7 +265,7 @@ Quinten bekam von Hogarth ein Stück Papier zugeschoben und erklärte nur wenige
 
 "China ist nicht begeistert von Ihrer spontanen Aktion", bemerkte Hogarth kühl. 
 
-"Haben die nicht ihre eigenen Probleme?" konterte der General aus Wyoming. 
+"Haben die nicht ihre eigenen Probleme?", konterte der General aus Wyoming. 
 # Der Ruf des Drachen {@Zhongnanhai} {Plenum_Peking = ~China_Shutdown-2D | Welt}
 
 
