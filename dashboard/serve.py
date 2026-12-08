@@ -217,9 +217,21 @@ def diff_hunks(rel):
     return hunks
 
 
-def hunk_patch(rel, h):
+def hunk_patch(rel, h, base):
+    """Einzelner Hunk als Patch. git apply nimmt bei Hunks ohne Kontext die Startzeile der
+    *Zielseite* als Fundstelle: Eine reine Einfuegung landet genau dort, eine Loeschung beim
+    naechsten gleichen Block. Die Zeilennummern aus `git diff HEAD` gelten aber je Seite fuer
+    die ganze Datei; andere offene Aenderungen weiter oben verschieben sie. Deshalb beide
+    Seiten in die Koordinaten der Datei rechnen, auf die der Patch angewendet wird:
+    base="head": approve, Patch auf HEAD; base="work": reject, Patch rueckwaerts auf die Arbeitskopie."""
     oc, nc = len(h["old"]), len(h["new"])
-    head = f"@@ -{h['oldStart']}{'' if oc == 1 else ',' + str(oc)} +{h['newStart']}{'' if nc == 1 else ',' + str(nc)} @@"
+    if base == "head":
+        os_ = h["oldStart"]
+        ns = (os_ if oc else os_ + 1) if nc else (os_ - 1 if oc else os_)
+    else:
+        ns = h["newStart"]
+        os_ = (ns if nc else ns + 1) if oc else (ns - 1 if nc else ns)
+    head = f"@@ -{os_}{'' if oc == 1 else ',' + str(oc)} +{ns}{'' if nc == 1 else ',' + str(nc)} @@"
     noeol = "\\ No newline at end of file\n"
     body = "".join("-" + l + "\n" for l in h["old"]) + (noeol if h.get("oldNoEol") and h["old"] else "")
     body += "".join("+" + l + "\n" for l in h["new"]) + (noeol if h.get("newNoEol") and h["new"] else "")
@@ -248,16 +260,15 @@ def apply_hunk(rel, h, action):
     current = {(x["oldStart"], x["newStart"], tuple(x["old"]), tuple(x["new"])) for x in diff_hunks(rel)}
     if (h["oldStart"], h["newStart"], tuple(h["old"]), tuple(h["new"])) not in current:
         return False, "Die Änderung hat sich inzwischen verändert; bitte neu laden."
-    patch = hunk_patch(rel, h)
     if action == "reject":
-        git("apply", "-R", "--unidiff-zero", input=patch)
+        git("apply", "-R", "--unidiff-zero", input=hunk_patch(rel, h, "work"))
         return True, "verworfen"
     head = git("rev-parse", "HEAD").decode().strip()
     entry = git("ls-tree", "HEAD", "--", rel).decode().split()
     with tempfile.TemporaryDirectory() as tmp:
         env = {"GIT_INDEX_FILE": os.path.join(tmp, "index")}
         git("read-tree", "HEAD", env=env)
-        git("apply", "--unidiff-zero", "--cached", input=patch, env=env)
+        git("apply", "--unidiff-zero", "--cached", input=hunk_patch(rel, h, "head"), env=env)
         tree = git("write-tree", env=env).decode().strip()
     first = (h["new"] or h["old"] or [""])[0][:50]
     msg = f"dashboard: {rel}:{h['newStart']} übernommen ({'+' + str(len(h['new'])) if h['new'] else ''}{' −' + str(len(h['old'])) if h['old'] else ''}): {first}"
