@@ -359,7 +359,7 @@ Liens Magen verkrampfte sich wie nach dem dritten Kaffee vor dem Frühstück. Fr
 
 %% Wie bereits im Planspiel vorgezeichnet: Texas löst trennt sein Netz vom Rest der USA. Sie versuchen den Mittelweg zu gehen, eine digitale Infrastrutkur zu betreiben, die klein genug ist, um sie zu kontrollieren. Digitale Dienste: ja, KI: nein. Internet: nein. Texasnet: ja.  %%
 
-Die TLD .texas wird zur einzig erreichbaren, .com.texas, .gov.texas .. DNS Server werden staatlich kontrolliert, der Betrieb eigener Instanzen unter Strafe gestellt. Jeder Serverbetreiber wird registriert, muss Rechenkapazität melden, als würde er waffenfähiges Plutonium lagern wollen. 
+%% Die TLD .texas wird zur einzig erreichbaren, .com.texas, .gov.texas .. DNS Server werden staatlich kontrolliert, der Betrieb eigener Instanzen unter Strafe gestellt. Jeder Serverbetreiber wird registriert, muss Rechenkapazität melden, als würde er waffenfähiges Plutonium lagern wollen. %%
 
 Der Plan kann funktionieren, er ist schmerzhaft aber trifft eine Balance. Das Land wird langsamer und ärmer aber erlangt seine Souveränität zurück. Datacenter werden von der Armee besetzt, Drohnen stillgelegt, Kapazität gezielt reduziert. 
 
