@@ -214,6 +214,7 @@ li.decnew { background: color-mix(in srgb, #3f9b4f 10%, transparent); box-shadow
 
 const FILES = [
   { path: "../toryo.txt",             key: "toryo",     label: "Tōryō",          story: "Tōryō",  kind: "script" },
+  { path: "../klartext.txt",          key: "klartext",  label: "Klartext",       story: "Lichen", kind: "script" },
   { path: "../lichen.txt",            key: "lichen",    label: "Lichen",         story: "Lichen", kind: "script" },
   { path: "../notes/world.md",        key: "world",     label: "Welt",           story: null,     kind: "md", role: "welt", icon: "🌍" },
   { path: "../notes/plot-lichen.md",  key: "plotL",     label: "Plot Lichen",    story: "Lichen", kind: "md", role: "plot", icon: "🧵" },
@@ -843,7 +844,7 @@ function textMd(s, ctx) {
   return h;
 }
 function relPath(f) { return f.path.replace(/^\.\.\//, ""); }
-function canEditText(f) { return ui.canEdit && (f.key === "lichen" || f.role === "char" || f.role === "ensemble"); }
+function canEditText(f) { return ui.canEdit && (f.key === "klartext" || f.key === "lichen" || f.role === "char" || f.role === "ensemble"); }
 // Wort-Diff für eine geänderte Zeile (alt ↔ neu): gelöschte Wörter rot durchgestrichen, neue grün.
 function wordDiff(a, b) {
   const A = a.split(/(\s+)/), B = b.split(/(\s+)/);

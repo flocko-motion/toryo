@@ -16,6 +16,14 @@ Sitz der Europäischen Kommission. In Lichen: Lien Franck (Praktikantin in TL1, 
 
 Hauptsitz der Europäischen Kommission am Schuman-Platz, Brüssel: Präsidentin, Kommissare, Generalsekretariat. DG CONNECT sitzt nicht hier, sondern in Auderghem (Avenue de Beaulieu 25). In Lichen: Liens Arbeitsplatz im Krieg, eine Krisenzelle des Generalsekretariats (proposed, Claude, 29.11.2026; `characters/lien-franck.md`). Koordinaten ungefähr.
 
+## Gebäude des Europäischen Auswärtigen Dienstes {Ort: 50.8424, 4.3858 | EAD-Gebäude, EAD, INTCEN}
+
+Rond-Point Schuman 9A, 1046 Brüssel, am Schuman-Kreisel gegenüber dem Berlaymont (Adresse: EU Who is who, Kontaktseite des EAD; recherchiert 07.12.2026). Sitz des Europäischen Auswärtigen Dienstes und damit des EU-Lagezentrums INTCEN, zu dem die 2016 gegründete Hybrid Fusion Cell gehört (Analyse hybrider Bedrohungen, auch aus offenen Quellen; PISM, Stellenausschreibung des EAD 2025). In Lichen: (Claude, eingesetzt 07.12.2026, von Florian zu prüfen) Lien bringt ihr Dossier hierher (`lichen.txt`, Kapitel „Lien“); Wachmann, Röntgengerät, Fahrstuhl. Koordinaten aus dem Gedächtnis, ungefähr; die Lage „gegenüber“ ebenfalls aus dem Gedächtnis.
+
+## Rosslyn {Ort: 38.8955, -77.0705 | Rosslyn, North Kent Street}
+
+Büroviertel in Arlington, Virginia, am Potomac gegenüber von Georgetown, gut zwei Kilometer nördlich des Pentagons. Das Verteidigungsministerium mietet dort seit Jahrzehnten Flächen in gewöhnlichen Bürohäusern, belegt für 1101 Wilson Boulevard (zugleich 1700 North Kent Street) und 1400 Key Boulevard (GlobeSt 2009, GSA-Mietunterlagen; heutige Belegung nicht geprüft; recherchiert 07.12.2026). Über die Key Bridge sind es etwa 800 Meter bis zum Treidelpfad des C&O Canal in Georgetown (NPS). In Lichen: (Claude, eingesetzt 07.12.2026, von Florian zu prüfen) das „schmucklose Gebäude in der North Kent Street“, das Hogarth betritt (`lichen.txt`, Kapitel „Pentagon War-Room“). Passt zu Tōryō, das nur eine „gesichtslose Aussenstelle des Verteidigungsministeriums“ und einen Kanal in Gehweite nennt. (Flo, 07.12.2026) Nicht der Raum aus Tōryō, sondern „noch so ein Raum“ in passender Grösse. Koordinaten aus dem Gedächtnis, ungefähr.
+
 ## Milwaukee {Ort: 43.042, -87.907 | Milwaukee, Cathedral Square Park}
 
 Grösste Stadt Wisconsins, eine halbe Stunde nördlich von Mount Pleasant über die I-94. In Lichen: Studenten-WG von Justin und Vittoria; Demo „Order Shutdown Now!“ ab dem Cathedral Square Park (East Town, Block zwischen Kilbourn Ave, Jackson St, Wells St, Jefferson St; realer Startpunkt grosser Kundgebungen), Marsch über die Wisconsin Avenue bis zur Zugbrücke über den Milwaukee River (`lichen.txt`). Koordinaten = Cathedral Square Park, ungefähr.

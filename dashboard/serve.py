@@ -37,7 +37,7 @@ TMUX_SESSION = os.environ.get("TMUX_SESSION", "toryo")
 
 
 def editable(rel, kind):
-    """Text: nur lichen.txt und Figurenblaetter. Zeitmarken (Timeline): alle Notizen."""
+    """Text: nur klartext.txt, lichen.txt und Figurenblaetter. Zeitmarken (Timeline): alle Notizen."""
     p = (ROOT / rel).resolve()
     try:
         r = p.relative_to(ROOT)
@@ -45,7 +45,7 @@ def editable(rel, kind):
         return None
     parts = r.parts
     if kind == "text":
-        if r.as_posix() == "lichen.txt" or (parts[:2] == ("notes", "characters") and r.suffix == ".md"):
+        if r.as_posix() in ("klartext.txt", "lichen.txt") or (parts[:2] == ("notes", "characters") and r.suffix == ".md"):
             return p
     elif kind == "marker":
         if parts and parts[0] == "notes" and r.suffix == ".md":
@@ -115,7 +115,7 @@ def commit_line(rel, old, new_lines, message, hint=None):
 
 
 # ---------------------------------------------------------------- Verlauf
-LOG_PATHS = ["lichen.txt", "toryo.txt", "notes"]
+LOG_PATHS = ["klartext.txt", "lichen.txt", "toryo.txt", "notes"]
 
 
 def path_ok_for_revert(rel):
