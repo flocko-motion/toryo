@@ -355,6 +355,8 @@ Jun zog ein Papier aus seiner Tasche. Unter die Order "Unterseekabel SJC und ADC
 "Dein Link ist kaputt, falsche URL?" tippte Lien in den Chat mit Rasmus. Sie gab die Adresse in das Suchfeld ihres Browsers ein, eine Suchmaschine würde die Seite schon finden. Da war sie. Sie klickte den obersten Treffer an und sah wieder nur ein leeres Browser Fenster. "Gerade jetzt hakt das verdammte Internet", fluchte sie vor sich hin, während sie "baidu.com" eintippte, die grösste chinesische Suchmaschine. Wieder nichts. Seite konnte nicht geladen werden. Sie versuchte, über den Messenger Rasmus anzurufen. Nichts. Sein Profilstatus zeigte jetzt "offline". Ein Telefonanruf scheiterte ebenfalls, seine Voicemailbox bot an, ihre Nachricht aufzuzeichnen.
 
 Liens Magen verkrampfte sich wie nach dem dritten Kaffee vor dem Frühstück. Frühstück hatte sie auch noch keins. Später. Sie nahm den grünen Telefonhörer vom Tisch, hörte das vertraute Freizeichen und wählte die Nummer ihrer Referatsleiterin.
+
+%% Hogarth kommt ins Referat, als Gesandter Washingtons %%
 # Lone Star
 
 %% Wie bereits im Planspiel vorgezeichnet: Texas löst trennt sein Netz vom Rest der USA. Sie versuchen den Mittelweg zu gehen, eine digitale Infrastrutkur zu betreiben, die klein genug ist, um sie zu kontrollieren. Digitale Dienste: ja, KI: nein. Internet: nein. Texasnet: ja.  %%
