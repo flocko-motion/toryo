@@ -234,6 +234,26 @@ Die "Devolution Emergency Response Group" war nun vollständig besetzt. Hogarth 
 
 General Bolt Snyder rümpfte die Nase: "Sie können mit Atomwaffen doch keinen Computervirus bekämpfen, und auch keine künstliche Emergenz. Ich sage Ihnen, was hilft, das hat schon damals in Vietnam funktioniert: Man muss die Rückzugsorte angreifen, den Dschungel entlauben. Wir brauchen digitales Agent Orange, auch wenn wir dabei selbst ein paar Haare verlieren. Wir müssen dieser Seuche den Nährboden entziehen: Das Netz muss weg. Ich verkünde daher als Texas, dass wir sämtliche landbasierten Internetverbindungen besetzen und stilllegen. Rechenzentren im Land werden unter die Kontrolle der Armee gestellt."
 
+"Na endlich, das Spiel beginnt." kommentierte Quinten. 
+
+"Ich halte das für einen groben Fehler!", warf General Tyde ein. "Texas ist essentiell für die digitale Infrastruktur der Föderation. Wenn Ihr euch abnabelt, dann schafft ihr doch nur ein Biotop für die Fauna. Die klatscht doch dabei in ihre virtuellen Hände. Ich traue es der Army, beim besten Willen, nicht zu, durch Bodentruppen auf Netzwerkknoten eine digitale Fauna zu bändigen, die sich tief in ihrem Silizium Dschungel verschanzt hat und über dezentrale Satelliten-Uplinks verfügt." führte er weiter aus. 
+
+Snyder lachte: "Texas ist jetzt unabhängig. Das waren wir schon immer, auch mit unserem Stromnetz und jetzt eben mit dem Internet. Oder sollte ich sagen: Texasnet? Und was wollt ihr dagegen tun?" 
+
+"Wir bombardieren Austin." gab Tyde zurück. "Massvoll, natürlich. Nennen wir es 'chirurgisch'".
+
+"Braucht es dazu nicht die Erlaubnis des Obersten Befehlshabers?" intervenierte Hogarth. "Das ist doch Wahnsinn, der Präsident würde bei sowas nie zustimmen."
+
+Die anderen drei blickten Hogarth eine Weile an, bis Quinten einwand: "Der Präsident ist aktuell nicht erreichbar. Das Telefonnetz ist mal wieder ausgefallen. Internet natürlich auch."
+
+"Feuer!", rief Tyde. "Sezession!", antwortete Snyder.
+
+"Geben Sie mir die Abschusscodes!", drängte Quinten. "Ich schicke einen Abgesandten nach Washington. Es geht um die Aufrechterhaltung der Handlungsfähigkeit in Krisenzeiten. Unsere nukleare Abschreckung verlierte jegliche Glaubhaftigkeit, wenn nicht nur das Internet zusammenbricht, sondern sich auch noch Bundesstaaten abspalten."
+
+
+
+
+
 
 
 %% Quinten vertritt den Plan, eine EMP Waffe, also einen höhengezündete Atombombe, einzusetzen. Dies würde grossflächig Elektronik zerstören, sogar Satelliten. %%
