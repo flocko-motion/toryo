@@ -263,7 +263,7 @@ Quinten bekam von Hogarth ein Stück Papier zugeschoben und erklärte nur wenige
 
 "Und jetzt auch das Internet. Die Bombe lässt genug von unserer Infrastruktur überleben, dass wir innerhalb von Wochen ein rein texanisches Netzwerk mit Rechenzentren mit Restkapazitäten etablieren können. Genug, um unsere Fabriken und die Administration am Laufen zu halten, aber zu wenig, um der Fauna und der Emergenz Lebensraum zu bieten. Quinten, Sie haben mir das Agent Orange geliefert, das ich erhofft hatte."
 
-"China ist nicht begeistert von ihrer spontanen Aktion." bemerkte Hogart kühl. 
+"China ist nicht begeistert von Ihrer spontanen Aktion", bemerkte Hogarth kühl. 
 
 "Haben die nicht ihre eigenen Probleme?" konterte der General aus Wyoming. 
 # Der Ruf des Drachen {@Zhongnanhai} {Plenum_Peking = ~China_Shutdown-2D | Welt}
