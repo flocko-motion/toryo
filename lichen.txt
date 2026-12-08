@@ -357,7 +357,7 @@ Jun zog ein Papier aus seiner Tasche. Unter die Order "Unterseekabel SJC und ADC
 Liens Magen verkrampfte sich wie nach dem dritten Kaffee vor dem Frühstück. Frühstück hatte sie auch noch keins. Später. Sie nahm den grünen Telefonhörer vom Tisch, hörte das vertraute Freizeichen und wählte die Nummer ihrer Referatsleiterin.
 # Lone Star
 
-Texas löst trennt sein Netz vom Rest der USA. Sie versuchen den Mittelweg zu gehen, eine digitale Infrastrutkur zu betreiben, die klein genug ist, um sie zu kontrollieren. Digitale Dienste: ja, KI: nein. Internet: nein. Texasnet: ja. 
+%% Wie bereits im Planspiel vorgezeichnet: Texas löst trennt sein Netz vom Rest der USA. Sie versuchen den Mittelweg zu gehen, eine digitale Infrastrutkur zu betreiben, die klein genug ist, um sie zu kontrollieren. Digitale Dienste: ja, KI: nein. Internet: nein. Texasnet: ja.  %%
 
 Die TLD .texas wird zur einzig erreichbaren, .com.texas, .gov.texas .. DNS Server werden staatlich kontrolliert, der Betrieb eigener Instanzen unter Strafe gestellt. Jeder Serverbetreiber wird registriert, muss Rechenkapazität melden, als würde er waffenfähiges Plutonium lagern wollen. 
 
