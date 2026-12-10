@@ -388,7 +388,7 @@ Während Lien sich noch hinsetzte, nachdem sie ihm die Hand geschüttelt hatte, 
 
 "Haha. So ein Rechenzentrum ist ja keine Dampfmaschine, die man vor Ort mit Hammer und Schraubenschlüssel wartet. Das passiert natürlich alles remote, durch intelligente adaptive Systeme, am Kundenwunsch ausgerichtete Selbstoptimierung."
 
- "Sie waren seit Jahren nicht drin. Das wissen wir und sie wissen es auch. Sie können gar nicht rein. Sie haben keinen Zutritt." 
+"Sie waren seit Jahren nicht drin. Das wissen wir und Sie wissen es auch. Sie können gar nicht rein. Sie haben keinen Zutritt." 
 
 "Naja, Zutritt. Was wollen Sie zu Fuss in so einer Anlage?"
 
