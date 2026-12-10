@@ -360,7 +360,7 @@ Routiniert zeigte sie ihren Hausausweis und passierte die Sicherheitsschleuse. I
 
 "Da bist du ja endlich!", kam Julie ,die Stagiere, auf sie zu, als Lien gerade das Büro der Unite betrat. "Wir haben Besuch aus Amerika. Sitzungssaal 07/52. Mach schnell.". 
 
-"Mach was schnell? Wo ist %referatsleiterin%?". "Kommt später."
+"Mach was schnell? Wo ist die Referatsleiterin?". "Kommt später."
 
 Julie zog sie in die 07/52, in welcher ein %aussehen% Mann etwas verloren an einem übergrossen Tisch sass. "Jackson Hogarth" stellte er sich vor. "Lien Franck", und "ich bin nur die Praktikantin" wollte sich noch hinterherschieben, liess es aber dann. "Kaffee?", fragte sie stattdessen und war Julie einen Blick zu, worauf diese sofort sprang, um zwei Minuten später eine Thermoskanne auf den Tisch zu stellen, zusammen mit zwei Steinguttassen mit humorvollen Büro-Sprüchen. "This meeting could have been an E-mail" stand auf einer davon. 
 
