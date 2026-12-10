@@ -414,7 +414,7 @@ Während Lien sich noch hinsetzte, nachdem sie ihm die Hand geschüttelt hatte, 
 
 Kessler schwieg, was ihn selbst überraschte. 
 
-# Houston? 
+# Houston? {@Berlaymont} {Texas_offline = ~Kessler_Camp_Mabry+2h | Lien, Hogarth}
 
 "Texas ist offline" rief Julie in den Raum, halb in der Tür stehend. Lien und Hogarth blickten Sie an wie zwei Schaufensterpuppen. 
 %% TODO: szene fortsetzen %%
