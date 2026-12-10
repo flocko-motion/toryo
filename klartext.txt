@@ -386,7 +386,7 @@ Während Lien sich noch hinsetzte, nachdem sie ihm die Hand geschüttelt hatte, 
 
 "Wann waren Sie denn zuletzt in einem Ihrer Rechenzentren? Sagen wir mal: in %Location%."
 
-"Haha. So ein Rechenzentrum ist ja keine Dampfmaschine, die man vor ort mit Hammer und Schraubenschlüssel wartet. Das passiert natürlich alles remote, durch intelligente adaptive Systeme, am Kundenwunsch ausgerichtete Selbstoptimierung."
+"Haha. So ein Rechenzentrum ist ja keine Dampfmaschine, die man vor Ort mit Hammer und Schraubenschlüssel wartet. Das passiert natürlich alles remote, durch intelligente adaptive Systeme, am Kundenwunsch ausgerichtete Selbstoptimierung."
 
  "Sie waren seit Jahren nicht drin. Das wissen wir und sie wissen es auch. Sie können gar nicht rein. Sie haben keinen Zutritt." 
 
