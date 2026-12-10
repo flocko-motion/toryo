@@ -384,7 +384,7 @@ Während Lien sich noch hinsetzte, nachdem sie ihm die Hand geschüttelt hatte, 
 
 "Das texanische Netz ist vollkommen souverän", versicherte Kessler. "Das Stromnetz ja bereits seit %x jahreszahl%, und jetzt auch das Internet. Texas ist vom Rest der Welt nicht mehr nennenswert erreichbar und unsere Rechenzentren dienen ausschliesslich Services, welche in 'dot Texas' beheimatet sind", erklärte er. 
 
-"Wann waren sie denn zuletzt in einem ihrer Rechenzentren? Sagen wir mal: in %Location%."
+"Wann waren Sie denn zuletzt in einem Ihrer Rechenzentren? Sagen wir mal: in %Location%."
 
 "Haha. So ein Rechenzentrum ist ja keine Dampfmaschine, die man vor ort mit Hammer und Schraubenschlüssel wartet. Das passiert natürlich alles remote, durch intelligente adaptive Systeme, am Kundenwunsch ausgerichtete Selbstoptimierung."
 
