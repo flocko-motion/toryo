@@ -350,7 +350,7 @@ Im Hintergrund stellten Soldaten einen Bauzaun auf und sicherten das Gelände et
 Auf einem der nahen Gebäude sah man Männer auf dem Dach eine Gruppe von Satellitenschüsseln fällen wie junge Fichtenbäume vor der Weihnachtszeit. 
 Jun zog ein Papier aus seiner Tasche. Unter die Order "Unterseekabel SJC und ADC durchtrennen" schrieb er mit einem Olympia-2022-Kugelschreiber das Schriftzeichen für "erledigt".
 
-# Freizeichen {@Berlaymont} {Lien_China_dunkel = ~Bagger_Shantou+1h | Lien}
+# 404 {@Berlaymont} {Lien_China_dunkel = ~Bagger_Shantou+1h | Lien}
 
 "Dein Link ist kaputt, falsche URL?" tippte Lien in den Chat mit Rasmus. Sie gab die Adresse in das Suchfeld ihres Browsers ein, eine Suchmaschine würde die Seite schon finden. Da war sie. Sie klickte den obersten Treffer an und sah wieder nur ein leeres Browser Fenster. "Gerade jetzt hakt das verdammte Internet", fluchte sie noch im Schlafanzug an ihrem Küchentisch vor sich hin, während sie "baidu.com" eintippte, die grösste chinesische Suchmaschine. Wieder nichts. Seite konnte nicht geladen werden. Sie versuchte, über den Messenger Rasmus anzurufen. Nichts. Sein Profilstatus zeigte jetzt "offline". Ein Telefonanruf scheiterte ebenfalls, seine Voicemailbox bot an, ihre Nachricht aufzuzeichnen.
 
