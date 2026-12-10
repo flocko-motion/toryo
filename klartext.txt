@@ -416,7 +416,9 @@ Kessler schwieg, was ihn selbst überraschte.
 
 # Houston? {@Berlaymont} {Texas_offline = ~Kessler_Camp_Mabry+2h | Lien, Hogarth}
 
-"Texas ist offline" rief Julie in den Raum, halb in der Tür stehend. Lien und Hogarth blickten Sie an wie zwei Schaufensterpuppen. 
+"Texas ist offline", rief Julie in den Raum, halb in der Tür stehend. Lien und Hogarth blickten sie an wie zwei Schaufensterpuppen. 
+
+"Ich fürchte, wir haben ein Problem." sagte Hoghart. 
 %% TODO: szene fortsetzen %%
 
 # Material für China sucht Platz
