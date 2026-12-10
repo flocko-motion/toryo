@@ -412,19 +412,6 @@ Während Lien sich noch hinsetzte, nachdem sie ihm die Hand geschüttelt hatte, 
 
 "Aber." Mehr fiel Kessler in diesem Moment nicht ein. 
 
-
-
-%% Das Kapitel wird von Hogarth erzählt, interviewt von einer Lien, die an Kraft gewinnt, den ernst der Lage versteht und einen Drang zur Aktivität in sich entdeckt %%
-
-%% Wie bereits im Planspiel vorgezeichnet: Texas löst trennt sein Netz vom Rest der USA. Sie versuchen den Mittelweg zu gehen, eine digitale Infrastrutkur zu betreiben, die klein genug ist, um sie zu kontrollieren. Digitale Dienste: ja, KI: nein. Internet: nein. Texasnet: ja.  %%
-
-%% Die TLD .texas wird zur einzig erreichbaren, .com.texas, .gov.texas .. DNS Server werden staatlich kontrolliert, der Betrieb eigener Instanzen unter Strafe gestellt. Jeder Serverbetreiber wird registriert, muss Rechenkapazität melden, als würde er waffenfähiges Plutonium lagern wollen. %%
-
-%% Der Plan kann funktionieren, er ist schmerzhaft aber trifft eine Balance. Das Land wird langsamer und ärmer aber erlangt seine Souveränität zurück. Datacenter werden von der Armee besetzt, Drohnen stillgelegt, Kapazität gezielt reduziert.  %%
-
-%% "Kein Paket über die Staatsgrenze" analog zum getrennten Stromnetz. %%
-%% "Das Problem war nicht, KI zu entwickelln - sondern millionen davon zu vernetzen. und ihnen zu ermöglichen, zu einem weltumspannenden Gehirn zusammenzuwachsen. " %%
-
 # Material für China sucht Platz
 %% Die Behörden verteilen Pakete mit Grundversorgung per Lastwagen. Militär errichtet Sicherheitszonen, Stadtteile werden voneinander isoliert. Das ganze erinnert stark an Chinas Corona-Regime, nur dass es diesmal kein Virus ist, sondern der Verlust der digitalen Infrastruktur durch die eigenen Hände.  %%
 
