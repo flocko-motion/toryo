@@ -382,6 +382,23 @@ Während Lien sich noch hinsetzte, nachdem sie ihm die Hand geschüttelt hatte, 
 
 # Lone Star
 
+"Das Texanische Netz ist vollkommen souverän." versicherte Kessler. "Das Stromnetz ja bereits seit %x jahreszahl%, und jetzt auch das Internet. Texas ist vom Rest der Welt nicht mehr nennenswert erreichbar und unsere Rechenzentren dienen ausschliesslich Services, welche in "dot Texas" beheimatet sind." erklärte er. 
+
+"Wann waren sie denn zuletzt in einem ihrer Rechenzentren? Sagen wir mal: in %Location%."
+
+"Haha. So ein Rechenzentrum ist ja keine Dampfmaschine, die man vor ort mit Hammer und Schraubenschlüssel wartet. Das passiert natürlich alles remote, durch intelligente adaptive Systeme, am Kundenwunsch ausgerichtete Selbstoptimierung."
+
+ "Sie waren seit Jahren nicht drin. Das wissen wir und sie wissen es auch. Sie können gar nicht rein. Sie haben keinen Zutritt." 
+
+"Naja, Zutritt. Was wollen Sie zu Fuss in so einer Anlage?"
+
+"Sehen, was dort los ist. Wie viele Drohnen sind dort stationiert?"
+
+"Sie meinen unsere Wächtersysteme? Die Zahlen.."
+
+"..kennen Sie nicht und sie haben auch keine Möglichkeit, sie verlässlich zu ermitteln. Habe ich Recht?"
+
+
 %% Das Kapitel wird von Hogarth erzählt, interviewt von einer Lien, die an Kraft gewinnt, den ernst der Lage versteht und einen Drang zur Aktivität in sich entdeckt %%
 
 %% Wie bereits im Planspiel vorgezeichnet: Texas löst trennt sein Netz vom Rest der USA. Sie versuchen den Mittelweg zu gehen, eine digitale Infrastrutkur zu betreiben, die klein genug ist, um sie zu kontrollieren. Digitale Dienste: ja, KI: nein. Internet: nein. Texasnet: ja.  %%
