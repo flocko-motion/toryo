@@ -400,7 +400,7 @@ Während Lien sich noch hinsetzte, nachdem sie ihm die Hand geschüttelt hatte, 
 
 "Da müsste ich erst mit.."
 
-"Wir bombardieren heute noch." schnitt plötzlich Gouverneur %name% in das Gespräch. "Veranlassen Sie alles notwendige, General Snyder. Aber massvoll. Wir wollen keine Zivilisten verletzen und auch keinen Blackout verursachen. Es geht lediglich darum, die Kontrolle zu erlangen."
+"Wir bombardieren heute noch", schnitt plötzlich Gouverneur %name% in das Gespräch. "Veranlassen Sie alles Notwendige, General Snyder. Aber massvoll. Wir wollen keine Zivilisten verletzen und auch keinen Blackout verursachen. Es geht lediglich darum, die Kontrolle zu erlangen."
 
 "Die Satelliten-Uplinks kappen, die Wächter-Drohnen neutralisieren und die Rechenkapazität um die hälfte Reduzieren."
 
