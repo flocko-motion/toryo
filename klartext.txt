@@ -358,7 +358,7 @@ Liens Magen verkrampfte sich wie nach dem dritten Kaffee vor dem Frühstück. Fr
 
 Routiniert zeigte sie ihren Hausausweis und passierte die Sicherheitsschleuse. Ihr Büro war im dritten Stock. 
 
-"Da bist du ja endlich!", kam %y% auf sie zu, als Lien gerade das Büro der %Abteilung% betrat. "Wir haben Besuch aus Amerika. Sitzungssaal %N%. Mach schnell."
+"Da bist du ja endlich!", kam Julie ,die Stagiere, auf sie zu, als Lien gerade das Büro der %Abteilung% betrat. "Wir haben Besuch aus Amerika. Sitzungssaal %N%. Mach schnell."
 
 %% Hogarth kommt ins Referat, als Gesandter Washingtons. Lien hat eine etwas grössere Rolle als ihr vom Rang zusteht, da nicht alle gekommen sind, chaos zieht auch in Brüssel einzug, viele sind nicht erreichbar.  Vielleicht erreicht sie die Referatsleiterin nicht und empfängt den amerikanischen Gast spontan einfach selbst? %%
 # Lone Star
