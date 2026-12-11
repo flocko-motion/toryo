@@ -482,7 +482,7 @@ Als er das Restaurant kurz darauf verlies, brannte die Tankstelle. Er stieg in s
 
 Fünf Minuten später steckte er wieder fest. Eine Art von improvisiertem Marktplatz war auf dem Kreisverkehr %location% errichtet worden. Lieferwagen standen quer auf der Strasse, Passanten drängten sich zwischen parkenden Autos. Er stieg erneut aus, versuchte die Lage zu evaluieren. Hot Dogs. Ein Lastwagen verkaufte Wasserkanister. Eine mobile Fahrradwerkstatt. "Das System funktioniert" schallte es ihm im Hinterkopf, während er nach einem Ausgang suchte.
 
-Sein Telefon klingelte erneut. Er blickte kurz auf das Display, wischte den Anruf beiseite und mischte sich ins Getümmel. Er musste sich neu orientieren.
+Sein Telefon klingelte erneut. Er blickte kurz auf das Display, wischte den Anruf beiseite und mischte sich ins Getümmel. 
 # Material für China sucht Platz
 %% Die Behörden verteilen Pakete mit Grundversorgung per Lastwagen. Militär errichtet Sicherheitszonen, Stadtteile werden voneinander isoliert. Das ganze erinnert stark an Chinas Corona-Regime, nur dass es diesmal kein Virus ist, sondern der Verlust der digitalen Infrastruktur durch die eigenen Hände.  %%
 
