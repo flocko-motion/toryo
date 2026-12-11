@@ -506,6 +506,8 @@ Rasums drängte sich in eine der entstehenden Schlangen und reihte sich ein in d
 
 "Diese Flammerie backt die besten Flammkuchen nördlich des Elsass." erklärte Lien, während sie in den knusprige gebackenen Teig biss.
 
+"
+
 %% Die Sicherheitskräfte tragen alle Clipboards und Mappen voller Papiere mit sich. Kommuniziert wird über analoge Funkgeräte aus Militärbeständen. Essensmarken werden ausgeteilt, Bezugsscheine.  %%
 
 # China aus Brüssel Details Stoffsammlung
