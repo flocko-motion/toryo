@@ -419,7 +419,8 @@ Kessler schwieg, was ihn selbst überraschte.
 "Texas ist offline", rief Julie in den Raum, halb in der Tür stehend. Lien und Hogarth blickten sie an wie zwei Schaufensterpuppen. 
 
 "Ich fürchte, wir haben ein Problem", sagte Hogarth. 
-%% TODO: szene fortsetzen %%
+
+
 
 # Material für China sucht Platz
 %% Die Behörden verteilen Pakete mit Grundversorgung per Lastwagen. Militär errichtet Sicherheitszonen, Stadtteile werden voneinander isoliert. Das ganze erinnert stark an Chinas Corona-Regime, nur dass es diesmal kein Virus ist, sondern der Verlust der digitalen Infrastruktur durch die eigenen Hände.  %%
