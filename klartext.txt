@@ -360,7 +360,7 @@ Routiniert zeigte sie ihren Hausausweis und passierte die Sicherheitsschleuse. I
 
 "Da bist du ja endlich!", kam Julie, die Stagiaire, auf sie zu, als Lien gerade das Büro der Unité betrat. "Wir haben Besuch aus Amerika. Sitzungssaal 03/52. Mach schnell." 
 
-"Mach was schnell? Wo ist die Referatsleiterin?" "Kommt später."
+"Mach was schnell? Wo ist die Referatsleiterin?" "Kommt später." {Setup Referatsleiterin}
 
 Julie zog sie in die 03/52, in welcher ein Mann Mitte fünfzig in einem dunkelgrauen Wollanzug sass. Leicht schütteres Haar, goldener Ring am linken Ringfinger, Acetatbrille, Augenringe. Der Amerikaner. Ein Regierungsmann. Er sass etwas verloren am übergrossen Tisch des Sitzungssaals und sortierte Papiere, blickte auf, als sie den Raum betrat. 
 "Lien Franck", sagte sie und wollte gerade "ich bin die Praktikantin" hinterherschieben, liess es zugunsten eines beiläufigen "Kaffee?". Dabei warf sie Julie einen Blick zu, worauf diese sofort sprang. "Jackson Hogarth. Vielen Dank, dass Sie sich die Zeit genommen haben." 
