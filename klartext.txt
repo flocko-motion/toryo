@@ -480,7 +480,7 @@ Der Kaffee tat gut. Der Styroporbecher gab ihm ein Gefühl von Geborgenheit. Sei
 
 Als er das Restaurant kurz darauf verlies, brannte die Tankstelle. Er stieg in seinen %Marke% und stellte das Automatikgetriebe auf "D", sortierte sich in den schleichenden Verkehr ein. 
 
-Fünf Minuten später steckte er wieder fest. Eine Art von improvisiertem Marktplatz war auf dem Kreisverkehr %location% errichtet worden. Lieferwagen standen quer auf der Strasse, Passanten drängten sich zwischen parkenden Autos. 
+Fünf Minuten später steckte er wieder fest. Eine Art von improvisiertem Marktplatz war auf dem Kreisverkehr %location% errichtet worden. Lieferwagen standen quer auf der Strasse, Passanten drängten sich zwischen parkenden Autos. Er stieg erneut aus, versuchte die Lage zu evaluieren. Hot Dogs. Ein Lastwagen verkaufte Wasserkanister. Eine mobile Fahrradwerkstatt. "Das System funktioniert" schallte es ihm im Hinterkopf, während er nach einem Ausgang suchte.
 
 "
 # Material für China sucht Platz
