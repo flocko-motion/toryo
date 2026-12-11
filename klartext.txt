@@ -510,6 +510,14 @@ Rasums drängte sich in eine der entstehenden Schlangen und reihte sich ein in d
 
 "Wilkommen in Belgien. Wir haben das ausnahmsweise nicht erfunden.", schmunzelte Lien.
 
+"Bis vor kurzem hätte ich Belgien auf keiner Militärkarte gefunden."
+
+"Geniessen Sie die Zeit. Das geht den meisten so."
+
+"Das mit den Militärkarten?"
+
+
+
 %% Die Sicherheitskräfte tragen alle Clipboards und Mappen voller Papiere mit sich. Kommuniziert wird über analoge Funkgeräte aus Militärbeständen. Essensmarken werden ausgeteilt, Bezugsscheine.  %%
 
 # China aus Brüssel Details Stoffsammlung
