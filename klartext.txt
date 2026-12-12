@@ -530,7 +530,7 @@ Es hämmerte an der Tür. Vittoria legte die Pfanne beiseite und öffnete die T�
 "Ach deswegen ist der Kühlschrank aus.'
 
 # Jungpioniere
-Eine Kolonne von Lastwagen schmiegte sich an den Strassenrand. Heraus sprang die Klasse 7d der Volksschule %Name% aus %Locaation%. Sie luden Absperrungen aus dem direkt hinter ihnen geparkten Planwagen aus, als ginge es um die Bewerbung zur Jugendolympiade. Ein Elternverband der selben Schule errichtete Grenzlinien aus Bauzäunen und rot-gelb gestreiftem Absperrband. Nebenan errichteten Soldaten Militärzelte und Krankenschwestern des Bezirkskrankenhauses verteilten Bezugsmarken für das Lebensnotwendige: Essen, Wasser und billige Fleece-Decken. 
+Eine Kolonne von Lastwagen schmiegte sich an den Strassenrand. Heraus sprang die Klasse 7d der Volksschule Nr. 12 aus Fengtai. Sie luden Absperrungen aus dem direkt hinter ihnen geparkten Planwagen aus, als ginge es um die Bewerbung zur Jugendolympiade. Ein Elternverband der selben Schule errichtete Grenzlinien aus Bauzäunen und rot-gelb gestreiftem Absperrband. Nebenan errichteten Soldaten Militärzelte und Krankenschwestern des Bezirkskrankenhauses verteilten Bezugsmarken für das Lebensnotwendige: Essen, Wasser und billige Fleece-Decken. 
 
 Rasums drängte sich in eine der entstehenden Schlangen und reihte sich ein in die Kolonnen der Suchenden. Überraschend schnell hält er ein Bündel aus einer Koral-Blauen Decke, einer Packung Kekse und einem Zehnerpack Instant Kaffe in der Hand und wird aus der Mitte der Menge gedrängt. 
 
