@@ -47,8 +47,10 @@ DE_OUT := $(call artefacts,toryo)
 EN_OUT := $(if $(SRC_EN),$(call artefacts,toryo-en),)
 # Lichen (in Arbeit) nur auf Anfrage: "make lichen", nicht Teil von "all".
 LICHEN_OUT := $(call artefacts,lichen)
+# Klartext (Lichen-Band, in Arbeit) ebenso: "make klartext".
+KLARTEXT_OUT := $(call artefacts,klartext)
 
-.PHONY: all clean open watch index de en lichen help dashboard terminal
+.PHONY: all clean open watch index de en lichen klartext help dashboard terminal
 
 all: $(INDEX) $(FAVICON) $(GISCUSCSS) $(HTACCESS) de en   ## alles bauen (Vorgabe)
 
@@ -56,6 +58,7 @@ de: $(DE_OUT)                    ## nur die deutsche Fassung
 en: $(EN_OUT)                    ## nur die englische Fassung
 index: $(INDEX)                  ## nur die Startseite
 lichen: $(LICHEN_OUT)            ## Lichen (Entwurf) bauen, nicht Teil von all
+klartext: $(KLARTEXT_OUT)        ## Klartext (Entwurf) bauen, nicht Teil von all
 
 $(SITE):
 	@mkdir -p $(SITE)
@@ -130,6 +133,14 @@ $(SITE)/lichen.epub: $(SITE)/lichen.html $(SITE)/lichen-cover.png
 	  --metadata title="Lichen" --metadata author="Florian Metzger-Noel" \
 	  --metadata lang=de --metadata rights="CC BY-SA 4.0" \
 	  --epub-cover-image=$(SITE)/lichen-cover.png
+	@echo "build: $@ geschrieben"
+
+$(SITE)/klartext.epub: $(SITE)/klartext.html $(SITE)/klartext-cover.png
+	@command -v pandoc >/dev/null 2>&1 || { echo "pandoc fehlt: brew install pandoc"; exit 1; }
+	pandoc $< -f html -t epub3 -o $@ \
+	  --metadata title="Klartext" --metadata author="Florian Metzger-Noel" \
+	  --metadata lang=de --metadata rights="CC BY-SA 4.0" \
+	  --epub-cover-image=$(SITE)/klartext-cover.png
 	@echo "build: $@ geschrieben"
 
 # Zwischenstufen nicht loeschen (make raeumt implizite Ziele sonst weg).
