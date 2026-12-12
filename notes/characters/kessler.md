@@ -67,3 +67,9 @@ Nie: gestelzte Fremdwörter, Selbstzweifel-Syntax.
 
 - {Kessler.geburt = ~Toryo-55 | Kessler | *} (proposed) Annahme von Claude: Mitte fünfzig in Tōryō (Konzernvorstand). In Lichen evtl. früher Tod durch einen Mob (siehe oben).
 - {Kessler.tod = ~Kessler.geburt+80 | Kessler | †} (proposed) Platzhalter: Tod mit 80 (Florian, 27.11.2026), bis etwas anderes entschieden ist.
+
+## In Klartext (Claude, Stand `klartext.txt` 10.12.2026)
+
+- „Forbes-Interview“: PR nach dem Sturm auf Mount Pleasant.
+- „Lone Star“ (Flo, 10.12.2026): Kessler in Texas vor Gouverneur und General Snyder. Er verkauft das abgeschnittene Texas als souveränes Netz; die Texaner wissen, dass er seit Jahren nicht in seine Anlagen kommt und die Zahl der Wächter-Drohnen nicht kennt. Auf den Bombardierungsbefehl fällt ihm nur „Aber.“ ein. Dritter Wiederkehrer neben Lien und Hogarth.
+- „Houston!“ (Flo, 11.12.2026): Kessler privat, zum ersten Mal ohne Konzern-Wir. Selbstmitleid im Stau, Geborgenheit an einem Styroporbecher, ein Du am Telefon, dem er eine Ankunftszeit verkauft. Sieht den Markt auf dem Kreisverkehr („Das System funktioniert“), wischt einen Anruf weg, verschwindet in der Menge. (Flo) Als Archetyp des Kapitalisten stellt er unter veränderten Umständen jede Loyalität in Frage. Wer „du“ ist, ist offen.

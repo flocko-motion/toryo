@@ -130,3 +130,11 @@ Badestrand (龙虎滩, Lónghǔ Tān, „Drachen-und-Tiger-Strand“; in OpenStr
 - **In Lichen:** (Flo, 06.12.2026) Hier lässt Jun die Bagger die Unterseekabel aus dem Sand holen (Kapitel Bagger). Die erste Koordinate (23.235, 116.625) war von Claude geschätzt und lag falsch im Landesinneren; korrigiert nach OSM.
 - **Klima im Dezember (recherchiert 06.12.2026, Klimaseiten, ungefähr):** Tageshöchstwerte um 20 °C, Meer um 20 °C, trockenster Monat. Terrasse am Mittag plausibel, Badebetrieb mit Rettungsschwimmern eher nicht (Wintersonnenwende).
 - **Hotel:** Real heisst es CITIC Resort Hotel (汕头中信度假酒店); im Text so eingesetzt (06.12.2026).
+
+## Camp Mabry {Ort: 30.313, -97.762 | Camp Mabry}
+
+Militärgelände im Westen von Austin, Hauptquartier der texanischen Militärbehörde und der Nationalgarde; Sitz des Adjutant General. In Klartext: (Flo, 10.12.2026) Ort des Kapitels „Lone Star“, in dem Snyder und der Gouverneur Kessler stellen. Der Ort wird im Kapitel nicht genannt, er ist Backstory; im Planspiel-Kapitel steht er bei Snyders Vorstellung („Adjutant General aus Camp Mabry, Austin“). Koordinaten aus dem Gedächtnis, ungefähr.
+
+## Abilene {Ort: 32.45, -99.73 | Abilene}
+
+Stadt in Westtexas (Taylor County). Dort steht der grösste laufende Rechenzentrums-Campus in Texas, ein KI-Standort mit 900 MW am Netz, Vollausbau 1.200 MW, mindestens acht Gebäude auf 1.100 Acres (Cleanview, CoStar; recherchiert 10.12.2026). In Klartext: Snyder fragt Kessler, wann er zuletzt in seinem Rechenzentrum in Abilene war („Lone Star“). Koordinaten der Stadt aus dem Gedächtnis, ungefähr.

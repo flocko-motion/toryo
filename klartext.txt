@@ -245,7 +245,7 @@ Die anderen drei blickten Hogarth eine Weile an, bis Quinten einwandte: "Die Pr�
 
 "Feuer!", rief Tyde. "Sezession!", antwortete Snyder.
 
-"Geben Sie mir die Abschusscodes!", drängte Quinten. "Ich schicke einen Abgesandten nach Washington. Es geht um die Aufrechterhaltung der Handlungsfähigkeit in Krisenzeiten. Unsere nukleare Abschreckung verliert jegliche Glaubhaftigkeit, wenn nicht nur das Internet zusammenbricht, sondern sich auch noch Bundesstaaten abspalten."
+"Geben Sie mir die Abschusscodes!", drängte Quinten. "Ich schicke einen Abgesandten nach Washington. Es geht um die Aufrechterhaltung der Handlungsfähigkeit in Krisenzeiten. Unsere nukleare Abschreckung verliert jegliche Glaubhaftigkeit, wenn nicht nur das Internet zusammenbricht, sondern sich auch noch Bundesstaaten abspalten." {Setup Offline-Launch-Codes}
 
 "Abschreckung gegen wen? Die Fauna? Die Emergenz? China?", fragte Hogarth.
 
@@ -255,13 +255,13 @@ Die anderen drei blickten Hogarth eine Weile an, bis Quinten einwandte: "Die Pr�
 
 Austin war inzwischen chirurgisch um die Mehrzahl seiner Rechenzentren erleichtert. Snyder schäumte vor Wut und erklärte Georgia zum Feind des Lone Star States. 
 
-Quinten bekam von Hogarth ein Stück Papier zugeschoben und erklärte nur wenige Sekunden später: "Wir haben eine Wasserstoffbombe in 330.000 Fuss Höhe gezündet. Alle elektronischen Geräte im Umkreis von 700 Meilen um Bismarck, North Dakota, sind auf einen Schlag geröstet. Das betrifft alle Rechenzentren in den Dakotas, Montana, Wyoming, Nebraska, Minnesota und Iowa sowie geschätzte 1300 Satelliten im niedrigen Erdorbit."
+Quinten bekam von Hogarth ein Stück Papier zugeschoben und erklärte nur wenige Sekunden später: "Wir haben eine Wasserstoffbombe in 330.000 Fuss Höhe gezündet. Alle elektronischen Geräte im Umkreis von 700 Meilen um Bismarck, North Dakota, sind auf einen Schlag geröstet. Das betrifft alle Rechenzentren in den Dakotas, Montana, Wyoming, Nebraska, Minnesota und Iowa sowie geschätzte 1300 Satelliten im niedrigen Erdorbit." {Setup EMP}
 
 "Die elektrische Schockwelle durch die Stromnetze geht bis nach Georgia", ergänzte Snyder. 
 
 "Aber nicht nach Texas", fuhr Tyde fort. "Ihr habt schon seit hundert Jahren euer Stromnetz weitgehend isoliert." 
 
-"Und jetzt auch das Internet. Die Bombe hat die Satelliten-Uplinks der Fauna gekappt, und das 'chirurgische' Bombardement aus Georgia hat genug digitale Infrastruktur überleben lassen. Innerhalb von Wochen können wir aus den Restkapazitäten ein rein texanisches Netzwerk etablieren. Genug, um unsere Fabriken und die Administration am Laufen zu halten, aber zu wenig, um der Fauna und der Emergenz Lebensraum zu bieten. Quinten, Sie haben mir das Agent Orange geliefert, das ich erhofft hatte."
+"Und jetzt auch das Internet. Die Bombe hat die Satelliten-Uplinks der Fauna gekappt, und das 'chirurgische' Bombardement aus Georgia hat genug digitale Infrastruktur überleben lassen. Innerhalb von Wochen können wir aus den Restkapazitäten ein rein texanisches Netzwerk etablieren. Genug, um unsere Fabriken und die Administration am Laufen zu halten, aber zu wenig, um der Fauna und der Emergenz Lebensraum zu bieten. Quinten, Sie haben mir das Agent Orange geliefert, das ich erhofft hatte." {Setup Satelliten}
 
 "China ist nicht begeistert von Ihrer spontanen Aktion", bemerkte Hogarth. 
 

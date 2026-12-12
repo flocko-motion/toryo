@@ -58,6 +58,11 @@ Nie: Fachbegriffe (er ist der Leser), Emotion — ausser als Körper (Schweigen,
   nach dem Tōryō). Damit das trägt, muss die SOUVERÄNITÄT früh spürbar sein
   (Fallhöhe); die Erschöpfung ist das ERGEBNIS der Reise, nicht ihr Anfang.
 
+## Aussehen
+
+- In Tōryō hat er kein Gesicht (die Kamera hängt an ihm); dort nur Dinge: abgenutzte kunstlederne Aktentasche, schlichter goldener Ring am linken Ringfinger.
+- **Von aussen, durch Lien (Flo, `klartext.txt`, Kapitel „404“, 10.12.2026):** Mann Mitte fünfzig, dunkelgrauer Wollanzug, leicht schütteres Haar, goldener Ring am linken Ringfinger, Acetatbrille in modernisierter Formensprache der 1970er Jahre. Sitzt etwas verloren am übergrossen Tisch des Sitzungssaals. (Claude) Mitte fünfzig ersetzt Claudes Schätzung „um die sechzig“; passt zu „aus einem anderen Jahrhundert“ (War-Games).
+
 ## In Lichen
 
 - **Current idea (Flo: „Hogarth in Brussels, perfect“):** Hogarth kommt im Krieg als amerikanischer Verbindungsmann nach Brüssel. Der Mann, der in Tōryō eine echte Niederlage erkannt hat, findet den Sieg zu bequem und wird zur Quelle von Liens Zweifel. Niemand glaubt ihm.
