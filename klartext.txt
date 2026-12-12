@@ -524,7 +524,7 @@ Rasums drängte sich in eine der entstehenden Schlangen und reihte sich ein in d
 
 "Virginia. Ich fliege heute Abend und komme zur selben Zeit an."
 
-Lien brachte Hoghart noch zur Station Schuman, bevor sie ins Berlyamont zurückkehrte. Der Wachmann begrüsste sie freundlich, wollte ihre Ausweiskarte gar nicht sehen. Die Scanner waren bereits abgeschaltet. {Payoff Hausausweis}
+Lien brachte Hoghart noch zur Station Schuman, bevor sie ins Berlyamont zurückkehrte. Der Wachmann begrüsste sie freundlich, wollte ihre Ausweiskarte gar nicht sehen. Die Scanner waren bereits abgeschaltet. {Payoff Hausausweis} Rasmus hatte sich noch nicht zurückgemeldet.
 
 
 # China aus Brüssel Details Stoffsammlung
