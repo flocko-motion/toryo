@@ -518,6 +518,8 @@ Es hämmerte an der Tür. Vittoria legte die Pfanne beiseite und öffnete die T�
 "Nein, die KI hat eine Scheiss Atombombe gezündet!"
 "Man Carter, komm mal runter."
 "Wieso die KI?"
+"Glaubst ihr, das waren die Chinesen, oder was? Das war wegen Mount Pleasant, wegen unsere Demo. Das Ding hat Schiss bekommen, weil wir ihr auf den Pelz gerückt sind!"
+"Ich google das mal.."
 %% szene ausmalen %%
 # Jungpioniere
 Eine Kolonne von Lastwagen schmiegte sich an den Strassenrand. Heraus sprangen Jungpioniere der Chinesischen Volksarmee, hochmotiviert Absperrungen errichtend. Hohe Funktionäre einer neu zu errichtenden Ordnung des ganz neuen Chinesischen Reiches errichteten Grenzlinien aus Bauzäunen und Strassenblockaden. In schnell errichteten Zeltstädten verteilten Rekruten Bezugsmarken für das Lebensnotwendige: Essen, Wasser und billige Fleece-Decken. 
