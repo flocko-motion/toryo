@@ -498,7 +498,7 @@ Das Licht im Himmel nahm das Licht auf der Erde mit sich. Die folgenden Tage und
 Es war Wintersonnenwende, die Yalda-Nacht, Newgrange, Dongzhi. Der Wichtigste Feiertag der alten Welt. Niedergang und Auferstehung. 
 
 
-% Wetterleuchten %
+# Wetterleuchten 
 
 Es hämmerte an der Tür. Vittoria legte die Pfanne beiseite und öffnete die Tür. "Die KI hat eine Atombombe gezündet!", rief Carter aufgeregt, "Mein Truck ist komplett im Arsch! Der zündet nichtmal mehr.". 
 "Komm rein, Carter.", antwortete Vittoria, und wandte sich wieder ihren Pancakes zu. 
