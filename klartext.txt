@@ -527,35 +527,3 @@ Rasums drängte sich in eine der entstehenden Schlangen und reihte sich ein in d
 Lien brachte Hoghart noch zur Station Schuman, bevor sie ins Berlyamont zurückkehrte. Der Wachmann begrüsste sie freundlich, wollte ihre Ausweiskarte gar nicht sehen. Die Scanner waren bereits abgeschaltet. {Payoff Hausausweis} Rasmus hatte sich noch nicht zurückgemeldet.
 
 
-
-# Auflösung der Brüssler Bürokratie
-
-Die Sicherheitsroutine als Setup (Karte, Piepton) und der Bruch "Sieht echt aus, gehen Sie rein". Im Berlaymont-Kapitel steht davon noch nichts.
-Die gelöschte Behörde, der Jobverlust ohne Kündigung und das Dossier als einziges Backup. Das würde in deinen freien Slot "Irgendwas in Europa" passen.
-Die Zerlegung Behörde = Software (Code, State, Runtime), Restore gegen Fork
-Im Catch-up: Sie kann das Video nicht ausschneiden, nur die Meldung darüber. Dazu der Nachbar-Ausschnitt neben Forbes, etwa eine Pfändungsmeldung.
-# Die Vereinzelten Staaten von Amerika
-
-%% {Setup Offline-Launch-Codes} Washington hat immer weniger die Zügel in der Hand. Die Behörden funktionieren zunehmend schlecht, Bundesstaaten organisieren mehr und mehr unabhängig. Das Pentagon entscheidet sich, Offline-Launch-Codes für das Atom-Arsenal an die Stützpunke auszugeben, da sie damit rechen, im Ernstfall nicht kommunikationsfähig zu sein. Erzählt werden kann das aus einem Raum im Pentagen heraus, in welchem sich ...hmm..die Joint Chiefs of Staff... treffen - oder ein noch kleinerer Kreis %%
-
-# Lebensrealität Europa
-Amtsblatt-Meldungen: Amtsdeutsch als Spiegel des Grauens, also Grundbuch per Zeugen, Renten nach Augenschein, Insulin gegen leere Ampulle, Futtermais  als Nahrung, einzeilige Todesanzeigen.
-%% In Montana gibt es eine breite Basis aus fundamentalen Christen, Preppern und Landbevölkerung, welche aus ideologischen und Life Style gründen sehr wenig von Digitalisierung halten und einen totalen Shutdown eigentlich ganz gut fänden. Ausserdem sind dort Raketensilos. %%
-{Payoff EMP} {Payoff Offline-Launch-Codes} Der pro-EMP General aus dem Pentagon War-Room setzt seinen Plan in einem Moment um, in dem das Internet seines Bundesstaates so weit zerfällt, dass er Washington nicht mehr erreicht. Er deutet dies in der Logik des Kalten Krieges als "Zentrale nicht erreichbar - Feind hat angegriffen - Zurückschlagen" und mobilisiert einen Bomber, der die EMP über (location) abwirft. Dabei werden auch etliche Satelliten zerstört. 
-
-# Merian: Gastbeitrag in der New York Times 
-
-als Anklage, mit einer Woche Verspätung bei Lien. Dazu Korallenbleiche, Riff als Grossstadt, der digitalisierte Mensch als Flechte, „Entflechtung“.
-# Digitale Dunkelheit
-
-%% Mit der EMP wird nach China auch die USA ziemlich dunkel, kaum noch etwas ist über das Internet erreichbar. Schiffe fahren noch, einzelne Flugzeuge mit Politikern, Journalisten, Wirtschaftseliten %%
-# Befreite Zonen
-
-%% Entweder Montana oder Texas oder Irgendwo in Europa... Detailaufnahme, wie eine degitalisierte Kommune funktioniert %%
-
-# Das Kessler Syndrom
-
-Als spätfolge der EMP trudeln etliche funktionsunfähige Satelliten durch den eh schon engen Orbit. Erste Kollisionen treten ein, eine Kaskade ist ausgelöst, ein Physiker rechnet vor, wie sich das ab jetzt unaufhaltsam entfalten wird.
-
-# Die Klartextordnung
-Rohrpost und Papiermangel (Senefelder, Karton, Tapete).
